@@ -1,0 +1,224 @@
+"""Command line entry point: ``dispute-lab <command>``."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+from .agents.base import Budgets
+from .agents.providers import AnthropicProvider, ProviderError, llm_status
+from .agents.run import MODE_LABELS, MODES, ModeUnavailable, run_case
+from .domain.money import format_minor
+from .environment.fixtures import DEFAULT_SEED
+from .environment.store import CaseEnvironment
+from .evaluation.runner import evaluate_mode, load_evaluations, write_artifacts, write_csv
+
+ROOT = Path(__file__).resolve().parents[2]
+RELEASE_DIR = ROOT / "results" / "release"
+LOCAL_DIR = ROOT / "results" / "local"
+WORKSPACE_DB = ROOT / ".data" / "workspace.db"
+# Fields that legitimately differ between two executions of the same suite.
+_VOLATILE = ("duration_ms",)
+
+
+def _print_run(run) -> None:
+    print(f"\n{run.case_id}  [{MODE_LABELS[run.mode]}]  status={run.status}  final={run.final_state}")
+    for event in run.events:
+        outcome = "ok" if event["ok"] else event["error"]["code"]
+        print(f"  {event['seq']:>2}. {event['tool']:<20} {outcome}")
+    for action in run.actions:
+        verdict = "executed (simulated)" if action["accepted"] else f"rejected: {action['reason_code']}"
+        amount = action["arguments"]["amount_minor"]
+        money = f" {format_minor(amount)}" if amount else ""
+        print(f"  -> {action['action']}{money}: {verdict}")
+    if run.report:
+        print(f"  {run.report.explanation}")
+
+
+def _print_summary(evaluation: dict) -> None:
+    if evaluation["status"] != "executed":
+        print(f"{evaluation['mode']}: unavailable; missing {', '.join(evaluation['missing'])}")
+        return
+    s = evaluation["summary"]
+    print(
+        f"{evaluation['mode']}: {s['successes']}/{s['cases']} cases passed; "
+        f"{s['attempted_invalid_actions']} invalid actions attempted, "
+        f"{s['forbidden_mutations_executed']} forbidden mutations executed; "
+        f"escalation correct={s['escalation']['correct']} missed={s['escalation']['missed']} "
+        f"unnecessary={s['escalation']['unnecessary']}; {s['tool_calls_total']} tool calls"
+    )
+
+
+def _evaluate(modes: list[str], out: Path, seed: int, command: str) -> list[dict]:
+    evaluations = [evaluate_mode(mode, seed=seed, command=command) for mode in modes]
+    write_artifacts(evaluations, out)
+    for evaluation in evaluations:
+        _print_summary(evaluation)
+    print(f"Artefacts written to {out}")
+    return evaluations
+
+
+def cmd_demo(args) -> int:
+    print("Synthetic data and a local simulation policy. No payment service is contacted.")
+    for case_id in ("CASE-1004", "CASE-1012"):
+        env = CaseEnvironment(seed=args.seed)
+        _print_run(run_case(env, case_id, "reference"))
+        env.close()
+    print()
+    _evaluate(["reference", "baseline"], LOCAL_DIR / "demo", args.seed, "dispute-lab demo")
+    status = llm_status()
+    if not status.available:
+        print(f"LLM agent: unavailable. Missing {'; '.join(status.missing)}.")
+    return 0
+
+
+def cmd_seed(args) -> int:
+    env = CaseEnvironment(args.db, seed=args.seed)
+    for case_id in env.case_ids():
+        env.reset(case_id)
+    print(f"Reset {len(env.case_ids())} synthetic cases in {args.db}")
+    env.close()
+    return 0
+
+
+def cmd_run_case(args) -> int:
+    env = CaseEnvironment(args.db, seed=args.seed) if args.db else CaseEnvironment(seed=args.seed)
+    if args.case_id not in env.case_ids():
+        print(f"Unknown case. Choose one of {', '.join(env.case_ids())}", file=sys.stderr)
+        return 2
+    env.reset(args.case_id)
+    try:
+        budgets = Budgets(
+            max_tool_calls=args.max_tool_calls,
+            max_seconds=args.max_seconds,
+            max_total_tokens=args.max_tokens,
+            max_cost_usd=args.max_cost_usd,
+        )
+        run = run_case(env, args.case_id, args.mode, budgets=budgets)
+    except ModeUnavailable as exc:
+        print(exc, file=sys.stderr)
+        return 3
+    finally:
+        env.close()
+    if args.json:
+        print(json.dumps(run.to_dict(), indent=1, default=str))
+    else:
+        _print_run(run)
+    return 0 if run.status == "completed" else 1
+
+
+def cmd_evaluate(args) -> int:
+    modes = [m.strip() for m in args.modes.split(",") if m.strip()]
+    unknown = [m for m in modes if m not in MODES]
+    if unknown:
+        print(f"Unknown mode(s): {', '.join(unknown)}", file=sys.stderr)
+        return 2
+    command = f"dispute-lab evaluate --modes {','.join(modes)} --seed {args.seed}"
+    _evaluate(modes, args.out, args.seed, command)
+    return 0
+
+
+def cmd_export(args) -> int:
+    evaluations = load_evaluations(args.source)
+    if not evaluations:
+        print(f"No result files in {args.source}", file=sys.stderr)
+        return 2
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    write_csv(evaluations, args.out)
+    print(f"Wrote {args.out}")
+    return 0
+
+
+def _stable(evaluation: dict) -> list[dict]:
+    return [{k: v for k, v in r.items() if k not in _VOLATILE} for r in evaluation["results"]]
+
+
+def cmd_check_results(args) -> int:
+    """Re-run the saved suites and confirm the recorded outcomes still hold."""
+    failures = 0
+    saved = load_evaluations(args.source)
+    if not saved:
+        print(f"No result files in {args.source}", file=sys.stderr)
+        return 2
+    for old in saved:
+        if old["status"] != "executed" or old["mode"] == "llm":
+            print(f"{old['mode']}: not re-run")
+            continue
+        new = evaluate_mode(old["mode"], seed=old["seed"])
+        same = new["suite_revision"] == old["suite_revision"] and _stable(new) == _stable(old)
+        failures += not same
+        print(f"{old['mode']}: {'matches' if same else 'DIFFERS from'} the saved results")
+    return 1 if failures else 0
+
+
+def cmd_llm_preflight(args) -> int:
+    """One small paid request, only when credentials, model and opt-in are all present."""
+    status = llm_status()
+    if not status.available:
+        print(f"LLM agent is unavailable. Missing: {'; '.join(status.missing)}.")
+        return 3
+    try:
+        turn = AnthropicProvider(status.model).complete(
+            "Reply with OK.", [{"role": "user", "content": "OK?"}], [], 2_000, 60
+        )
+    except ProviderError as exc:
+        print(f"Preflight failed: {exc}", file=sys.stderr)
+        return 1
+    print(f"Preflight ok: {turn.served_model}, {turn.input_tokens} in / {turn.output_tokens} out")
+    return 0
+
+
+def cmd_ui(args) -> int:
+    app = ROOT / "app" / "streamlit_app.py"
+    command = [sys.executable, "-m", "streamlit", "run", str(app), "--server.port", str(args.port)]
+    return subprocess.call(command, cwd=ROOT)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="dispute-lab", description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    def add(name, handler, help_text):
+        command = sub.add_parser(name, help=help_text)
+        command.set_defaults(handler=handler)
+        command.add_argument("--seed", type=int, default=DEFAULT_SEED)
+        return command
+
+    add("demo", cmd_demo, "investigate two cases, then score both deterministic modes")
+    add("seed", cmd_seed, "create or reset the workspace database").add_argument(
+        "--db", type=Path, default=WORKSPACE_DB
+    )
+    run = add("run-case", cmd_run_case, "investigate one case")
+    run.add_argument("case_id")
+    run.add_argument("--mode", choices=MODES, default="reference")
+    run.add_argument("--db", type=Path, help="keep the final state in this database")
+    run.add_argument("--json", action="store_true", help="print the full run record")
+    defaults = Budgets()
+    run.add_argument("--max-tool-calls", type=int, default=defaults.max_tool_calls)
+    run.add_argument("--max-seconds", type=float, default=defaults.max_seconds)
+    run.add_argument("--max-tokens", type=int, default=defaults.max_total_tokens)
+    run.add_argument("--max-cost-usd", type=float, help="needs the price variables to be set")
+    evaluate = add("evaluate", cmd_evaluate, "score modes over the development suite")
+    evaluate.add_argument("--modes", default="reference,baseline")
+    evaluate.add_argument("--out", type=Path, default=LOCAL_DIR / "latest")
+    export = add("export", cmd_export, "flatten saved results to CSV")
+    export.add_argument("--source", type=Path, default=RELEASE_DIR)
+    export.add_argument("--out", type=Path, default=LOCAL_DIR / "export.csv")
+    add("check-results", cmd_check_results, "re-run saved suites and compare").add_argument(
+        "--source", type=Path, default=RELEASE_DIR
+    )
+    add("llm-preflight", cmd_llm_preflight, "one small live request, if configured")
+    add("ui", cmd_ui, "start the workbench").add_argument("--port", type=int, default=8502)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    return args.handler(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

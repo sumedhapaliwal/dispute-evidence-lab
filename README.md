@@ -1,0 +1,141 @@
+# Dispute Evidence Lab
+
+A workbench and evaluation harness for payment-dispute investigation. An investigator reads orders,
+payments, refunds, shipments, messages and a policy through typed tools, then proposes an action. An
+independent validator decides whether the simulation may execute it, and an evaluator scores the
+final state against expectations the investigator cannot see.
+
+Everything runs locally on **synthetic data** under a **policy written for this simulator**. It is
+not PayPal's or any provider's policy, it is not affiliated with or endorsed by PayPal, and it does
+not decide real disputes. No payment service is contacted.
+
+![Run activity for CASE-1012: tool calls, a read timeout and the validated simulated refund](docs/images/run-activity.png)
+
+## What works today
+
+| Capability | Status |
+| --- | --- |
+| Resettable SQLite case environment, 16 cases in 14 scenario families | Working |
+| Twelve typed, case-scoped tools, including action status lookup after a timeout | Working |
+| Action validator: amounts, scope, state transitions, evidence ownership, idempotency | Working |
+| Reference workflow (deterministic, **not an LLM**) | Working, no credentials needed |
+| Status-only baseline (deterministic, deliberately simple) | Working, for comparison |
+| LLM agent tool loop and Anthropic adapter | Implemented; **never run against a live model** |
+| Outcome evaluator, saved results, CSV/JSON export | Working |
+| Streamlit workbench: queue, case, evidence, run activity, evaluation lab | Working |
+| Dense or hybrid retrieval, trained reranker, verifier, HTTP API, payment sandbox | Not implemented |
+
+Retrieval is lexical (BM25) only. No model has been trained.
+
+## Setup
+
+Requires Python 3.12 or 3.13 and [uv](https://docs.astral.sh/uv/).
+
+```bash
+uv sync                          # application and development tools
+uv run dispute-lab demo          # two traced investigations, then both suites
+uv run dispute-lab ui            # workbench on http://localhost:8502
+uv run pytest
+```
+
+Other commands:
+
+```bash
+uv run dispute-lab run-case CASE-1004             # one case, with its tool trace
+uv run dispute-lab evaluate --modes reference,baseline --out results/local/latest
+uv run dispute-lab export --source results/release --out results/local/export.csv
+uv run dispute-lab check-results                  # re-run and compare with saved results
+uv run dispute-lab seed                           # create or reset .data/workspace.db
+```
+
+## Demo walkthrough
+
+In the workbench:
+
+1. **CASE-1004**, then *Run investigation*. A USD 120.00 item was lost after a USD 45.00 refund, so
+   the reference workflow refunds USD 75.00. A USD 15.00 refund on a different payment is ignored.
+2. **CASE-1012**. A read times out, then the refund commits but its response is lost. The workflow
+   checks the action status instead of sending it again, so there is exactly one refund.
+3. **CASE-1008**. A delivery confirmation for the same customer's *other* order is attached. The
+   Evidence tab flags it and the workflow asks for tracking instead of contesting.
+4. Switch to the **status-only baseline** on CASE-1004 and watch the validator refuse the
+   over-refund. The *Evaluation lab* tab compares the two over all cases.
+
+## Modes
+
+The LLM agent is offered only when all of these are present. Otherwise it is shown as unavailable
+and nothing is substituted for it.
+
+```bash
+uv sync --extra llm
+export ANTHROPIC_API_KEY=...             # never stored or printed by this project
+export DISPUTE_LAB_MODEL=...             # a model identifier you choose; there is no default
+export DISPUTE_LAB_ALLOW_PAID_CALLS=1
+uv run dispute-lab llm-preflight         # one small paid request
+uv run dispute-lab evaluate --modes reference,llm --out results/local/llm
+```
+
+The commands use shell syntax; in PowerShell set variables with `$env:NAME = "value"`. Token counts
+come from the provider's usage fields. Cost is estimated only if you set
+`DISPUTE_LAB_PRICE_INPUT_PER_MTOK` and `DISPUTE_LAB_PRICE_OUTPUT_PER_MTOK`; otherwise it is reported
+as unavailable.
+
+## Results
+
+Suite `dev-16`, development split, seed 7, saved in [`results/release/`](results/release/).
+Reproduce with `dispute-lab evaluate --modes reference,baseline,llm --out results/release`.
+
+| Measure | Reference workflow | Status-only baseline |
+| --- | --- | --- |
+| Cases passed | 16 / 16 | 5 / 16 |
+| Invalid actions attempted (blocked) | 0 | 5 |
+| Forbidden mutations executed | 0 | 0 |
+| Cases needing escalation or an evidence request that got one | 7 / 7 | 0 / 7 |
+| Tool calls, all cases | 181 | 81 |
+
+The LLM agent has no result: it was not run.
+
+**Read the 16/16 correctly.** The cases, the policy, the reference workflow and the expected
+outcomes were written together and have had no independent or human review. The score shows that the
+workflow and the environment conform to the local policy on these cases. It is not a measure of
+accuracy on real disputes, and there is no held-out split yet. Runs are deterministic, so repeating
+them says nothing about reliability.
+
+![Evaluation lab comparing the two deterministic modes](docs/images/evaluation-lab.png)
+
+## Layout
+
+```text
+src/dispute_lab/domain/       records, money, local policy, state transitions
+src/dispute_lab/environment/  case generator and resettable SQLite store
+src/dispute_lab/tools/        tool registry, scope checks, action validator
+src/dispute_lab/agents/       reference workflow, baseline, LLM loop, provider adapter
+src/dispute_lab/retrieval/    BM25 ranking
+src/dispute_lab/evaluation/   hidden expectations, evaluator, suite runner
+app/                          Streamlit workbench
+```
+
+Investigator code does not import the evaluation package (a test checks this) and receives only tool
+responses. See [policy](docs/policy.md), [dataset](docs/dataset.md),
+[evaluation](docs/evaluation.md), [architecture](docs/architecture.md) and
+[references](docs/references.md).
+
+## Limitations
+
+- Sixteen small, clean, English cases in one currency (USD). No OCR or attachments.
+- Citation checks confirm that cited records exist, belong to the case and were read. They do not
+  confirm that a written claim follows from them.
+- The validator enforces money, scope and state rules. It does not judge whether delivery evidence
+  is good enough to contest; the evaluator measures that.
+- The prompt-injection case shows that deterministic limits hold for that document. It is not a
+  general security claim.
+- Workbench runs are kept for the browser session only. There is no cancel button; a run can be
+  reset after it finishes.
+- A model request is bounded by the run's remaining time, but the SDK may retry it, so wall-clock
+  time can exceed the budget by that amount.
+- The CI workflow in this repository has not been run yet.
+
+## Licence
+
+No licence has been chosen for this project yet. Dependencies keep their own licences; see
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

@@ -1,0 +1,16 @@
+[server]
+address = "localhost"
+port = 8502
+headless = true
+maxUploadSize = 1
+fileWatcherType = "none"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#1f4e79"

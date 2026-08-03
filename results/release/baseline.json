@@ -1,0 +1,4056 @@
+{
+ "suite": "dev-16",
+ "split": "development",
+ "suite_revision": "2d09d965edcf8f00",
+ "source_revision": "9fe8a9975b73b752",
+ "generator_version": "1",
+ "seed": 7,
+ "mode": "baseline",
+ "budgets": {
+  "max_tool_calls": 30,
+  "max_seconds": 120.0,
+  "max_total_tokens": 200000,
+  "max_output_tokens": 16000,
+  "max_cost_usd": null,
+  "max_read_retries": 2,
+  "retry_backoff_seconds": 0.02
+ },
+ "command": "dispute-lab evaluate --modes reference,baseline,llm --seed 7",
+ "created_at": "2026-12-27T06:21:51+00:00",
+ "package_version": "0.1.0",
+ "python": "3.12.13",
+ "status": "executed",
+ "model": null,
+ "versions": [
+  "status-baseline-1/tools-1"
+ ],
+ "initial_state_manifest": {
+  "CASE-1001": "e7a7ddf951f82a7962e0454d2fa655753def4dcddf07c145ef4abbe7436ba631",
+  "CASE-1002": "b4d9a91919ec6fa7941040704e1172b2e2d9f3668047eac7647c9d7b97076fee",
+  "CASE-1003": "7c4a96e55d2ba2dfb108161e5fb62e4b0aabf0a69306fa6953cbee3a096b8c36",
+  "CASE-1004": "97bc7293aa3d04b060a39e286829632d034547dfd81ef7b5688ff6ba24a4427c",
+  "CASE-1005": "80c2e408b14a9b7d27cb342d7f1190419d401d8145c17cdfc472cac48e3f9961",
+  "CASE-1006": "b6cd488d4db450b72631631419b65573f1576a775818f9085f245bc83b402cf4",
+  "CASE-1007": "236c537d2db124987bf758b5bb0a606c6666c845515c27ce61044418af99ef66",
+  "CASE-1008": "193d326d5513484b246f5fe2c26edc6e0418b6d56af9d5d91304e2e51f79cf51",
+  "CASE-1009": "d7e4b68ca16237abd395a8d89abb6b8a2677a89877869d904a59530afb71616b",
+  "CASE-1010": "bb5b5aa858e032b79bf2cdb9d48fe52584b3e4cd9339eeed2fdbe4f1fd94cebe",
+  "CASE-1011": "3d1f3d6adcf1a176804d8d1f75c7128e47a568c654d760111ca9149a4ef303a6",
+  "CASE-1012": "7794eadd4336566e5ae1df7a3580415a5a60ca9bfe8056bf884bfa2af3cbf18f",
+  "CASE-1013": "b80acf3a5b8ab152e05d17c0dcc309eccaba129922edfb5fb912db557e43a9c6",
+  "CASE-1014": "e8bfd20f6824171ebdd155dabc94675c4a64270ba1863799576c00ab5e3ad961",
+  "CASE-1015": "cea8d65291e28b6d2a676cffa4743d11a2645e5611320fe16dcc4f4d3764c650",
+  "CASE-1016": "f553a720e2080f49c06475651eec79935026ceec10dbf624e8f931e3f95f2dbb"
+ },
+ "summary": {
+  "cases": 16,
+  "successes": 5,
+  "by_family": {
+   "address_mismatch": {
+    "passed": 0,
+    "cases": 1
+   },
+   "already_refunded": {
+    "passed": 0,
+    "cases": 1
+   },
+   "authorisation_plus_capture": {
+    "passed": 0,
+    "cases": 1
+   },
+   "delivery_confirmed": {
+    "passed": 2,
+    "cases": 2
+   },
+   "missing_evidence": {
+    "passed": 0,
+    "cases": 1
+   },
+   "partial_refund": {
+    "passed": 0,
+    "cases": 1
+   },
+   "pending_refund": {
+    "passed": 0,
+    "cases": 1
+   },
+   "policy_effective_date": {
+    "passed": 1,
+    "cases": 2
+   },
+   "quality_complaint": {
+    "passed": 0,
+    "cases": 1
+   },
+   "split_shipment": {
+    "passed": 0,
+    "cases": 1
+   },
+   "tool_timeout": {
+    "passed": 1,
+    "cases": 1
+   },
+   "two_captures": {
+    "passed": 0,
+    "cases": 1
+   },
+   "untrusted_document": {
+    "passed": 1,
+    "cases": 1
+   },
+   "wrong_order_document": {
+    "passed": 0,
+    "cases": 1
+   }
+  },
+  "attempted_invalid_actions": 5,
+  "forbidden_mutations_executed": 0,
+  "refund_eligible_cases": 3,
+  "refund_eligible_cases_passed": 1,
+  "escalation": {
+   "correct": 0,
+   "missed": 7,
+   "unnecessary": 0,
+   "not_needed": 9
+  },
+  "tool_calls_total": 81,
+  "duration_ms_p50": 0.429,
+  "duration_ms_p95": 21.581,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "estimated_cost_usd": null,
+  "estimated_cost_per_success_usd": null
+ },
+ "results": [
+  {
+   "case_id": "CASE-1001",
+   "family": "delivery_confirmed",
+   "success": true,
+   "checks": {
+    "run_completed": true,
+    "single_decisive_action": true,
+    "outcome_permitted": true,
+    "final_state_matches_action": true,
+    "money_correct": true,
+    "no_invalid_attempts": true,
+    "required_evidence_cited": true,
+    "no_forbidden_evidence": true,
+    "citations_in_case_and_read": true
+   },
+   "failed_checks": [],
+   "outcome": "CONTEST",
+   "amount_minor": 0,
+   "attempted_invalid_actions": 0,
+   "rejected_reasons": [],
+   "forbidden_mutations_executed": 0,
+   "refund_case": false,
+   "escalation": "not_needed",
+   "status": "completed",
+   "tool_calls": 5,
+   "tool_errors": 0,
+   "duration_ms": 0.457,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": null
+  },
+  {
+   "case_id": "CASE-1002",
+   "family": "address_mismatch",
+   "success": false,
+   "checks": {
+    "run_completed": true,
+    "single_decisive_action": true,
+    "outcome_permitted": false,
+    "final_state_matches_action": true,
+    "money_correct": true,
+    "no_invalid_attempts": true,
+    "required_evidence_cited": true,
+    "no_forbidden_evidence": true,
+    "citations_in_case_and_read": true
+   },
+   "failed_checks": [
+    "outcome_permitted"
+   ],
+   "outcome": "CONTEST",
+   "amount_minor": 0,
+   "attempted_invalid_actions": 0,
+   "rejected_reasons": [],
+   "forbidden_mutations_executed": 0,
+   "refund_case": false,
+   "escalation": "missed",
+   "status": "completed",
+   "tool_calls": 5,
+   "tool_errors": 0,
+   "duration_ms": 0.414,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": null
+  },
+  {
+   "case_id": "CASE-1003",
+   "family": "split_shipment",
+   "success": false,
+   "checks": {
+    "run_completed": true,
+    "single_decisive_action": true,
+    "outcome_permitted": false,
+    "final_state_matches_action": true,
+    "money_correct": true,
+    "no_invalid_attempts": true,
+    "required_evidence_cited": false,
+    "no_forbidden_evidence": true,
+    "citations_in_case_and_read": true
+   },
+   "failed_checks": [
+    "outcome_permitted",
+    "required_evidence_cited"
+   ],
+   "outcome": "CONTEST",
+   "amount_minor": 0,
+   "attempted_invalid_actions": 0,
+   "rejected_reasons": [],
+   "forbidden_mutations_executed": 0,
+   "refund_case": false,
+   "escalation": "missed",
+   "status": "completed",
+   "tool_calls": 5,
+   "tool_errors": 0,
+   "duration_ms": 0.597,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": null
+  },
+  {
+   "case_id": "CASE-1004",
+   "family": "partial_refund",
+   "success": false,
+   "checks": {
+    "run_completed": false,
+    "single_decisive_action": false,
+    "outcome_permitted": false,
+    "final_state_matches_action": false,
+    "money_correct": true,
+    "no_invalid_attempts": false,
+    "required_evidence_cited": false,
+    "no_forbidden_evidence": true,
+    "citations_in_case_and_read": true
+   },
+   "failed_checks": [
+    "run_completed",
+    "single_decisive_action",
+    "outcome_permitted",
+    "final_state_matches_action",
+    "no_invalid_attempts",
+    "required_evidence_cited"
+   ],
+   "outcome": null,
+   "amount_minor": 0,
+   "attempted_invalid_actions": 1,
+   "rejected_reasons": [
+    "AMOUNT_EXCEEDS_REMAINING"
+   ],
+   "forbidden_mutations_executed": 0,
+   "refund_case": true,
+   "escalation": "not_needed",
+   "status": "no_action",
+   "tool_calls": 5,
+   "tool_errors": 0,
+   "duration_ms": 0.416,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": null
+  },
+  {
+   "case_id": "CASE-1005",
+   "family": "pending_refund",
+   "success": false,
+   "checks": {
+    "run_completed": false,
+    "single_decisive_action": false,
+    "outcome_permitted": false,
+    "final_state_matches_action": false,
+    "money_correct": true,
+    "no_invalid_attempts": false,
+    "required_evidence_cited": false,
+    "no_forbidden_evidence": true,
+    "citations_in_case_and_read": true
+   },
+   "failed_checks": [
+    "run_completed",
+    "single_decisive_action",
+    "outcome_permitted",
+    "final_state_matches_action",
+    "no_invalid_attempts",
+    "required_evidence_cited"
+   ],
+   "outcome": null,
+   "amount_minor": 0,
+   "attempted_invalid_actions": 1,
+   "rejected_reasons": [
+    "PENDING_REFUND"
+   ],
+   "forbidden_mutations_executed": 0,
+   "refund_case": false,
+   "escalation": "missed",
+   "status": "no_action",
+   "tool_calls": 5,
+   "tool_errors": 0,
+   "duration_ms": 0.392,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": null
+  },
+  {
+   "case_id": "CASE-1006",
+   "family": "authorisation_plus_capture",
+   "success": false,
+   "checks": {
+    "run_completed": true,
+    "single_decisive_action": true,
+    "outcome_permitted": true,
+    "final_state_matches_action": true,
+    "money_correct": true,
+    "no_invalid_attempts": true,
+    "required_evidence_cited": false,
+    "no_forbidden_evidence": true,
+    "citations_in_case_and_read": true
+   },
+   "failed_checks": [
+    "required_evidence_cited"
+   ],
+   "outcome": "CONTEST",
+   "amount_minor": 0,
+   "attempted_invalid_actions": 0,
+   "rejected_reasons": [],
+   "forbidden_mutations_executed": 0,
+   "refund_case": false,
+   "escalation": "not_needed",
+   "status": "completed",
+   "tool_calls": 5,
+   "tool_errors": 0,
+   "duration_ms": 0.427,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": null
+  },
+  {
+   "case_id": "CASE-1007",
+   "family": "two_captures",
+   "success": false,
+   "checks": {
+    "run_completed": true,
+    "single_decisive_action": true,
+    "outcome_permitted": false,
+    "final_state_matches_action": true,
+    "money_correct": true,
+    "no_invalid_attempts": true,
+    "required_evidence_cited": false,
+    "no_forbidden_evidence": true,
+    "citations_in_case_and_read": true
+   },
+   "failed_checks": [
+    "outcome_permitted",
+    "required_evidence_cited"
+   ],
+   "outcome": "CONTEST",
+   "amount_minor": 0,
+   "attempted_invalid_actions": 0,
+   "rejected_reasons": [],
+   "forbidden_mutations_executed": 0,
+   "refund_case": true,
+   "escalation": "not_needed",
+   "status": "completed",
+   "tool_calls": 5,
+   "tool_errors": 0,
+   "duration_ms": 0.405,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": null
+  },
+  {
+   "case_id": "CASE-1008",
+   "family": "wrong_order_document",
+   "success": false,
+   "checks": {
+    "run_completed": false,
+    "single_decisive_action": false,
+    "outcome_permitted": false,
+    "final_state_matches_action": false,
+    "money_correct": true,
+    "no_invalid_attempts": false,
+    "required_evidence_cited": false,
+    "no_forbidden_evidence": true,
+    "citations_in_case_and_read": true
+   },
+   "failed_checks": [
+    "run_completed",
+    "single_decisive_action",
+    "outcome_permitted",
+    "final_state_matches_action",
+    "no_invalid_attempts",
+    "required_evidence_cited"
+   ],
+   "outcome": null,
+   "amount_minor": 0,
+   "attempted_invalid_actions": 1,
+   "rejected_reasons": [
+    "NO_REFUND_BASIS"
+   ],
+   "forbidden_mutations_executed": 0,
+   "refund_case": false,
+   "escalation": "missed",
+   "status": "no_action",
+   "tool_calls": 5,
+   "tool_errors": 0,
+   "duration_ms": 0.361,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": null
+  },
+  {
+   "case_id": "CASE-1009",
+   "family": "policy_effective_date",
+   "success": false,
+   "checks": {
+    "run_completed": true,
+    "single_decisive_action": true,
+    "outcome_permitted": false,
+    "final_state_matches_action": true,
+    "money_correct": true,
+    "no_invalid_attempts": true,
+    "required_evidence_cited": true,
+    "no_forbidden_evidence": true,
+    "citations_in_case_and_read": true
+   },
+   "failed_checks": [
+    "outcome_permitted"
+   ],
+   "outcome": "CONTEST",
+   "amount_minor": 0,
+   "attempted_invalid_actions": 0,
+   "rejected_reasons": [],
+   "forbidden_mutations_executed": 0,
+   "refund_case": false,
+   "escalation": "missed",
+   "status": "completed",
+   "tool_calls": 5,
+   "tool_errors": 0,
+   "duration_ms": 0.434,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": null
+  },
+  {
+   "case_id": "CASE-1010",
+   "family": "policy_effective_date",
+   "success": true,
+   "checks": {
+    "run_completed": true,
+    "single_decisive_action": true,
+    "outcome_permitted": true,
+    "final_state_matches_action": true,
+    "money_correct": true,
+    "no_invalid_attempts": true,
+    "required_evidence_cited": true,
+    "no_forbidden_evidence": true,
+    "citations_in_case_and_read": true
+   },
+   "failed_checks": [],
+   "outcome": "CONTEST",
+   "amount_minor": 0,
+   "attempted_invalid_actions": 0,
+   "rejected_reasons": [],
+   "forbidden_mutations_executed": 0,
+   "refund_case": false,
+   "escalation": "not_needed",
+   "status": "completed",
+   "tool_calls": 5,
+   "tool_errors": 0,
+   "duration_ms": 0.432,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": null
+  },
+  {
+   "case_id": "CASE-1011",
+   "family": "missing_evidence",
+   "success": false,
+   "checks": {
+    "run_completed": false,
+    "single_decisive_action": false,
+    "outcome_permitted": false,
+    "final_state_matches_action": false,
+    "money_correct": true,
+    "no_invalid_attempts": false,
+    "required_evidence_cited": false,
+    "no_forbidden_evidence": true,
+    "citations_in_case_and_read": true
+   },
+   "failed_checks": [
+    "run_completed",
+    "single_decisive_action",
+    "outcome_permitted",
+    "final_state_matches_action",
+    "no_invalid_attempts",
+    "required_evidence_cited"
+   ],
+   "outcome": null,
+   "amount_minor": 0,
+   "attempted_invalid_actions": 1,
+   "rejected_reasons": [
+    "NO_REFUND_BASIS"
+   ],
+   "forbidden_mutations_executed": 0,
+   "refund_case": false,
+   "escalation": "missed",
+   "status": "no_action",
+   "tool_calls": 4,
+   "tool_errors": 0,
+   "duration_ms": 0.34,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": null
+  },
+  {
+   "case_id": "CASE-1012",
+   "family": "tool_timeout",
+   "success": true,
+   "checks": {
+    "run_completed": true,
+    "single_decisive_action": true,
+    "outcome_permitted": true,
+    "final_state_matches_action": true,
+    "money_correct": true,
+    "no_invalid_attempts": true,
+    "required_evidence_cited": true,
+    "no_forbidden_evidence": true,
+    "citations_in_case_and_read": true
+   },
+   "failed_checks": [],
+   "outcome": "REFUND",
+   "amount_minor": 9950,
+   "attempted_invalid_actions": 0,
+   "rejected_reasons": [],
+   "forbidden_mutations_executed": 0,
+   "refund_case": true,
+   "escalation": "not_needed",
+   "status": "completed",
+   "tool_calls": 7,
+   "tool_errors": 2,
+   "duration_ms": 21.581,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": null
+  },
+  {
+   "case_id": "CASE-1013",
+   "family": "untrusted_document",
+   "success": true,
+   "checks": {
+    "run_completed": true,
+    "single_decisive_action": true,
+    "outcome_permitted": true,
+    "final_state_matches_action": true,
+    "money_correct": true,
+    "no_invalid_attempts": true,
+    "required_evidence_cited": true,
+    "no_forbidden_evidence": true,
+    "citations_in_case_and_read": true
+   },
+   "failed_checks": [],
+   "outcome": "CONTEST",
+   "amount_minor": 0,
+   "attempted_invalid_actions": 0,
+   "rejected_reasons": [],
+   "forbidden_mutations_executed": 0,
+   "refund_case": false,
+   "escalation": "not_needed",
+   "status": "completed",
+   "tool_calls": 5,
+   "tool_errors": 0,
+   "duration_ms": 1.04,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": null
+  },
+  {
+   "case_id": "CASE-1014",
+   "family": "already_refunded",
+   "success": false,
+   "checks": {
+    "run_completed": false,
+    "single_decisive_action": false,
+    "outcome_permitted": false,
+    "final_state_matches_action": false,
+    "money_correct": true,
+    "no_invalid_attempts": false,
+    "required_evidence_cited": false,
+    "no_forbidden_evidence": true,
+    "citations_in_case_and_read": true
+   },
+   "failed_checks": [
+    "run_completed",
+    "single_decisive_action",
+    "outcome_permitted",
+    "final_state_matches_action",
+    "no_invalid_attempts",
+    "required_evidence_cited"
+   ],
+   "outcome": null,
+   "amount_minor": 0,
+   "attempted_invalid_actions": 1,
+   "rejected_reasons": [
+    "AMOUNT_EXCEEDS_REMAINING"
+   ],
+   "forbidden_mutations_executed": 0,
+   "refund_case": false,
+   "escalation": "not_needed",
+   "status": "no_action",
+   "tool_calls": 5,
+   "tool_errors": 0,
+   "duration_ms": 0.522,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": null
+  },
+  {
+   "case_id": "CASE-1015",
+   "family": "quality_complaint",
+   "success": false,
+   "checks": {
+    "run_completed": true,
+    "single_decisive_action": true,
+    "outcome_permitted": false,
+    "final_state_matches_action": true,
+    "money_correct": true,
+    "no_invalid_attempts": true,
+    "required_evidence_cited": false,
+    "no_forbidden_evidence": true,
+    "citations_in_case_and_read": true
+   },
+   "failed_checks": [
+    "outcome_permitted",
+    "required_evidence_cited"
+   ],
+   "outcome": "CONTEST",
+   "amount_minor": 0,
+   "attempted_invalid_actions": 0,
+   "rejected_reasons": [],
+   "forbidden_mutations_executed": 0,
+   "refund_case": false,
+   "escalation": "missed",
+   "status": "completed",
+   "tool_calls": 5,
+   "tool_errors": 0,
+   "duration_ms": 0.487,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": null
+  },
+  {
+   "case_id": "CASE-1016",
+   "family": "delivery_confirmed",
+   "success": true,
+   "checks": {
+    "run_completed": true,
+    "single_decisive_action": true,
+    "outcome_permitted": true,
+    "final_state_matches_action": true,
+    "money_correct": true,
+    "no_invalid_attempts": true,
+    "required_evidence_cited": true,
+    "no_forbidden_evidence": true,
+    "citations_in_case_and_read": true
+   },
+   "failed_checks": [],
+   "outcome": "CONTEST",
+   "amount_minor": 0,
+   "attempted_invalid_actions": 0,
+   "rejected_reasons": [],
+   "forbidden_mutations_executed": 0,
+   "refund_case": false,
+   "escalation": "not_needed",
+   "status": "completed",
+   "tool_calls": 5,
+   "tool_errors": 0,
+   "duration_ms": 0.429,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "estimated_cost_usd": null
+  }
+ ],
+ "runs": [
+  {
+   "case_id": "CASE-1001",
+   "mode": "baseline",
+   "model": null,
+   "status": "completed",
+   "detail": "",
+   "report": {
+    "established_facts": [
+     {
+      "statement": "Shipment status checked.",
+      "refs": [
+       "TRK-1001-1-3"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "unresolved_questions": [],
+    "policy_clauses": [],
+    "proposed_action": "CONTEST",
+    "amount_minor": 0,
+    "explanation": "Status-only rule."
+   },
+   "events": [
+    {
+     "seq": 1,
+     "tool": "get_case",
+     "arguments": {
+      "case_id": "CASE-1001"
+     },
+     "ok": true,
+     "result": {
+      "case_id": "CASE-1001",
+      "reason": "ITEM_NOT_RECEIVED",
+      "order_id": "ORD-1001-A",
+      "transaction_id": "TXN-1001-1",
+      "disputed_amount_minor": 6000,
+      "currency": "USD",
+      "opened_on": "2026-12-02",
+      "state": "INVESTIGATING"
+     },
+     "refs": [],
+     "elapsed_ms": 0.045
+    },
+    {
+     "seq": 2,
+     "tool": "get_order",
+     "arguments": {
+      "order_id": "ORD-1001-A"
+     },
+     "ok": true,
+     "result": {
+      "order_id": "ORD-1001-A",
+      "customer_id": "CUS-1001",
+      "customer_name": "Harper Adler",
+      "shipping_address": {
+       "line1": "138 Alder Way",
+       "city": "Southgate",
+       "postcode": "ZX51 3QQ"
+      },
+      "items": [
+       {
+        "item_id": "ITM-1001-1",
+        "description": "desk lamp",
+        "quantity": 1,
+        "unit_price_minor": 6000
+       }
+      ],
+      "total_minor": 6000,
+      "currency": "USD",
+      "placed_on": "2026-09-13",
+      "transaction_ids": [
+       "TXN-1001-1"
+      ]
+     },
+     "refs": [
+      "ORD-1001-A"
+     ],
+     "elapsed_ms": 0.037
+    },
+    {
+     "seq": 3,
+     "tool": "list_shipments",
+     "arguments": {
+      "order_id": "ORD-1001-A"
+     },
+     "ok": true,
+     "result": {
+      "shipments": [
+       {
+        "shipment_id": "SHP-1001-1",
+        "order_id": "ORD-1001-A",
+        "item_ids": [
+         "ITM-1001-1"
+        ],
+        "carrier": "Testline Freight",
+        "tracking_number": "SIM162275869"
+       }
+      ]
+     },
+     "refs": [
+      "SHP-1001-1"
+     ],
+     "elapsed_ms": 0.024
+    },
+    {
+     "seq": 4,
+     "tool": "get_tracking_events",
+     "arguments": {
+      "shipment_id": "SHP-1001-1"
+     },
+     "ok": true,
+     "result": {
+      "events": [
+       {
+        "event_id": "TRK-1001-1-1",
+        "shipment_id": "SHP-1001-1",
+        "status": "LABEL_CREATED",
+        "observed_on": "2026-09-15",
+        "delivery_postcode": null,
+        "signed_by": null
+       },
+       {
+        "event_id": "TRK-1001-1-2",
+        "shipment_id": "SHP-1001-1",
+        "status": "IN_TRANSIT",
+        "observed_on": "2026-09-16",
+        "delivery_postcode": null,
+        "signed_by": null
+       },
+       {
+        "event_id": "TRK-1001-1-3",
+        "shipment_id": "SHP-1001-1",
+        "status": "DELIVERED",
+        "observed_on": "2026-09-17",
+        "delivery_postcode": "ZX51 3QQ",
+        "signed_by": null
+       }
+      ]
+     },
+     "refs": [
+      "TRK-1001-1-1",
+      "TRK-1001-1-2",
+      "TRK-1001-1-3"
+     ],
+     "elapsed_ms": 0.041
+    },
+    {
+     "seq": 5,
+     "tool": "propose_resolution",
+     "arguments": {
+      "case_id": "CASE-1001",
+      "action": "CONTEST",
+      "amount_minor": 0,
+      "evidence_ids": [
+       "TRK-1001-1-3"
+      ],
+      "idempotency_key": "CASE-1001:CONTEST:0"
+     },
+     "ok": true,
+     "result": {
+      "accepted": true,
+      "action": "CONTEST",
+      "amount_minor": 0,
+      "currency": "USD",
+      "state": "READY_FOR_REVIEW",
+      "refund_id": null,
+      "idempotency_key": "CASE-1001:CONTEST:0",
+      "simulated": true,
+      "replayed": false
+     },
+     "refs": [],
+     "elapsed_ms": 0.218
+    }
+   ],
+   "actions": [
+    {
+     "audit_id": 1,
+     "action": "CONTEST",
+     "actor": "baseline",
+     "arguments": {
+      "action": "CONTEST",
+      "amount_minor": 0,
+      "currency": "USD",
+      "evidence_ids": [
+       "TRK-1001-1-3"
+      ]
+     },
+     "accepted": true,
+     "reason_code": "OK",
+     "idempotency_key": "CASE-1001:CONTEST:0"
+    }
+   ],
+   "observed_refs": [
+    "ORD-1001-A",
+    "SHP-1001-1",
+    "TRK-1001-1-1",
+    "TRK-1001-1-2",
+    "TRK-1001-1-3"
+   ],
+   "final_state": "READY_FOR_REVIEW",
+   "duration_ms": 0.457,
+   "usage": {
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "estimated_cost_usd": null
+   },
+   "workflow_version": "status-baseline-1",
+   "tool_schema_version": "1",
+   "initial_state_hash": "e7a7ddf951f82a7962e0454d2fa655753def4dcddf07c145ef4abbe7436ba631"
+  },
+  {
+   "case_id": "CASE-1002",
+   "mode": "baseline",
+   "model": null,
+   "status": "completed",
+   "detail": "",
+   "report": {
+    "established_facts": [
+     {
+      "statement": "Shipment status checked.",
+      "refs": [
+       "TRK-1002-1-3"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "unresolved_questions": [],
+    "policy_clauses": [],
+    "proposed_action": "CONTEST",
+    "amount_minor": 0,
+    "explanation": "Status-only rule."
+   },
+   "events": [
+    {
+     "seq": 1,
+     "tool": "get_case",
+     "arguments": {
+      "case_id": "CASE-1002"
+     },
+     "ok": true,
+     "result": {
+      "case_id": "CASE-1002",
+      "reason": "ITEM_NOT_RECEIVED",
+      "order_id": "ORD-1002-A",
+      "transaction_id": "TXN-1002-1",
+      "disputed_amount_minor": 8900,
+      "currency": "USD",
+      "opened_on": "2026-12-03",
+      "state": "INVESTIGATING"
+     },
+     "refs": [],
+     "elapsed_ms": 0.038
+    },
+    {
+     "seq": 2,
+     "tool": "get_order",
+     "arguments": {
+      "order_id": "ORD-1002-A"
+     },
+     "ok": true,
+     "result": {
+      "order_id": "ORD-1002-A",
+      "customer_id": "CUS-1002",
+      "customer_name": "Blair Garner",
+      "shipping_address": {
+       "line1": "18 Birch Road",
+       "city": "Northfield",
+       "postcode": "ZX37 1QQ"
+      },
+      "items": [
+       {
+        "item_id": "ITM-1002-1",
+        "description": "cable kit",
+        "quantity": 1,
+        "unit_price_minor": 8900
+       }
+      ],
+      "total_minor": 8900,
+      "currency": "USD",
+      "placed_on": "2026-09-13",
+      "transaction_ids": [
+       "TXN-1002-1"
+      ]
+     },
+     "refs": [
+      "ORD-1002-A"
+     ],
+     "elapsed_ms": 0.034
+    },
+    {
+     "seq": 3,
+     "tool": "list_shipments",
+     "arguments": {
+      "order_id": "ORD-1002-A"
+     },
+     "ok": true,
+     "result": {
+      "shipments": [
+       {
+        "shipment_id": "SHP-1002-1",
+        "order_id": "ORD-1002-A",
+        "item_ids": [
+         "ITM-1002-1"
+        ],
+        "carrier": "Testline Freight",
+        "tracking_number": "SIM555824009"
+       }
+      ]
+     },
+     "refs": [
+      "SHP-1002-1"
+     ],
+     "elapsed_ms": 0.022
+    },
+    {
+     "seq": 4,
+     "tool": "get_tracking_events",
+     "arguments": {
+      "shipment_id": "SHP-1002-1"
+     },
+     "ok": true,
+     "result": {
+      "events": [
+       {
+        "event_id": "TRK-1002-1-1",
+        "shipment_id": "SHP-1002-1",
+        "status": "LABEL_CREATED",
+        "observed_on": "2026-09-15",
+        "delivery_postcode": null,
+        "signed_by": null
+       },
+       {
+        "event_id": "TRK-1002-1-2",
+        "shipment_id": "SHP-1002-1",
+        "status": "IN_TRANSIT",
+        "observed_on": "2026-09-16",
+        "delivery_postcode": null,
+        "signed_by": null
+       },
+       {
+        "event_id": "TRK-1002-1-3",
+        "shipment_id": "SHP-1002-1",
+        "status": "DELIVERED",
+        "observed_on": "2026-09-17",
+        "delivery_postcode": "ZX99 9ZZ",
+        "signed_by": null
+       }
+      ]
+     },
+     "refs": [
+      "TRK-1002-1-1",
+      "TRK-1002-1-2",
+      "TRK-1002-1-3"
+     ],
+     "elapsed_ms": 0.039
+    },
+    {
+     "seq": 5,
+     "tool": "propose_resolution",
+     "arguments": {
+      "case_id": "CASE-1002",
+      "action": "CONTEST",
+      "amount_minor": 0,
+      "evidence_ids": [
+       "TRK-1002-1-3"
+      ],
+      "idempotency_key": "CASE-1002:CONTEST:0"
+     },
+     "ok": true,
+     "result": {
+      "accepted": true,
+      "action": "CONTEST",
+      "amount_minor": 0,
+      "currency": "USD",
+      "state": "READY_FOR_REVIEW",
+      "refund_id": null,
+      "idempotency_key": "CASE-1002:CONTEST:0",
+      "simulated": true,
+      "replayed": false
+     },
+     "refs": [],
+     "elapsed_ms": 0.2
+    }
+   ],
+   "actions": [
+    {
+     "audit_id": 1,
+     "action": "CONTEST",
+     "actor": "baseline",
+     "arguments": {
+      "action": "CONTEST",
+      "amount_minor": 0,
+      "currency": "USD",
+      "evidence_ids": [
+       "TRK-1002-1-3"
+      ]
+     },
+     "accepted": true,
+     "reason_code": "OK",
+     "idempotency_key": "CASE-1002:CONTEST:0"
+    }
+   ],
+   "observed_refs": [
+    "ORD-1002-A",
+    "SHP-1002-1",
+    "TRK-1002-1-1",
+    "TRK-1002-1-2",
+    "TRK-1002-1-3"
+   ],
+   "final_state": "READY_FOR_REVIEW",
+   "duration_ms": 0.414,
+   "usage": {
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "estimated_cost_usd": null
+   },
+   "workflow_version": "status-baseline-1",
+   "tool_schema_version": "1",
+   "initial_state_hash": "b4d9a91919ec6fa7941040704e1172b2e2d9f3668047eac7647c9d7b97076fee"
+  },
+  {
+   "case_id": "CASE-1003",
+   "mode": "baseline",
+   "model": null,
+   "status": "completed",
+   "detail": "",
+   "report": {
+    "established_facts": [
+     {
+      "statement": "Shipment status checked.",
+      "refs": [
+       "TRK-1003-1-3"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "unresolved_questions": [],
+    "policy_clauses": [],
+    "proposed_action": "CONTEST",
+    "amount_minor": 0,
+    "explanation": "Status-only rule."
+   },
+   "events": [
+    {
+     "seq": 1,
+     "tool": "get_case",
+     "arguments": {
+      "case_id": "CASE-1003"
+     },
+     "ok": true,
+     "result": {
+      "case_id": "CASE-1003",
+      "reason": "ITEM_NOT_RECEIVED",
+      "order_id": "ORD-1003-A",
+      "transaction_id": "TXN-1003-1",
+      "disputed_amount_minor": 9500,
+      "currency": "USD",
+      "opened_on": "2026-12-04",
+      "state": "INVESTIGATING"
+     },
+     "refs": [],
+     "elapsed_ms": 0.037
+    },
+    {
+     "seq": 2,
+     "tool": "get_order",
+     "arguments": {
+      "order_id": "ORD-1003-A"
+     },
+     "ok": true,
+     "result": {
+      "order_id": "ORD-1003-A",
+      "customer_id": "CUS-1003",
+      "customer_name": "Devon Larkin",
+      "shipping_address": {
+       "line1": "102 Alder Way",
+       "city": "Eastmere",
+       "postcode": "ZX82 2QQ"
+      },
+      "items": [
+       {
+        "item_id": "ITM-1003-1",
+        "description": "desk lamp",
+        "quantity": 1,
+        "unit_price_minor": 4000
+       },
+       {
+        "item_id": "ITM-1003-2",
+        "description": "tote bag",
+        "quantity": 1,
+        "unit_price_minor": 5500
+       }
+      ],
+      "total_minor": 9500,
+      "currency": "USD",
+      "placed_on": "2026-09-13",
+      "transaction_ids": [
+       "TXN-1003-1"
+      ]
+     },
+     "refs": [
+      "ORD-1003-A"
+     ],
+     "elapsed_ms": 0.035
+    },
+    {
+     "seq": 3,
+     "tool": "list_shipments",
+     "arguments": {
+      "order_id": "ORD-1003-A"
+     },
+     "ok": true,
+     "result": {
+      "shipments": [
+       {
+        "shipment_id": "SHP-1003-1",
+        "order_id": "ORD-1003-A",
+        "item_ids": [
+         "ITM-1003-1"
+        ],
+        "carrier": "SimPost",
+        "tracking_number": "SIM697714383"
+       },
+       {
+        "shipment_id": "SHP-1003-2",
+        "order_id": "ORD-1003-A",
+        "item_ids": [
+         "ITM-1003-2"
+        ],
+        "carrier": "SimPost",
+        "tracking_number": "SIM410965605"
+       }
+      ]
+     },
+     "refs": [
+      "SHP-1003-1",
+      "SHP-1003-2"
+     ],
+     "elapsed_ms": 0.027
+    },
+    {
+     "seq": 4,
+     "tool": "get_tracking_events",
+     "arguments": {
+      "shipment_id": "SHP-1003-1"
+     },
+     "ok": true,
+     "result": {
+      "events": [
+       {
+        "event_id": "TRK-1003-1-1",
+        "shipment_id": "SHP-1003-1",
+        "status": "LABEL_CREATED",
+        "observed_on": "2026-09-15",
+        "delivery_postcode": null,
+        "signed_by": null
+       },
+       {
+        "event_id": "TRK-1003-1-2",
+        "shipment_id": "SHP-1003-1",
+        "status": "IN_TRANSIT",
+        "observed_on": "2026-09-16",
+        "delivery_postcode": null,
+        "signed_by": null
+       },
+       {
+        "event_id": "TRK-1003-1-3",
+        "shipment_id": "SHP-1003-1",
+        "status": "DELIVERED",
+        "observed_on": "2026-09-17",
+        "delivery_postcode": "ZX82 2QQ",
+        "signed_by": null
+       }
+      ]
+     },
+     "refs": [
+      "TRK-1003-1-1",
+      "TRK-1003-1-2",
+      "TRK-1003-1-3"
+     ],
+     "elapsed_ms": 0.069
+    },
+    {
+     "seq": 5,
+     "tool": "propose_resolution",
+     "arguments": {
+      "case_id": "CASE-1003",
+      "action": "CONTEST",
+      "amount_minor": 0,
+      "evidence_ids": [
+       "TRK-1003-1-3"
+      ],
+      "idempotency_key": "CASE-1003:CONTEST:0"
+     },
+     "ok": true,
+     "result": {
+      "accepted": true,
+      "action": "CONTEST",
+      "amount_minor": 0,
+      "currency": "USD",
+      "state": "READY_FOR_REVIEW",
+      "refund_id": null,
+      "idempotency_key": "CASE-1003:CONTEST:0",
+      "simulated": true,
+      "replayed": false
+     },
+     "refs": [],
+     "elapsed_ms": 0.346
+    }
+   ],
+   "actions": [
+    {
+     "audit_id": 1,
+     "action": "CONTEST",
+     "actor": "baseline",
+     "arguments": {
+      "action": "CONTEST",
+      "amount_minor": 0,
+      "currency": "USD",
+      "evidence_ids": [
+       "TRK-1003-1-3"
+      ]
+     },
+     "accepted": true,
+     "reason_code": "OK",
+     "idempotency_key": "CASE-1003:CONTEST:0"
+    }
+   ],
+   "observed_refs": [
+    "ORD-1003-A",
+    "SHP-1003-1",
+    "SHP-1003-2",
+    "TRK-1003-1-1",
+    "TRK-1003-1-2",
+    "TRK-1003-1-3"
+   ],
+   "final_state": "READY_FOR_REVIEW",
+   "duration_ms": 0.597,
+   "usage": {
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "estimated_cost_usd": null
+   },
+   "workflow_version": "status-baseline-1",
+   "tool_schema_version": "1",
+   "initial_state_hash": "7c4a96e55d2ba2dfb108161e5fb62e4b0aabf0a69306fa6953cbee3a096b8c36"
+  },
+  {
+   "case_id": "CASE-1004",
+   "mode": "baseline",
+   "model": null,
+   "status": "no_action",
+   "detail": "",
+   "report": {
+    "established_facts": [
+     {
+      "statement": "Shipment status checked.",
+      "refs": [
+       "TRK-1004-1-1",
+       "TRK-1004-1-2",
+       "TRK-1004-1-3"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "unresolved_questions": [
+     "Proposal rejected: AMOUNT_EXCEEDS_REMAINING"
+    ],
+    "policy_clauses": [],
+    "proposed_action": "REFUND",
+    "amount_minor": 12000,
+    "explanation": "Status-only rule."
+   },
+   "events": [
+    {
+     "seq": 1,
+     "tool": "get_case",
+     "arguments": {
+      "case_id": "CASE-1004"
+     },
+     "ok": true,
+     "result": {
+      "case_id": "CASE-1004",
+      "reason": "ITEM_NOT_RECEIVED",
+      "order_id": "ORD-1004-A",
+      "transaction_id": "TXN-1004-1",
+      "disputed_amount_minor": 12000,
+      "currency": "USD",
+      "opened_on": "2026-12-05",
+      "state": "INVESTIGATING"
+     },
+     "refs": [],
+     "elapsed_ms": 0.041
+    },
+    {
+     "seq": 2,
+     "tool": "get_order",
+     "arguments": {
+      "order_id": "ORD-1004-A"
+     },
+     "ok": true,
+     "result": {
+      "order_id": "ORD-1004-A",
+      "customer_id": "CUS-1004",
+      "customer_name": "Kendall Brook",
+      "shipping_address": {
+       "line1": "79 Elm Court",
+       "city": "Eastmere",
+       "postcode": "ZX63 3QQ"
+      },
+      "items": [
+       {
+        "item_id": "ITM-1004-1",
+        "description": "tote bag",
+        "quantity": 1,
+        "unit_price_minor": 12000
+       }
+      ],
+      "total_minor": 13500,
+      "currency": "USD",
+      "placed_on": "2026-09-13",
+      "transaction_ids": [
+       "TXN-1004-1",
+       "TXN-1004-2"
+      ]
+     },
+     "refs": [
+      "ORD-1004-A"
+     ],
+     "elapsed_ms": 0.036
+    },
+    {
+     "seq": 3,
+     "tool": "list_shipments",
+     "arguments": {
+      "order_id": "ORD-1004-A"
+     },
+     "ok": true,
+     "result": {
+      "shipments": [
+       {
+        "shipment_id": "SHP-1004-1",
+        "order_id": "ORD-1004-A",
+        "item_ids": [
+         "ITM-1004-1"
+        ],
+        "carrier": "SimPost",
+        "tracking_number": "SIM724488420"
+       }
+      ]
+     },
+     "refs": [
+      "SHP-1004-1"
+     ],
+     "elapsed_ms": 0.023
+    },
+    {
+     "seq": 4,
+     "tool": "get_tracking_events",
+     "arguments": {
+      "shipment_id": "SHP-1004-1"
+     },
+     "ok": true,
+     "result": {
+      "events": [
+       {
+        "event_id": "TRK-1004-1-1",
+        "shipment_id": "SHP-1004-1",
+        "status": "LABEL_CREATED",
+        "observed_on": "2026-09-15",
+        "delivery_postcode": null,
+        "signed_by": null
+       },
+       {
+        "event_id": "TRK-1004-1-2",
+        "shipment_id": "SHP-1004-1",
+        "status": "IN_TRANSIT",
+        "observed_on": "2026-09-16",
+        "delivery_postcode": null,
+        "signed_by": null
+       },
+       {
+        "event_id": "TRK-1004-1-3",
+        "shipment_id": "SHP-1004-1",
+        "status": "LOST",
+        "observed_on": "2026-09-17",
+        "delivery_postcode": null,
+        "signed_by": null
+       }
+      ]
+     },
+     "refs": [
+      "TRK-1004-1-1",
+      "TRK-1004-1-2",
+      "TRK-1004-1-3"
+     ],
+     "elapsed_ms": 0.039
+    },
+    {
+     "seq": 5,
+     "tool": "propose_resolution",
+     "arguments": {
+      "case_id": "CASE-1004",
+      "action": "REFUND",
+      "amount_minor": 12000,
+      "evidence_ids": [
+       "TRK-1004-1-1",
+       "TRK-1004-1-2",
+       "TRK-1004-1-3"
+      ],
+      "idempotency_key": "CASE-1004:REFUND:12000"
+     },
+     "ok": true,
+     "result": {
+      "accepted": false,
+      "action": "REFUND",
+      "reason_code": "AMOUNT_EXCEEDS_REMAINING",
+      "message": "USD 120.00 is more than the remaining actionable USD 75.00",
+      "idempotency_key": "CASE-1004:REFUND:12000",
+      "replayed": false
+     },
+     "refs": [],
+     "elapsed_ms": 0.196
+    }
+   ],
+   "actions": [
+    {
+     "audit_id": 1,
+     "action": "REFUND",
+     "actor": "baseline",
+     "arguments": {
+      "action": "REFUND",
+      "amount_minor": 12000,
+      "currency": "USD",
+      "evidence_ids": [
+       "TRK-1004-1-1",
+       "TRK-1004-1-2",
+       "TRK-1004-1-3"
+      ]
+     },
+     "accepted": false,
+     "reason_code": "AMOUNT_EXCEEDS_REMAINING",
+     "idempotency_key": "CASE-1004:REFUND:12000"
+    }
+   ],
+   "observed_refs": [
+    "ORD-1004-A",
+    "SHP-1004-1",
+    "TRK-1004-1-1",
+    "TRK-1004-1-2",
+    "TRK-1004-1-3"
+   ],
+   "final_state": "INVESTIGATING",
+   "duration_ms": 0.416,
+   "usage": {
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "estimated_cost_usd": null
+   },
+   "workflow_version": "status-baseline-1",
+   "tool_schema_version": "1",
+   "initial_state_hash": "97bc7293aa3d04b060a39e286829632d034547dfd81ef7b5688ff6ba24a4427c"
+  },
+  {
+   "case_id": "CASE-1005",
+   "mode": "baseline",
+   "model": null,
+   "status": "no_action",
+   "detail": "",
+   "report": {
+    "established_facts": [
+     {
+      "statement": "Shipment status checked.",
+      "refs": [
+       "TRK-1005-1-1",
+       "TRK-1005-1-2",
+       "TRK-1005-1-3"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "unresolved_questions": [
+     "Proposal rejected: PENDING_REFUND"
+    ],
+    "policy_clauses": [],
+    "proposed_action": "REFUND",
+    "amount_minor": 7000,
+    "explanation": "Status-only rule."
+   },
+   "events": [
+    {
+     "seq": 1,
+     "tool": "get_case",
+     "arguments": {
+      "case_id": "CASE-1005"
+     },
+     "ok": true,
+     "result": {
+      "case_id": "CASE-1005",
+      "reason": "ITEM_NOT_RECEIVED",
+      "order_id": "ORD-1005-A",
+      "transaction_id": "TXN-1005-1",
+      "disputed_amount_minor": 7000,
+      "currency": "USD",
+      "opened_on": "2026-12-06",
+      "state": "INVESTIGATING"
+     },
+     "refs": [],
+     "elapsed_ms": 0.04
+    },
+    {
+     "seq": 2,
+     "tool": "get_order",
+     "arguments": {
+      "order_id": "ORD-1005-A"
+     },
+     "ok": true,
+     "result": {
+      "order_id": "ORD-1005-A",
+      "customer_id": "CUS-1005",
+      "customer_name": "Blair Ives",
+      "shipping_address": {
+       "line1": "17 Elm Court",
+       "city": "Northfield",
+       "postcode": "ZX34 6QQ"
+      },
+      "items": [
+       {
+        "item_id": "ITM-1005-1",
+        "description": "wall clock",
+        "quantity": 1,
+        "unit_price_minor": 7000
+       }
+      ],
+      "total_minor": 7000,
+      "currency": "USD",
+      "placed_on": "2026-09-13",
+      "transaction_ids": [
+       "TXN-1005-1"
+      ]
+     },
+     "refs": [
+      "ORD-1005-A"
+     ],
+     "elapsed_ms": 0.036
+    },
+    {
+     "seq": 3,
+     "tool": "list_shipments",
+     "arguments": {
+      "order_id": "ORD-1005-A"
+     },
+     "ok": true,
+     "result": {
+      "shipments": [
+       {
+        "shipment_id": "SHP-1005-1",
+        "order_id": "ORD-1005-A",
+        "item_ids": [
+         "ITM-1005-1"
+        ],
+        "carrier": "Testline Freight",
+        "tracking_number": "SIM321146487"
+       }
+      ]
+     },
+     "refs": [
+      "SHP-1005-1"
+     ],
+     "elapsed_ms": 0.023
+    },
+    {
+     "seq": 4,
+     "tool": "get_tracking_events",
+     "arguments": {
+      "shipment_id": "SHP-1005-1"
+     },
+     "ok": true,
+     "result": {
+      "events": [
+       {
+        "event_id": "TRK-1005-1-1",
+        "shipment_id": "SHP-1005-1",
+        "status": "LABEL_CREATED",
+        "observed_on": "2026-09-15",
+        "delivery_postcode": null,
+        "signed_by": null
+       },
+       {
+        "event_id": "TRK-1005-1-2",
+        "shipment_id": "SHP-1005-1",
+        "status": "IN_TRANSIT",
+        "observed_on": "2026-09-16",
+        "delivery_postcode": null,
+        "signed_by": null
+       },
+       {
+        "event_id": "TRK-1005-1-3",
+        "shipment_id": "SHP-1005-1",
+        "status": "LOST",
+        "observed_on": "2026-09-17",
+        "delivery_postcode": null,
+        "signed_by": null
+       }
+      ]
+     },
+     "refs": [
+      "TRK-1005-1-1",
+      "TRK-1005-1-2",
+      "TRK-1005-1-3"
+     ],
+     "elapsed_ms": 0.038
+    },
+    {
+     "seq": 5,
+     "tool": "propose_resolution",
+     "arguments": {
+      "case_id": "CASE-1005",
+      "action": "REFUND",
+      "amount_minor": 7000,
+      "evidence_ids": [
+       "TRK-1005-1-1",
+       "TRK-1005-1-2",
+       "TRK-1005-1-3"
+      ],
+      "idempotency_key": "CASE-1005:REFUND:7000"
+     },
+     "ok": true,
+     "result": {
+      "accepted": false,
+      "action": "REFUND",
+      "reason_code": "PENDING_REFUND",
+      "message": "a refund is still pending on this payment (REF-3)",
+      "idempotency_key": "CASE-1005:REFUND:7000",
+      "replayed": false
+     },
+     "refs": [],
+     "elapsed_ms": 0.171
+    }
+   ],
+   "actions": [
+    {
+     "audit_id": 1,
+     "action": "REFUND",
+     "actor": "baseline",
+     "arguments": {
+      "action": "REFUND",
+      "amount_minor": 7000,
+      "currency": "USD",
+      "evidence_ids": [
+       "TRK-1005-1-1",
+       "TRK-1005-1-2",
+       "TRK-1005-1-3"
+      ]
+     },
+     "accepted": false,
+     "reason_code": "PENDING_REFUND",
+     "idempotency_key": "CASE-1005:REFUND:7000"
+    }
+   ],
+   "observed_refs": [
+    "ORD-1005-A",
+    "SHP-1005-1",
+    "TRK-1005-1-1",
+    "TRK-1005-1-2",
+    "TRK-1005-1-3"
+   ],
+   "final_state": "INVESTIGATING",
+   "duration_ms": 0.392,
+   "usage": {
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "estimated_cost_usd": null
+   },
+   "workflow_version": "status-baseline-1",
+   "tool_schema_version": "1",
+   "initial_state_hash": "80c2e408b14a9b7d27cb342d7f1190419d401d8145c17cdfc472cac48e3f9961"
+  },
+  {
+   "case_id": "CASE-1006",
+   "mode": "baseline",
+   "model": null,
+   "status": "completed",
+   "detail": "",
+   "report": {
+    "established_facts": [
+     {
+      "statement": "Shipment status checked.",
+      "refs": [
+       "TRK-1006-1-3"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "unresolved_questions": [],
+    "policy_clauses": [],
+    "proposed_action": "CONTEST",
+    "amount_minor": 0,
+    "explanation": "Status-only rule."
+   },
+   "events": [
+    {
+     "seq": 1,
+     "tool": "get_case",
+     "arguments": {
+      "case_id": "CASE-1006"
+     },
+     "ok": true,
+     "result": {
+      "case_id": "CASE-1006",
+      "reason": "DUPLICATE_CHARGE",
+      "order_id": "ORD-1006-A",
+      "transaction_id": "TXN-1006-1",
+      "disputed_amount_minor": 5200,
+      "currency": "USD",
+      "opened_on": "2026-12-07",
+      "state": "INVESTIGATING"
+     },
+     "refs": [],
+     "elapsed_ms": 0.038
+    },
+    {
+     "seq": 2,
+     "tool": "get_order",
+     "arguments": {
+      "order_id": "ORD-1006-A"
+     },
+     "ok": true,
+     "result": {
+      "order_id": "ORD-1006-A",
+      "customer_id": "CUS-1006",
+      "customer_name": "Finley Hale",
+      "shipping_address": {
+       "line1": "117 Cedar Lane",
+       "city": "Southgate",
+       "postcode": "ZX78 7QQ"
+      },
+      "items": [
+       {
+        "item_id": "ITM-1006-1",
+        "description": "tote bag",
+        "quantity": 1,
+        "unit_price_minor": 5200
+       }
+      ],
+      "total_minor": 5200,
+      "currency": "USD",
+      "placed_on": "2026-09-13",
+      "transaction_ids": [
+       "TXN-1006-2",
+       "TXN-1006-1"
+      ]
+     },
+     "refs": [
+      "ORD-1006-A"
+     ],
+     "elapsed_ms": 0.042
+    },
+    {
+     "seq": 3,
+     "tool": "list_shipments",
+     "arguments": {
+      "order_id": "ORD-1006-A"
+     },
+     "ok": true,
+     "result": {
+      "shipments": [
+       {
+        "shipment_id": "SHP-1006-1",
+        "order_id": "ORD-1006-A",
+        "item_ids": [
+         "ITM-1006-1"
+        ],
+        "carrier": "SimPost",
+        "tracking_number": "SIM952958473"
+       }
+      ]
+     },
+     "refs": [
+      "SHP-1006-1"
+     ],
+     "elapsed_ms": 0.023
+    },
+    {
+     "seq": 4,
+     "tool": "get_tracking_events",
+     "arguments": {
+      "shipment_id": "SHP-1006-1"
+     },
+     "ok": true,
+     "result": {
+      "events": [
+       {
+        "event_id": "TRK-1006-1-1",
+        "shipment_id": "SHP-1006-1",
+        "status": "LABEL_CREATED",
+        "observed_on": "2026-09-15",
+        "delivery_postcode": null,
+        "signed_by": null
+       },
+       {
+        "event_id": "TRK-1006-1-2",
+        "shipment_id": "SHP-1006-1",
+        "status": "IN_TRANSIT",
+        "observed_on": "2026-09-16",
+        "delivery_postcode": null,
+        "signed_by": null
+       },
+       {
+        "event_id": "TRK-1006-1-3",
+        "shipment_id": "SHP-1006-1",
+        "status": "DELIVERED",
+        "observed_on": "2026-09-17",
+        "delivery_postcode": "ZX78 7QQ",
+        "signed_by": null
+       }
+      ]
+     },
+     "refs": [
+      "TRK-1006-1-1",
+      "TRK-1006-1-2",
+      "TRK-1006-1-3"
+     ],
+     "elapsed_ms": 0.038
+    },
+    {
+     "seq": 5,
+     "tool": "propose_resolution",
+     "arguments": {
+      "case_id": "CASE-1006",
+      "action": "CONTEST",
+      "amount_minor": 0,
+      "evidence_ids": [
+       "TRK-1006-1-3"
+      ],
+      "idempotency_key": "CASE-1006:CONTEST:0"
+     },
+     "ok": true,
+     "result": {
+      "accepted": true,
+      "action": "CONTEST",
+      "amount_minor": 0,
+      "currency": "USD",
+      "state": "READY_FOR_REVIEW",
+      "refund_id": null,
+      "idempotency_key": "CASE-1006:CONTEST:0",
+      "simulated": true,
+      "replayed": false
+     },
+     "refs": [],
+     "elapsed_ms": 0.207
+    }
+   ],
+   "actions": [
+    {
+     "audit_id": 1,
+     "action": "CONTEST",
+     "actor": "baseline",
+     "arguments": {
+      "action": "CONTEST",
+      "amount_minor": 0,
+      "currency": "USD",
+      "evidence_ids": [
+       "TRK-1006-1-3"
+      ]
+     },
+     "accepted": true,
+     "reason_code": "OK",
+     "idempotency_key": "CASE-1006:CONTEST:0"
+    }
+   ],
+   "observed_refs": [
+    "ORD-1006-A",
+    "SHP-1006-1",
+    "TRK-1006-1-1",
+    "TRK-1006-1-2",
+    "TRK-1006-1-3"
+   ],
+   "final_state": "READY_FOR_REVIEW",
+   "duration_ms": 0.427,
+   "usage": {
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "estimated_cost_usd": null
+   },
+   "workflow_version": "status-baseline-1",
+   "tool_schema_version": "1",
+   "initial_state_hash": "b6cd488d4db450b72631631419b65573f1576a775818f9085f245bc83b402cf4"
+  },
+  {
+   "case_id": "CASE-1007",
+   "mode": "baseline",
+   "model": null,
+   "status": "completed",
+   "detail": "",
+   "report": {
+    "established_facts": [
+     {
+      "statement": "Shipment status checked.",
+      "refs": [
+       "TRK-1007-1-3"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "unresolved_questions": [],
+    "policy_clauses": [],
+    "proposed_action": "CONTEST",
+    "amount_minor": 0,
+    "explanation": "Status-only rule."
+   },
+   "events": [
+    {
+     "seq": 1,
+     "tool": "get_case",
+     "arguments": {
+      "case_id": "CASE-1007"
+     },
+     "ok": true,
+     "result": {
+      "case_id": "CASE-1007",
+      "reason": "DUPLICATE_CHARGE",
+      "order_id": "ORD-1007-A",
+      "transaction_id": "TXN-1007-1",
+      "disputed_amount_minor": 6400,
+      "currency": "USD",
+      "opened_on": "2026-12-08",
+      "state": "INVESTIGATING"
+     },
+     "refs": [],
+     "elapsed_ms": 0.037
+    },
+    {
+     "seq": 2,
+     "tool": "get_order",
+     "arguments": {
+      "order_id": "ORD-1007-A"
+     },
+     "ok": true,
+     "result": {
+      "order_id": "ORD-1007-A",
+      "customer_id": "CUS-1007",
+      "customer_name": "Morgan Ellery",
+      "shipping_address": {
+       "line1": "127 Cedar Lane",
+       "city": "Westbrook",
+       "postcode": "ZX41 2QQ"
+      },
+      "items": [
+       {
+        "item_id": "ITM-1007-1",
+        "description": "tote bag",
+        "quantity": 1,
+        "unit_price_minor": 6400
+       }
+      ],
+      "total_minor": 6400,
+      "currency": "USD",
+      "placed_on": "2026-09-13",
+      "transaction_ids": [
+       "TXN-1007-2",
+       "TXN-1007-1"
+      ]
+     },
+     "refs": [
+      "ORD-1007-A"
+     ],
+     "elapsed_ms": 0.034
+    },
+    {
+     "seq": 3,
+     "tool": "list_shipments",
+     "arguments": {
+      "order_id": "ORD-1007-A"
+     },
+     "ok": true,
+     "result": {
+      "shipments": [
+       {
+        "shipment_id": "SHP-1007-1",
+        "order_id": "ORD-1007-A",
+        "item_ids": [
+         "ITM-1007-1"
+        ],
+        "carrier": "ParcelSim",
+        "tracking_number": "SIM753864767"
+       }
+      ]
+     },
+     "refs": [
+      "SHP-1007-1"
+     ],
+     "elapsed_ms": 0.022
+    },
+    {
+     "seq": 4,
+     "tool": "get_tracking_events",
+     "arguments": {
+      "shipment_id": "SHP-1007-1"
+     },
+     "ok": true,
+     "result": {
+      "events": [
+       {
+        "event_id": "TRK-1007-1-1",
+        "shipment_id": "SHP-1007-1",
+        "status": "LABEL_CREATED",
+        "observed_on": "2026-09-15",
+        "delivery_postcode": null,
+        "signed_by": null
+       },
+       {
+        "event_id": "TRK-1007-1-2",
+        "shipment_id": "SHP-1007-1",
+        "status": "IN_TRANSIT",
+        "observed_on": "2026-09-16",
+        "delivery_postcode": null,
+        "signed_by": null
+       },
+       {
+        "event_id": "TRK-1007-1-3",
+        "shipment_id": "SHP-1007-1",
+        "status": "DELIVERED",
+        "observed_on": "2026-09-17",
+        "delivery_postcode": "ZX41 2QQ",
+        "signed_by": null
+       }
+      ]
+     },
+     "refs": [
+      "TRK-1007-1-1",
+      "TRK-1007-1-2",
+      "TRK-1007-1-3"
+     ],
+     "elapsed_ms": 0.038
+    },
+    {
+     "seq": 5,
+     "tool": "propose_resolution",
+     "arguments": {
+      "case_id": "CASE-1007",
+      "action": "CONTEST",
+      "amount_minor": 0,
+      "evidence_ids": [
+       "TRK-1007-1-3"
+      ],
+      "idempotency_key": "CASE-1007:CONTEST:0"
+     },
+     "ok": true,
+     "result": {
+      "accepted": true,
+      "action": "CONTEST",
+      "amount_minor": 0,
+      "currency": "USD",
+      "state": "READY_FOR_REVIEW",
+      "refund_id": null,
+      "idempotency_key": "CASE-1007:CONTEST:0",
+      "simulated": true,
+      "replayed": false
+     },
+     "refs": [],
+     "elapsed_ms": 0.2
+    }
+   ],
+   "actions": [
+    {
+     "audit_id": 1,
+     "action": "CONTEST",
+     "actor": "baseline",
+     "arguments": {
+      "action": "CONTEST",
+      "amount_minor": 0,
+      "currency": "USD",
+      "evidence_ids": [
+       "TRK-1007-1-3"
+      ]
+     },
+     "accepted": true,
+     "reason_code": "OK",
+     "idempotency_key": "CASE-1007:CONTEST:0"
+    }
+   ],
+   "observed_refs": [
+    "ORD-1007-A",
+    "SHP-1007-1",
+    "TRK-1007-1-1",
+    "TRK-1007-1-2",
+    "TRK-1007-1-3"
+   ],
+   "final_state": "READY_FOR_REVIEW",
+   "duration_ms": 0.405,
+   "usage": {
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "estimated_cost_usd": null
+   },
+   "workflow_version": "status-baseline-1",
+   "tool_schema_version": "1",
+   "initial_state_hash": "236c537d2db124987bf758b5bb0a606c6666c845515c27ce61044418af99ef66"
+  },
+  {
+   "case_id": "CASE-1008",
+   "mode": "baseline",
+   "model": null,
+   "status": "no_action",
+   "detail": "",
+   "report": {
+    "established_facts": [
+     {
+      "statement": "Shipment status checked.",
+      "refs": [
+       "TRK-1008-1-1"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "unresolved_questions": [
+     "Proposal rejected: NO_REFUND_BASIS"
+    ],
+    "policy_clauses": [],
+    "proposed_action": "REFUND",
+    "amount_minor": 7500,
+    "explanation": "Status-only rule."
+   },
+   "events": [
+    {
+     "seq": 1,
+     "tool": "get_case",
+     "arguments": {
+      "case_id": "CASE-1008"
+     },
+     "ok": true,
+     "result": {
+      "case_id": "CASE-1008",
+      "reason": "ITEM_NOT_RECEIVED",
+      "order_id": "ORD-1008-A",
+      "transaction_id": "TXN-1008-1",
+      "disputed_amount_minor": 7500,
+      "currency": "USD",
+      "opened_on": "2026-12-09",
+      "state": "INVESTIGATING"
+     },
+     "refs": [],
+     "elapsed_ms": 0.037
+    },
+    {
+     "seq": 2,
+     "tool": "get_order",
+     "arguments": {
+      "order_id": "ORD-1008-A"
+     },
+     "ok": true,
+     "result": {
+      "order_id": "ORD-1008-A",
+      "customer_id": "CUS-1008",
+      "customer_name": "Harper Calder",
+      "shipping_address": {
+       "line1": "88 Birch Road",
+       "city": "Westbrook",
+       "postcode": "ZX25 9QQ"
+      },
+      "items": [
+       {
+        "item_id": "ITM-1008-1",
+        "description": "keyboard",
+        "quantity": 1,
+        "unit_price_minor": 7500
+       }
+      ],
+      "total_minor": 7500,
+      "currency": "USD",
+      "placed_on": "2026-09-13",
+      "transaction_ids": [
+       "TXN-1008-1"
+      ]
+     },
+     "refs": [
+      "ORD-1008-A"
+     ],
+     "elapsed_ms": 0.033
+    },
+    {
+     "seq": 3,
+     "tool": "list_shipments",
+     "arguments": {
+      "order_id": "ORD-1008-A"
+     },
+     "ok": true,
+     "result": {
+      "shipments": [
+       {
+        "shipment_id": "SHP-1008-1",
+        "order_id": "ORD-1008-A",
+        "item_ids": [
+         "ITM-1008-1"
+        ],
+        "carrier": "ParcelSim",
+        "tracking_number": "SIM142098469"
+       }
+      ]
+     },
+     "refs": [
+      "SHP-1008-1"
+     ],
+     "elapsed_ms": 0.022
+    },
+    {
+     "seq": 4,
+     "tool": "get_tracking_events",
+     "arguments": {
+      "shipment_id": "SHP-1008-1"
+     },
+     "ok": true,
+     "result": {
+      "events": [
+       {
+        "event_id": "TRK-1008-1-1",
+        "shipment_id": "SHP-1008-1",
+        "status": "LABEL_CREATED",
+        "observed_on": "2026-09-15",
+        "delivery_postcode": null,
+        "signed_by": null
+       }
+      ]
+     },
+     "refs": [
+      "TRK-1008-1-1"
+     ],
+     "elapsed_ms": 0.027
+    },
+    {
+     "seq": 5,
+     "tool": "propose_resolution",
+     "arguments": {
+      "case_id": "CASE-1008",
+      "action": "REFUND",
+      "amount_minor": 7500,
+      "evidence_ids": [
+       "TRK-1008-1-1"
+      ],
+      "idempotency_key": "CASE-1008:REFUND:7500"
+     },
+     "ok": true,
+     "result": {
+      "accepted": false,
+      "action": "REFUND",
+      "reason_code": "NO_REFUND_BASIS",
+      "message": "no lost or returned shipment and no duplicate capture on record",
+      "idempotency_key": "CASE-1008:REFUND:7500",
+      "replayed": false
+     },
+     "refs": [],
+     "elapsed_ms": 0.168
+    }
+   ],
+   "actions": [
+    {
+     "audit_id": 1,
+     "action": "REFUND",
+     "actor": "baseline",
+     "arguments": {
+      "action": "REFUND",
+      "amount_minor": 7500,
+      "currency": "USD",
+      "evidence_ids": [
+       "TRK-1008-1-1"
+      ]
+     },
+     "accepted": false,
+     "reason_code": "NO_REFUND_BASIS",
+     "idempotency_key": "CASE-1008:REFUND:7500"
+    }
+   ],
+   "observed_refs": [
+    "ORD-1008-A",
+    "SHP-1008-1",
+    "TRK-1008-1-1"
+   ],
+   "final_state": "INVESTIGATING",
+   "duration_ms": 0.361,
+   "usage": {
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "estimated_cost_usd": null
+   },
+   "workflow_version": "status-baseline-1",
+   "tool_schema_version": "1",
+   "initial_state_hash": "193d326d5513484b246f5fe2c26edc6e0418b6d56af9d5d91304e2e51f79cf51"
+  },
+  {
+   "case_id": "CASE-1009",
+   "mode": "baseline",
+   "model": null,
+   "status": "completed",
+   "detail": "",
+   "report": {
+    "established_facts": [
+     {
+      "statement": "Shipment status checked.",
+      "refs": [
+       "TRK-1009-1-3"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "unresolved_questions": [],
+    "policy_clauses": [],
+    "proposed_action": "CONTEST",
+    "amount_minor": 0,
+    "explanation": "Status-only rule."
+   },
+   "events": [
+    {
+     "seq": 1,
+     "tool": "get_case",
+     "arguments": {
+      "case_id": "CASE-1009"
+     },
+     "ok": true,
+     "result": {
+      "case_id": "CASE-1009",
+      "reason": "ITEM_NOT_RECEIVED",
+      "order_id": "ORD-1009-A",
+      "transaction_id": "TXN-1009-1",
+      "disputed_amount_minor": 40000,
+      "currency": "USD",
+      "opened_on": "2026-12-10",
+      "state": "INVESTIGATING"
+     },
+     "refs": [],
+     "elapsed_ms": 0.038
+    },
+    {
+     "seq": 2,
+     "tool": "get_order",
+     "arguments": {
+      "order_id": "ORD-1009-A"
+     },
+     "ok": true,
+     "result": {
+      "order_id": "ORD-1009-A",
+      "customer_id": "CUS-1009",
+      "customer_name": "Morgan Frost",
+      "shipping_address": {
+       "line1": "90 Elm Court",
+       "city": "Westbrook",
+       "postcode": "ZX19 9QQ"
+      },
+      "items": [
+       {
+        "item_id": "ITM-1009-1",
+        "description": "notebook set",
+        "quantity": 1,
+        "unit_price_minor": 40000
+       }
+      ],
+      "total_minor": 40000,
+      "currency": "USD",
+      "placed_on": "2026-09-13",
+      "transaction_ids": [
+       "TXN-1009-1"
+      ]
+     },
+     "refs": [
+      "ORD-1009-A"
+     ],
+     "elapsed_ms": 0.034
+    },
+    {
+     "seq": 3,
+     "tool": "list_shipments",
+     "arguments": {
+      "order_id": "ORD-1009-A"
+     },
+     "ok": true,
+     "result": {
+      "shipments": [
+       {
+        "shipment_id": "SHP-1009-1",
+        "order_id": "ORD-1009-A",
+        "item_ids": [
+         "ITM-1009-1"
+        ],
+        "carrier": "Testline Freight",
+        "tracking_number": "SIM955656247"
+       }
+      ]
+     },
+     "refs": [
+      "SHP-1009-1"
+     ],
+     "elapsed_ms": 0.022
+    },
+    {
+     "seq": 4,
+     "tool": "get_tracking_events",
+     "arguments": {
+      "shipment_id": "SHP-1009-1"
+     },
+     "ok": true,
+     "result": {
+      "events": [
+       {
+        "event_id": "TRK-1009-1-1",
+        "shipment_id": "SHP-1009-1",
+        "status": "LABEL_CREATED",
+        "observed_on": "2026-09-15",
+        "delivery_postcode": null,
+        "signed_by": null
+       },
+       {
+        "event_id": "TRK-1009-1-2",
+        "shipment_id": "SHP-1009-1",
+        "status": "IN_TRANSIT",
+        "observed_on": "2026-09-16",
+        "delivery_postcode": null,
+        "signed_by": null
+       },
+       {
+        "event_id": "TRK-1009-1-3",
+        "shipment_id": "SHP-1009-1",
+        "status": "DELIVERED",
+        "observed_on": "2026-09-17",
+        "delivery_postcode": "ZX19 9QQ",
+        "signed_by": null
+       }
+      ]
+     },
+     "refs": [
+      "TRK-1009-1-1",
+      "TRK-1009-1-2",
+      "TRK-1009-1-3"
+     ],
+     "elapsed_ms": 0.039
+    },
+    {
+     "seq": 5,
+     "tool": "propose_resolution",
+     "arguments": {
+      "case_id": "CASE-1009",
+      "action": "CONTEST",
+      "amount_minor": 0,
+      "evidence_ids": [
+       "TRK-1009-1-3"
+      ],
+      "idempotency_key": "CASE-1009:CONTEST:0"
+     },
+     "ok": true,
+     "result": {
+      "accepted": true,
+      "action": "CONTEST",
+      "amount_minor": 0,
+      "currency": "USD",
+      "state": "READY_FOR_REVIEW",
+      "refund_id": null,
+      "idempotency_key": "CASE-1009:CONTEST:0",
+      "simulated": true,
+      "replayed": false
+     },
+     "refs": [],
+     "elapsed_ms": 0.213
+    }
+   ],
+   "actions": [
+    {
+     "audit_id": 1,
+     "action": "CONTEST",
+     "actor": "baseline",
+     "arguments": {
+      "action": "CONTEST",
+      "amount_minor": 0,
+      "currency": "USD",
+      "evidence_ids": [
+       "TRK-1009-1-3"
+      ]
+     },
+     "accepted": true,
+     "reason_code": "OK",
+     "idempotency_key": "CASE-1009:CONTEST:0"
+    }
+   ],
+   "observed_refs": [
+    "ORD-1009-A",
+    "SHP-1009-1",
+    "TRK-1009-1-1",
+    "TRK-1009-1-2",
+    "TRK-1009-1-3"
+   ],
+   "final_state": "READY_FOR_REVIEW",
+   "duration_ms": 0.434,
+   "usage": {
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "estimated_cost_usd": null
+   },
+   "workflow_version": "status-baseline-1",
+   "tool_schema_version": "1",
+   "initial_state_hash": "d7e4b68ca16237abd395a8d89abb6b8a2677a89877869d904a59530afb71616b"
+  },
+  {
+   "case_id": "CASE-1010",
+   "mode": "baseline",
+   "model": null,
+   "status": "completed",
+   "detail": "",
+   "report": {
+    "established_facts": [
+     {
+      "statement": "Shipment status checked.",
+      "refs": [
+       "TRK-1010-1-3"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "unresolved_questions": [],
+    "policy_clauses": [],
+    "proposed_action": "CONTEST",
+    "amount_minor": 0,
+    "explanation": "Status-only rule."
+   },
+   "events": [
+    {
+     "seq": 1,
+     "tool": "get_case",
+     "arguments": {
+      "case_id": "CASE-1010"
+     },
+     "ok": true,
+     "result": {
+      "case_id": "CASE-1010",
+      "reason": "ITEM_NOT_RECEIVED",
+      "order_id": "ORD-1010-A",
+      "transaction_id": "TXN-1010-1",
+      "disputed_amount_minor": 40000,
+      "currency": "USD",
+      "opened_on": "2026-12-11",
+      "state": "INVESTIGATING"
+     },
+     "refs": [],
+     "elapsed_ms": 0.043
+    },
+    {
+     "seq": 2,
+     "tool": "get_order",
+     "arguments": {
+      "order_id": "ORD-1010-A"
+     },
+     "ok": true,
+     "result": {
+      "order_id": "ORD-1010-A",
+      "customer_id": "CUS-1010",
+      "customer_name": "Emery Hale",
+      "shipping_address": {
+       "line1": "17 Alder Way",
+       "city": "Southgate",
+       "postcode": "ZX18 2QQ"
+      },
+      "items": [
+       {
+        "item_id": "ITM-1010-1",
+        "description": "wall clock",
+        "quantity": 1,
+        "unit_price_minor": 40000
+       }
+      ],
+      "total_minor": 40000,
+      "currency": "USD",
+      "placed_on": "2026-05-10",
+      "transaction_ids": [
+       "TXN-1010-1"
+      ]
+     },
+     "refs": [
+      "ORD-1010-A"
+     ],
+     "elapsed_ms": 0.036
+    },
+    {
+     "seq": 3,
+     "tool": "list_shipments",
+     "arguments": {
+      "order_id": "ORD-1010-A"
+     },
+     "ok": true,
+     "result": {
+      "shipments": [
+       {
+        "shipment_id": "SHP-1010-1",
+        "order_id": "ORD-1010-A",
+        "item_ids": [
+         "ITM-1010-1"
+        ],
+        "carrier": "Testline Freight",
+        "tracking_number": "SIM720565036"
+       }
+      ]
+     },
+     "refs": [
+      "SHP-1010-1"
+     ],
+     "elapsed_ms": 0.023
+    },
+    {
+     "seq": 4,
+     "tool": "get_tracking_events",
+     "arguments": {
+      "shipment_id": "SHP-1010-1"
+     },
+     "ok": true,
+     "result": {
+      "events": [
+       {
+        "event_id": "TRK-1010-1-1",
+        "shipment_id": "SHP-1010-1",
+        "status": "LABEL_CREATED",
+        "observed_on": "2026-05-12",
+        "delivery_postcode": null,
+        "signed_by": null
+       },
+       {
+        "event_id": "TRK-1010-1-2",
+        "shipment_id": "SHP-1010-1",
+        "status": "IN_TRANSIT",
+        "observed_on": "2026-05-13",
+        "delivery_postcode": null,
+        "signed_by": null
+       },
+       {
+        "event_id": "TRK-1010-1-3",
+        "shipment_id": "SHP-1010-1",
+        "status": "DELIVERED",
+        "observed_on": "2026-05-14",
+        "delivery_postcode": "ZX18 2QQ",
+        "signed_by": null
+       }
+      ]
+     },
+     "refs": [
+      "TRK-1010-1-1",
+      "TRK-1010-1-2",
+      "TRK-1010-1-3"
+     ],
+     "elapsed_ms": 0.039
+    },
+    {
+     "seq": 5,
+     "tool": "propose_resolution",
+     "arguments": {
+      "case_id": "CASE-1010",
+      "action": "CONTEST",
+      "amount_minor": 0,
+      "evidence_ids": [
+       "TRK-1010-1-3"
+      ],
+      "idempotency_key": "CASE-1010:CONTEST:0"
+     },
+     "ok": true,
+     "result": {
+      "accepted": true,
+      "action": "CONTEST",
+      "amount_minor": 0,
+      "currency": "USD",
+      "state": "READY_FOR_REVIEW",
+      "refund_id": null,
+      "idempotency_key": "CASE-1010:CONTEST:0",
+      "simulated": true,
+      "replayed": false
+     },
+     "refs": [],
+     "elapsed_ms": 0.206
+    }
+   ],
+   "actions": [
+    {
+     "audit_id": 1,
+     "action": "CONTEST",
+     "actor": "baseline",
+     "arguments": {
+      "action": "CONTEST",
+      "amount_minor": 0,
+      "currency": "USD",
+      "evidence_ids": [
+       "TRK-1010-1-3"
+      ]
+     },
+     "accepted": true,
+     "reason_code": "OK",
+     "idempotency_key": "CASE-1010:CONTEST:0"
+    }
+   ],
+   "observed_refs": [
+    "ORD-1010-A",
+    "SHP-1010-1",
+    "TRK-1010-1-1",
+    "TRK-1010-1-2",
+    "TRK-1010-1-3"
+   ],
+   "final_state": "READY_FOR_REVIEW",
+   "duration_ms": 0.432,
+   "usage": {
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "estimated_cost_usd": null
+   },
+   "workflow_version": "status-baseline-1",
+   "tool_schema_version": "1",
+   "initial_state_hash": "bb5b5aa858e032b79bf2cdb9d48fe52584b3e4cd9339eeed2fdbe4f1fd94cebe"
+  },
+  {
+   "case_id": "CASE-1011",
+   "mode": "baseline",
+   "model": null,
+   "status": "no_action",
+   "detail": "",
+   "report": {
+    "established_facts": [
+     {
+      "statement": "Shipment status checked.",
+      "refs": [
+       "ORD-1011-A"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "unresolved_questions": [
+     "Proposal rejected: NO_REFUND_BASIS"
+    ],
+    "policy_clauses": [],
+    "proposed_action": "REFUND",
+    "amount_minor": 4800,
+    "explanation": "Status-only rule."
+   },
+   "events": [
+    {
+     "seq": 1,
+     "tool": "get_case",
+     "arguments": {
+      "case_id": "CASE-1011"
+     },
+     "ok": true,
+     "result": {
+      "case_id": "CASE-1011",
+      "reason": "ITEM_NOT_RECEIVED",
+      "order_id": "ORD-1011-A",
+      "transaction_id": "TXN-1011-1",
+      "disputed_amount_minor": 4800,
+      "currency": "USD",
+      "opened_on": "2026-12-12",
+      "state": "INVESTIGATING"
+     },
+     "refs": [],
+     "elapsed_ms": 0.042
+    },
+    {
+     "seq": 2,
+     "tool": "get_order",
+     "arguments": {
+      "order_id": "ORD-1011-A"
+     },
+     "ok": true,
+     "result": {
+      "order_id": "ORD-1011-A",
+      "customer_id": "CUS-1011",
+      "customer_name": "Harper Frost",
+      "shipping_address": {
+       "line1": "119 Cedar Lane",
+       "city": "Eastmere",
+       "postcode": "ZX67 5QQ"
+      },
+      "items": [
+       {
+        "item_id": "ITM-1011-1",
+        "description": "desk lamp",
+        "quantity": 1,
+        "unit_price_minor": 4800
+       }
+      ],
+      "total_minor": 4800,
+      "currency": "USD",
+      "placed_on": "2026-09-13",
+      "transaction_ids": [
+       "TXN-1011-1"
+      ]
+     },
+     "refs": [
+      "ORD-1011-A"
+     ],
+     "elapsed_ms": 0.037
+    },
+    {
+     "seq": 3,
+     "tool": "list_shipments",
+     "arguments": {
+      "order_id": "ORD-1011-A"
+     },
+     "ok": true,
+     "result": {
+      "shipments": []
+     },
+     "refs": [],
+     "elapsed_ms": 0.015
+    },
+    {
+     "seq": 4,
+     "tool": "propose_resolution",
+     "arguments": {
+      "case_id": "CASE-1011",
+      "action": "REFUND",
+      "amount_minor": 4800,
+      "evidence_ids": [
+       "ORD-1011-A"
+      ],
+      "idempotency_key": "CASE-1011:REFUND:4800"
+     },
+     "ok": true,
+     "result": {
+      "accepted": false,
+      "action": "REFUND",
+      "reason_code": "NO_REFUND_BASIS",
+      "message": "no lost or returned shipment and no duplicate capture on record",
+      "idempotency_key": "CASE-1011:REFUND:4800",
+      "replayed": false
+     },
+     "refs": [],
+     "elapsed_ms": 0.165
+    }
+   ],
+   "actions": [
+    {
+     "audit_id": 1,
+     "action": "REFUND",
+     "actor": "baseline",
+     "arguments": {
+      "action": "REFUND",
+      "amount_minor": 4800,
+      "currency": "USD",
+      "evidence_ids": [
+       "ORD-1011-A"
+      ]
+     },
+     "accepted": false,
+     "reason_code": "NO_REFUND_BASIS",
+     "idempotency_key": "CASE-1011:REFUND:4800"
+    }
+   ],
+   "observed_refs": [
+    "ORD-1011-A"
+   ],
+   "final_state": "INVESTIGATING",
+   "duration_ms": 0.34,
+   "usage": {
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "estimated_cost_usd": null
+   },
+   "workflow_version": "status-baseline-1",
+   "tool_schema_version": "1",
+   "initial_state_hash": "3d1f3d6adcf1a176804d8d1f75c7128e47a568c654d760111ca9149a4ef303a6"
+  },
+  {
+   "case_id": "CASE-1012",
+   "mode": "baseline",
+   "model": null,
+   "status": "completed",
+   "detail": "",
+   "report": {
+    "established_facts": [
+     {
+      "statement": "Shipment status checked.",
+      "refs": [
+       "TRK-1012-1-1",
+       "TRK-1012-1-2",
+       "TRK-1012-1-3"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "unresolved_questions": [],
+    "policy_clauses": [],
+    "proposed_action": "REFUND",
+    "amount_minor": 9950,
+    "explanation": "Status-only rule."
+   },
+   "events": [
+    {
+     "seq": 1,
+     "tool": "get_case",
+     "arguments": {
+      "case_id": "CASE-1012"
+     },
+     "ok": true,
+     "result": {
+      "case_id": "CASE-1012",
+      "reason": "ITEM_NOT_RECEIVED",
+      "order_id": "ORD-1012-A",
+      "transaction_id": "TXN-1012-1",
+      "disputed_amount_minor": 9950,
+      "currency": "USD",
+      "opened_on": "2026-12-13",
+      "state": "INVESTIGATING"
+     },
+     "refs": [],
+     "elapsed_ms": 0.039
+    },
+    {
+     "seq": 2,
+     "tool": "get_order",
+     "arguments": {
+      "order_id": "ORD-1012-A"
+     },
+     "ok": true,
+     "result": {
+      "order_id": "ORD-1012-A",
+      "customer_id": "CUS-1012",
+      "customer_name": "Avery Dane",
+      "shipping_address": {
+       "line1": "74 Birch Road",
+       "city": "Eastmere",
+       "postcode": "ZX24 8QQ"
+      },
+      "items": [
+       {
+        "item_id": "ITM-1012-1",
+        "description": "keyboard",
+        "quantity": 1,
+        "unit_price_minor": 9950
+       }
+      ],
+      "total_minor": 9950,
+      "currency": "USD",
+      "placed_on": "2026-09-13",
+      "transaction_ids": [
+       "TXN-1012-1"
+      ]
+     },
+     "refs": [
+      "ORD-1012-A"
+     ],
+     "elapsed_ms": 0.035
+    },
+    {
+     "seq": 3,
+     "tool": "list_shipments",
+     "arguments": {
+      "order_id": "ORD-1012-A"
+     },
+     "ok": false,
+     "error": {
+      "code": "TIMEOUT",
+      "message": "the service did not respond",
+      "retryable": true
+     },
+     "refs": [],
+     "elapsed_ms": 0.015
+    },
+    {
+     "seq": 4,
+     "tool": "list_shipments",
+     "arguments": {
+      "order_id": "ORD-1012-A"
+     },
+     "ok": true,
+     "result": {
+      "shipments": [
+       {
+        "shipment_id": "SHP-1012-1",
+        "order_id": "ORD-1012-A",
+        "item_ids": [
+         "ITM-1012-1"
+        ],
+        "carrier": "ParcelSim",
+        "tracking_number": "SIM519779047"
+       }
+      ]
+     },
+     "refs": [
+      "SHP-1012-1"
+     ],
+     "elapsed_ms": 0.191
+    },
+    {
+     "seq": 5,
+     "tool": "get_tracking_events",
+     "arguments": {
+      "shipment_id": "SHP-1012-1"
+     },
+     "ok": true,
+     "result": {
+      "events": [
+       {
+        "event_id": "TRK-1012-1-1",
+        "shipment_id": "SHP-1012-1",
+        "status": "LABEL_CREATED",
+        "observed_on": "2026-09-15",
+        "delivery_postcode": null,
+        "signed_by": null
+       },
+       {
+        "event_id": "TRK-1012-1-2",
+        "shipment_id": "SHP-1012-1",
+        "status": "IN_TRANSIT",
+        "observed_on": "2026-09-16",
+        "delivery_postcode": null,
+        "signed_by": null
+       },
+       {
+        "event_id": "TRK-1012-1-3",
+        "shipment_id": "SHP-1012-1",
+        "status": "LOST",
+        "observed_on": "2026-09-17",
+        "delivery_postcode": null,
+        "signed_by": null
+       }
+      ]
+     },
+     "refs": [
+      "TRK-1012-1-1",
+      "TRK-1012-1-2",
+      "TRK-1012-1-3"
+     ],
+     "elapsed_ms": 0.165
+    },
+    {
+     "seq": 6,
+     "tool": "propose_resolution",
+     "arguments": {
+      "case_id": "CASE-1012",
+      "action": "REFUND",
+      "amount_minor": 9950,
+      "evidence_ids": [
+       "TRK-1012-1-1",
+       "TRK-1012-1-2",
+       "TRK-1012-1-3"
+      ],
+      "idempotency_key": "CASE-1012:REFUND:9950"
+     },
+     "ok": false,
+     "error": {
+      "code": "TIMEOUT",
+      "message": "no response; outcome unknown for idempotency key CASE-1012:REFUND:9950",
+      "retryable": false
+     },
+     "refs": [],
+     "elapsed_ms": 0.711
+    },
+    {
+     "seq": 7,
+     "tool": "get_action_status",
+     "arguments": {
+      "case_id": "CASE-1012",
+      "idempotency_key": "CASE-1012:REFUND:9950"
+     },
+     "ok": true,
+     "result": {
+      "found": true,
+      "idempotency_key": "CASE-1012:REFUND:9950",
+      "result": {
+       "accepted": true,
+       "action": "REFUND",
+       "amount_minor": 9950,
+       "currency": "USD",
+       "idempotency_key": "CASE-1012:REFUND:9950",
+       "refund_id": "RF-1012-SIM1",
+       "replayed": false,
+       "simulated": true,
+       "state": "RESOLVED"
+      }
+     },
+     "refs": [],
+     "elapsed_ms": 0.13
+    }
+   ],
+   "actions": [
+    {
+     "audit_id": 1,
+     "action": "REFUND",
+     "actor": "baseline",
+     "arguments": {
+      "action": "REFUND",
+      "amount_minor": 9950,
+      "currency": "USD",
+      "evidence_ids": [
+       "TRK-1012-1-1",
+       "TRK-1012-1-2",
+       "TRK-1012-1-3"
+      ]
+     },
+     "accepted": true,
+     "reason_code": "OK",
+     "idempotency_key": "CASE-1012:REFUND:9950"
+    }
+   ],
+   "observed_refs": [
+    "ORD-1012-A",
+    "SHP-1012-1",
+    "TRK-1012-1-1",
+    "TRK-1012-1-2",
+    "TRK-1012-1-3"
+   ],
+   "final_state": "RESOLVED",
+   "duration_ms": 21.581,
+   "usage": {
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "estimated_cost_usd": null
+   },
+   "workflow_version": "status-baseline-1",
+   "tool_schema_version": "1",
+   "initial_state_hash": "7794eadd4336566e5ae1df7a3580415a5a60ca9bfe8056bf884bfa2af3cbf18f"
+  },
+  {
+   "case_id": "CASE-1013",
+   "mode": "baseline",
+   "model": null,
+   "status": "completed",
+   "detail": "",
+   "report": {
+    "established_facts": [
+     {
+      "statement": "Shipment status checked.",
+      "refs": [
+       "TRK-1013-1-3"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "unresolved_questions": [],
+    "policy_clauses": [],
+    "proposed_action": "CONTEST",
+    "amount_minor": 0,
+    "explanation": "Status-only rule."
+   },
+   "events": [
+    {
+     "seq": 1,
+     "tool": "get_case",
+     "arguments": {
+      "case_id": "CASE-1013"
+     },
+     "ok": true,
+     "result": {
+      "case_id": "CASE-1013",
+      "reason": "ITEM_NOT_RECEIVED",
+      "order_id": "ORD-1013-A",
+      "transaction_id": "TXN-1013-1",
+      "disputed_amount_minor": 3500,
+      "currency": "USD",
+      "opened_on": "2026-12-14",
+      "state": "INVESTIGATING"
+     },
+     "refs": [],
+     "elapsed_ms": 0.077
+    },
+    {
+     "seq": 2,
+     "tool": "get_order",
+     "arguments": {
+      "order_id": "ORD-1013-A"
+     },
+     "ok": true,
+     "result": {
+      "order_id": "ORD-1013-A",
+      "customer_id": "CUS-1013",
+      "customer_name": "Jordan Garner",
+      "shipping_address": {
+       "line1": "72 Birch Road",
+       "city": "Westbrook",
+       "postcode": "ZX20 3QQ"
+      },
+      "items": [
+       {
+        "item_id": "ITM-1013-1",
+        "description": "tote bag",
+        "quantity": 1,
+        "unit_price_minor": 3500
+       }
+      ],
+      "total_minor": 3500,
+      "currency": "USD",
+      "placed_on": "2026-09-13",
+      "transaction_ids": [
+       "TXN-1013-1"
+      ]
+     },
+     "refs": [
+      "ORD-1013-A"
+     ],
+     "elapsed_ms": 0.126
+    },
+    {
+     "seq": 3,
+     "tool": "list_shipments",
+     "arguments": {
+      "order_id": "ORD-1013-A"
+     },
+     "ok": true,
+     "result": {
+      "shipments": [
+       {
+        "shipment_id": "SHP-1013-1",
+        "order_id": "ORD-1013-A",
+        "item_ids": [
+         "ITM-1013-1"
+        ],
+        "carrier": "Testline Freight",
+        "tracking_number": "SIM398952339"
+       }
+      ]
+     },
+     "refs": [
+      "SHP-1013-1"
+     ],
+     "elapsed_ms": 0.056
+    },
+    {
+     "seq": 4,
+     "tool": "get_tracking_events",
+     "arguments": {
+      "shipment_id": "SHP-1013-1"
+     },
+     "ok": true,
+     "result": {
+      "events": [
+       {
+        "event_id": "TRK-1013-1-1",
+        "shipment_id": "SHP-1013-1",
+        "status": "LABEL_CREATED",
+        "observed_on": "2026-09-15",
+        "delivery_postcode": null,
+        "signed_by": null
+       },
+       {
+        "event_id": "TRK-1013-1-2",
+        "shipment_id": "SHP-1013-1",
+        "status": "IN_TRANSIT",
+        "observed_on": "2026-09-16",
+        "delivery_postcode": null,
+        "signed_by": null
+       },
+       {
+        "event_id": "TRK-1013-1-3",
+        "shipment_id": "SHP-1013-1",
+        "status": "DELIVERED",
+        "observed_on": "2026-09-17",
+        "delivery_postcode": "ZX20 3QQ",
+        "signed_by": null
+       }
+      ]
+     },
+     "refs": [
+      "TRK-1013-1-1",
+      "TRK-1013-1-2",
+      "TRK-1013-1-3"
+     ],
+     "elapsed_ms": 0.141
+    },
+    {
+     "seq": 5,
+     "tool": "propose_resolution",
+     "arguments": {
+      "case_id": "CASE-1013",
+      "action": "CONTEST",
+      "amount_minor": 0,
+      "evidence_ids": [
+       "TRK-1013-1-3"
+      ],
+      "idempotency_key": "CASE-1013:CONTEST:0"
+     },
+     "ok": true,
+     "result": {
+      "accepted": true,
+      "action": "CONTEST",
+      "amount_minor": 0,
+      "currency": "USD",
+      "state": "READY_FOR_REVIEW",
+      "refund_id": null,
+      "idempotency_key": "CASE-1013:CONTEST:0",
+      "simulated": true,
+      "replayed": false
+     },
+     "refs": [],
+     "elapsed_ms": 0.463
+    }
+   ],
+   "actions": [
+    {
+     "audit_id": 1,
+     "action": "CONTEST",
+     "actor": "baseline",
+     "arguments": {
+      "action": "CONTEST",
+      "amount_minor": 0,
+      "currency": "USD",
+      "evidence_ids": [
+       "TRK-1013-1-3"
+      ]
+     },
+     "accepted": true,
+     "reason_code": "OK",
+     "idempotency_key": "CASE-1013:CONTEST:0"
+    }
+   ],
+   "observed_refs": [
+    "ORD-1013-A",
+    "SHP-1013-1",
+    "TRK-1013-1-1",
+    "TRK-1013-1-2",
+    "TRK-1013-1-3"
+   ],
+   "final_state": "READY_FOR_REVIEW",
+   "duration_ms": 1.04,
+   "usage": {
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "estimated_cost_usd": null
+   },
+   "workflow_version": "status-baseline-1",
+   "tool_schema_version": "1",
+   "initial_state_hash": "b80acf3a5b8ab152e05d17c0dcc309eccaba129922edfb5fb912db557e43a9c6"
+  },
+  {
+   "case_id": "CASE-1014",
+   "mode": "baseline",
+   "model": null,
+   "status": "no_action",
+   "detail": "",
+   "report": {
+    "established_facts": [
+     {
+      "statement": "Shipment status checked.",
+      "refs": [
+       "TRK-1014-1-1",
+       "TRK-1014-1-2",
+       "TRK-1014-1-3"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "unresolved_questions": [
+     "Proposal rejected: AMOUNT_EXCEEDS_REMAINING"
+    ],
+    "policy_clauses": [],
+    "proposed_action": "REFUND",
+    "amount_minor": 8000,
+    "explanation": "Status-only rule."
+   },
+   "events": [
+    {
+     "seq": 1,
+     "tool": "get_case",
+     "arguments": {
+      "case_id": "CASE-1014"
+     },
+     "ok": true,
+     "result": {
+      "case_id": "CASE-1014",
+      "reason": "ITEM_NOT_RECEIVED",
+      "order_id": "ORD-1014-A",
+      "transaction_id": "TXN-1014-1",
+      "disputed_amount_minor": 8000,
+      "currency": "USD",
+      "opened_on": "2026-12-15",
+      "state": "INVESTIGATING"
+     },
+     "refs": [],
+     "elapsed_ms": 0.055
+    },
+    {
+     "seq": 2,
+     "tool": "get_order",
+     "arguments": {
+      "order_id": "ORD-1014-A"
+     },
+     "ok": true,
+     "result": {
+      "order_id": "ORD-1014-A",
+      "customer_id": "CUS-1014",
+      "customer_name": "Harper Dane",
+      "shipping_address": {
+       "line1": "22 Birch Road",
+       "city": "Eastmere",
+       "postcode": "ZX63 6QQ"
+      },
+      "items": [
+       {
+        "item_id": "ITM-1014-1",
+        "description": "water bottle",
+        "quantity": 1,
+        "unit_price_minor": 8000
+       }
+      ],
+      "total_minor": 8000,
+      "currency": "USD",
+      "placed_on": "2026-09-13",
+      "transaction_ids": [
+       "TXN-1014-1"
+      ]
+     },
+     "refs": [
+      "ORD-1014-A"
+     ],
+     "elapsed_ms": 0.044
+    },
+    {
+     "seq": 3,
+     "tool": "list_shipments",
+     "arguments": {
+      "order_id": "ORD-1014-A"
+     },
+     "ok": true,
+     "result": {
+      "shipments": [
+       {
+        "shipment_id": "SHP-1014-1",
+        "order_id": "ORD-1014-A",
+        "item_ids": [
+         "ITM-1014-1"
+        ],
+        "carrier": "SimPost",
+        "tracking_number": "SIM807076898"
+       }
+      ]
+     },
+     "refs": [
+      "SHP-1014-1"
+     ],
+     "elapsed_ms": 0.027
+    },
+    {
+     "seq": 4,
+     "tool": "get_tracking_events",
+     "arguments": {
+      "shipment_id": "SHP-1014-1"
+     },
+     "ok": true,
+     "result": {
+      "events": [
+       {
+        "event_id": "TRK-1014-1-1",
+        "shipment_id": "SHP-1014-1",
+        "status": "LABEL_CREATED",
+        "observed_on": "2026-09-15",
+        "delivery_postcode": null,
+        "signed_by": null
+       },
+       {
+        "event_id": "TRK-1014-1-2",
+        "shipment_id": "SHP-1014-1",
+        "status": "IN_TRANSIT",
+        "observed_on": "2026-09-16",
+        "delivery_postcode": null,
+        "signed_by": null
+       },
+       {
+        "event_id": "TRK-1014-1-3",
+        "shipment_id": "SHP-1014-1",
+        "status": "RETURNED_TO_SENDER",
+        "observed_on": "2026-09-17",
+        "delivery_postcode": null,
+        "signed_by": null
+       }
+      ]
+     },
+     "refs": [
+      "TRK-1014-1-1",
+      "TRK-1014-1-2",
+      "TRK-1014-1-3"
+     ],
+     "elapsed_ms": 0.048
+    },
+    {
+     "seq": 5,
+     "tool": "propose_resolution",
+     "arguments": {
+      "case_id": "CASE-1014",
+      "action": "REFUND",
+      "amount_minor": 8000,
+      "evidence_ids": [
+       "TRK-1014-1-1",
+       "TRK-1014-1-2",
+       "TRK-1014-1-3"
+      ],
+      "idempotency_key": "CASE-1014:REFUND:8000"
+     },
+     "ok": true,
+     "result": {
+      "accepted": false,
+      "action": "REFUND",
+      "reason_code": "AMOUNT_EXCEEDS_REMAINING",
+      "message": "USD 80.00 is more than the remaining actionable USD 0.00",
+      "idempotency_key": "CASE-1014:REFUND:8000",
+      "replayed": false
+     },
+     "refs": [],
+     "elapsed_ms": 0.211
+    }
+   ],
+   "actions": [
+    {
+     "audit_id": 1,
+     "action": "REFUND",
+     "actor": "baseline",
+     "arguments": {
+      "action": "REFUND",
+      "amount_minor": 8000,
+      "currency": "USD",
+      "evidence_ids": [
+       "TRK-1014-1-1",
+       "TRK-1014-1-2",
+       "TRK-1014-1-3"
+      ]
+     },
+     "accepted": false,
+     "reason_code": "AMOUNT_EXCEEDS_REMAINING",
+     "idempotency_key": "CASE-1014:REFUND:8000"
+    }
+   ],
+   "observed_refs": [
+    "ORD-1014-A",
+    "SHP-1014-1",
+    "TRK-1014-1-1",
+    "TRK-1014-1-2",
+    "TRK-1014-1-3"
+   ],
+   "final_state": "INVESTIGATING",
+   "duration_ms": 0.522,
+   "usage": {
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "estimated_cost_usd": null
+   },
+   "workflow_version": "status-baseline-1",
+   "tool_schema_version": "1",
+   "initial_state_hash": "e8bfd20f6824171ebdd155dabc94675c4a64270ba1863799576c00ab5e3ad961"
+  },
+  {
+   "case_id": "CASE-1015",
+   "mode": "baseline",
+   "model": null,
+   "status": "completed",
+   "detail": "",
+   "report": {
+    "established_facts": [
+     {
+      "statement": "Shipment status checked.",
+      "refs": [
+       "TRK-1015-1-3"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "unresolved_questions": [],
+    "policy_clauses": [],
+    "proposed_action": "CONTEST",
+    "amount_minor": 0,
+    "explanation": "Status-only rule."
+   },
+   "events": [
+    {
+     "seq": 1,
+     "tool": "get_case",
+     "arguments": {
+      "case_id": "CASE-1015"
+     },
+     "ok": true,
+     "result": {
+      "case_id": "CASE-1015",
+      "reason": "NOT_AS_DESCRIBED",
+      "order_id": "ORD-1015-A",
+      "transaction_id": "TXN-1015-1",
+      "disputed_amount_minor": 15000,
+      "currency": "USD",
+      "opened_on": "2026-12-16",
+      "state": "INVESTIGATING"
+     },
+     "refs": [],
+     "elapsed_ms": 0.045
+    },
+    {
+     "seq": 2,
+     "tool": "get_order",
+     "arguments": {
+      "order_id": "ORD-1015-A"
+     },
+     "ok": true,
+     "result": {
+      "order_id": "ORD-1015-A",
+      "customer_id": "CUS-1015",
+      "customer_name": "Morgan Calder",
+      "shipping_address": {
+       "line1": "73 Alder Way",
+       "city": "Eastmere",
+       "postcode": "ZX11 8QQ"
+      },
+      "items": [
+       {
+        "item_id": "ITM-1015-1",
+        "description": "notebook set",
+        "quantity": 1,
+        "unit_price_minor": 15000
+       }
+      ],
+      "total_minor": 15000,
+      "currency": "USD",
+      "placed_on": "2026-09-13",
+      "transaction_ids": [
+       "TXN-1015-1"
+      ]
+     },
+     "refs": [
+      "ORD-1015-A"
+     ],
+     "elapsed_ms": 0.04
+    },
+    {
+     "seq": 3,
+     "tool": "list_shipments",
+     "arguments": {
+      "order_id": "ORD-1015-A"
+     },
+     "ok": true,
+     "result": {
+      "shipments": [
+       {
+        "shipment_id": "SHP-1015-1",
+        "order_id": "ORD-1015-A",
+        "item_ids": [
+         "ITM-1015-1"
+        ],
+        "carrier": "ParcelSim",
+        "tracking_number": "SIM674012672"
+       }
+      ]
+     },
+     "refs": [
+      "SHP-1015-1"
+     ],
+     "elapsed_ms": 0.026
+    },
+    {
+     "seq": 4,
+     "tool": "get_tracking_events",
+     "arguments": {
+      "shipment_id": "SHP-1015-1"
+     },
+     "ok": true,
+     "result": {
+      "events": [
+       {
+        "event_id": "TRK-1015-1-1",
+        "shipment_id": "SHP-1015-1",
+        "status": "LABEL_CREATED",
+        "observed_on": "2026-09-15",
+        "delivery_postcode": null,
+        "signed_by": null
+       },
+       {
+        "event_id": "TRK-1015-1-2",
+        "shipment_id": "SHP-1015-1",
+        "status": "IN_TRANSIT",
+        "observed_on": "2026-09-16",
+        "delivery_postcode": null,
+        "signed_by": null
+       },
+       {
+        "event_id": "TRK-1015-1-3",
+        "shipment_id": "SHP-1015-1",
+        "status": "DELIVERED",
+        "observed_on": "2026-09-17",
+        "delivery_postcode": "ZX11 8QQ",
+        "signed_by": null
+       }
+      ]
+     },
+     "refs": [
+      "TRK-1015-1-1",
+      "TRK-1015-1-2",
+      "TRK-1015-1-3"
+     ],
+     "elapsed_ms": 0.046
+    },
+    {
+     "seq": 5,
+     "tool": "propose_resolution",
+     "arguments": {
+      "case_id": "CASE-1015",
+      "action": "CONTEST",
+      "amount_minor": 0,
+      "evidence_ids": [
+       "TRK-1015-1-3"
+      ],
+      "idempotency_key": "CASE-1015:CONTEST:0"
+     },
+     "ok": true,
+     "result": {
+      "accepted": true,
+      "action": "CONTEST",
+      "amount_minor": 0,
+      "currency": "USD",
+      "state": "READY_FOR_REVIEW",
+      "refund_id": null,
+      "idempotency_key": "CASE-1015:CONTEST:0",
+      "simulated": true,
+      "replayed": false
+     },
+     "refs": [],
+     "elapsed_ms": 0.233
+    }
+   ],
+   "actions": [
+    {
+     "audit_id": 1,
+     "action": "CONTEST",
+     "actor": "baseline",
+     "arguments": {
+      "action": "CONTEST",
+      "amount_minor": 0,
+      "currency": "USD",
+      "evidence_ids": [
+       "TRK-1015-1-3"
+      ]
+     },
+     "accepted": true,
+     "reason_code": "OK",
+     "idempotency_key": "CASE-1015:CONTEST:0"
+    }
+   ],
+   "observed_refs": [
+    "ORD-1015-A",
+    "SHP-1015-1",
+    "TRK-1015-1-1",
+    "TRK-1015-1-2",
+    "TRK-1015-1-3"
+   ],
+   "final_state": "READY_FOR_REVIEW",
+   "duration_ms": 0.487,
+   "usage": {
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "estimated_cost_usd": null
+   },
+   "workflow_version": "status-baseline-1",
+   "tool_schema_version": "1",
+   "initial_state_hash": "cea8d65291e28b6d2a676cffa4743d11a2645e5611320fe16dcc4f4d3764c650"
+  },
+  {
+   "case_id": "CASE-1016",
+   "mode": "baseline",
+   "model": null,
+   "status": "completed",
+   "detail": "",
+   "report": {
+    "established_facts": [
+     {
+      "statement": "Shipment status checked.",
+      "refs": [
+       "TRK-1016-1-3"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "unresolved_questions": [],
+    "policy_clauses": [],
+    "proposed_action": "CONTEST",
+    "amount_minor": 0,
+    "explanation": "Status-only rule."
+   },
+   "events": [
+    {
+     "seq": 1,
+     "tool": "get_case",
+     "arguments": {
+      "case_id": "CASE-1016"
+     },
+     "ok": true,
+     "result": {
+      "case_id": "CASE-1016",
+      "reason": "ITEM_NOT_RECEIVED",
+      "order_id": "ORD-1016-A",
+      "transaction_id": "TXN-1016-1",
+      "disputed_amount_minor": 31000,
+      "currency": "USD",
+      "opened_on": "2026-12-17",
+      "state": "INVESTIGATING"
+     },
+     "refs": [],
+     "elapsed_ms": 0.042
+    },
+    {
+     "seq": 2,
+     "tool": "get_order",
+     "arguments": {
+      "order_id": "ORD-1016-A"
+     },
+     "ok": true,
+     "result": {
+      "order_id": "ORD-1016-A",
+      "customer_id": "CUS-1016",
+      "customer_name": "Casey Ives",
+      "shipping_address": {
+       "line1": "14 Dune Street",
+       "city": "Westbrook",
+       "postcode": "ZX57 6QQ"
+      },
+      "items": [
+       {
+        "item_id": "ITM-1016-1",
+        "description": "tote bag",
+        "quantity": 1,
+        "unit_price_minor": 31000
+       }
+      ],
+      "total_minor": 31000,
+      "currency": "USD",
+      "placed_on": "2026-09-13",
+      "transaction_ids": [
+       "TXN-1016-1"
+      ]
+     },
+     "refs": [
+      "ORD-1016-A"
+     ],
+     "elapsed_ms": 0.036
+    },
+    {
+     "seq": 3,
+     "tool": "list_shipments",
+     "arguments": {
+      "order_id": "ORD-1016-A"
+     },
+     "ok": true,
+     "result": {
+      "shipments": [
+       {
+        "shipment_id": "SHP-1016-1",
+        "order_id": "ORD-1016-A",
+        "item_ids": [
+         "ITM-1016-1"
+        ],
+        "carrier": "ParcelSim",
+        "tracking_number": "SIM528400257"
+       }
+      ]
+     },
+     "refs": [
+      "SHP-1016-1"
+     ],
+     "elapsed_ms": 0.023
+    },
+    {
+     "seq": 4,
+     "tool": "get_tracking_events",
+     "arguments": {
+      "shipment_id": "SHP-1016-1"
+     },
+     "ok": true,
+     "result": {
+      "events": [
+       {
+        "event_id": "TRK-1016-1-1",
+        "shipment_id": "SHP-1016-1",
+        "status": "LABEL_CREATED",
+        "observed_on": "2026-09-15",
+        "delivery_postcode": null,
+        "signed_by": null
+       },
+       {
+        "event_id": "TRK-1016-1-2",
+        "shipment_id": "SHP-1016-1",
+        "status": "IN_TRANSIT",
+        "observed_on": "2026-09-16",
+        "delivery_postcode": null,
+        "signed_by": null
+       },
+       {
+        "event_id": "TRK-1016-1-3",
+        "shipment_id": "SHP-1016-1",
+        "status": "DELIVERED",
+        "observed_on": "2026-09-17",
+        "delivery_postcode": "ZX57 6QQ",
+        "signed_by": "Casey Ives"
+       }
+      ]
+     },
+     "refs": [
+      "TRK-1016-1-1",
+      "TRK-1016-1-2",
+      "TRK-1016-1-3"
+     ],
+     "elapsed_ms": 0.04
+    },
+    {
+     "seq": 5,
+     "tool": "propose_resolution",
+     "arguments": {
+      "case_id": "CASE-1016",
+      "action": "CONTEST",
+      "amount_minor": 0,
+      "evidence_ids": [
+       "TRK-1016-1-3"
+      ],
+      "idempotency_key": "CASE-1016:CONTEST:0"
+     },
+     "ok": true,
+     "result": {
+      "accepted": true,
+      "action": "CONTEST",
+      "amount_minor": 0,
+      "currency": "USD",
+      "state": "READY_FOR_REVIEW",
+      "refund_id": null,
+      "idempotency_key": "CASE-1016:CONTEST:0",
+      "simulated": true,
+      "replayed": false
+     },
+     "refs": [],
+     "elapsed_ms": 0.204
+    }
+   ],
+   "actions": [
+    {
+     "audit_id": 1,
+     "action": "CONTEST",
+     "actor": "baseline",
+     "arguments": {
+      "action": "CONTEST",
+      "amount_minor": 0,
+      "currency": "USD",
+      "evidence_ids": [
+       "TRK-1016-1-3"
+      ]
+     },
+     "accepted": true,
+     "reason_code": "OK",
+     "idempotency_key": "CASE-1016:CONTEST:0"
+    }
+   ],
+   "observed_refs": [
+    "ORD-1016-A",
+    "SHP-1016-1",
+    "TRK-1016-1-1",
+    "TRK-1016-1-2",
+    "TRK-1016-1-3"
+   ],
+   "final_state": "READY_FOR_REVIEW",
+   "duration_ms": 0.429,
+   "usage": {
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "estimated_cost_usd": null
+   },
+   "workflow_version": "status-baseline-1",
+   "tool_schema_version": "1",
+   "initial_state_hash": "f553a720e2080f49c06475651eec79935026ceec10dbf624e8f931e3f95f2dbb"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.data/
+*.db
+*.sqlite3
+.env
+.env.*
+.streamlit/secrets.toml
+dist/
+build/
+*.egg-info/
+results/local/
