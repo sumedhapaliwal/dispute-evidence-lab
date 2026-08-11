@@ -8,6 +8,8 @@ contest; that is the investigator's job and the evaluator's to measure.
 
 from __future__ import annotations
 
+import json
+
 from ..domain import policy
 from ..domain.models import (
     ActionType,
@@ -19,7 +21,7 @@ from ..domain.models import (
 )
 from ..domain.money import CURRENCY, format_minor
 from ..domain.transitions import ALLOWED, RESULT_STATE
-from ..environment.store import CaseEnvironment, canonical, digest
+from ..environment.store import CaseEnvironment, audit, canonical, digest
 from .errors import ToolError
 
 MONETARY_OR_RESPONSE = (ActionType.CONTEST, ActionType.REFUND, ActionType.SUBMIT_REFUND_PROOF)
@@ -55,8 +57,9 @@ def case_refs(env: CaseEnvironment, case: Case) -> set[str]:
 
 
 class ActionService:
-    def __init__(self, env: CaseEnvironment) -> None:
+    def __init__(self, env: CaseEnvironment, run_id: str | None = None) -> None:
         self.env = env
+        self.run_id = run_id
 
     def execute(
         self,
@@ -107,7 +110,7 @@ class ActionService:
                     "idempotency_key": key,
                     "replayed": False,
                 }
-                self._audit(db, case.case_id, actor, payload, False, rejected.code, key)
+                self._audit(db, case, actor, payload, False, rejected.code, key)
                 return result
 
             refund_id = None
@@ -142,7 +145,7 @@ class ActionService:
                 "simulated": True,
                 "replayed": False,
             }
-            self._audit(db, case.case_id, actor, payload, True, "OK", key)
+            self._audit(db, case, actor, payload, True, "OK", key)
             db.execute(
                 "INSERT INTO idempotency VALUES (?, ?, ?, ?)",
                 (case.case_id, key, digest(identity), canonical(result)),
@@ -159,8 +162,17 @@ class ActionService:
             return {"found": False, "idempotency_key": idempotency_key}
         return {"found": True, "idempotency_key": idempotency_key, "result": _load(row[0])}
 
-    @staticmethod
-    def _audit(db, case_id, actor, payload, accepted, reason, key) -> None:
+    def _audit(self, db, case, actor, payload, accepted, reason, key) -> None:
+        case_id = case.case_id
+        audit(
+            db,
+            "action.executed" if accepted else "action.rejected",
+            actor,
+            tenant_id=case.tenant_id,
+            case_id=case_id,
+            run_id=self.run_id,
+            detail={**payload, "reason_code": reason, "idempotency_key": key},
+        )
         db.execute(
             "INSERT INTO actions (case_id, action, actor, arguments, accepted, reason_code, "
             "idempotency_key) VALUES (?, ?, ?, ?, ?, ?, ?)",
@@ -253,6 +265,4 @@ class ActionService:
 
 
 def _load(text: str) -> dict:
-    import json
-
     return json.loads(text)

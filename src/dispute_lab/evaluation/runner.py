@@ -7,18 +7,19 @@ import io
 import json
 import math
 import platform
+from collections import Counter
 from collections.abc import Callable
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from datetime import UTC, datetime
 from pathlib import Path
 
 from .. import __version__
-from ..agents.base import Budgets
-from ..agents.providers import ModelProvider, llm_status
+from ..agents.base import Budgets, RunResult, Usage
+from ..agents.providers import ModelProvider, estimate_cost, llm_status
 from ..agents.run import run_case
 from ..environment.fixtures import DEFAULT_SEED, GENERATOR_VERSION, build_world
 from ..environment.store import CaseEnvironment, digest
-from .evaluator import evaluate_run
+from .evaluator import NOT_RUN_PREFIX, evaluate_run
 from .expectations import EXPECTATIONS
 
 SUITE_ID = "dev-16"
@@ -102,6 +103,8 @@ def summarise(results: list[dict]) -> dict:
             for label in ("correct", "missed", "unnecessary", "not_needed")
         },
         "tool_calls_total": sum(r["tool_calls"] for r in results),
+        "run_statuses": dict(sorted(Counter(r["status"] for r in results).items())),
+        "cases_not_run": sum(r["status"].startswith(NOT_RUN_PREFIX) for r in results),
         "duration_ms_p50": _percentile(durations, 0.50),
         "duration_ms_p95": _percentile(durations, 0.95),
         "input_tokens": sum(r["input_tokens"] for r in results),
@@ -113,6 +116,43 @@ def summarise(results: list[dict]) -> dict:
     }
 
 
+def suite_limit_problem(
+    mode: str, live: bool, max_suite_cost_usd: float | None, max_suite_tokens: int | None
+) -> str | None:
+    """Why a suite may not start, or ``None``. A live model suite must have a cost cap."""
+    for value in (max_suite_cost_usd, max_suite_tokens):
+        if value is not None and not value > 0:
+            return "suite caps must be positive"
+    if mode != "llm":
+        return None
+    if live and max_suite_cost_usd is None:
+        return "a live model suite needs a suite cost cap (--max-suite-cost-usd)"
+    if max_suite_cost_usd is not None and estimate_cost(0, 0) is None:
+        return "a cost cap needs DISPUTE_LAB_PRICE_INPUT_PER_MTOK and DISPUTE_LAB_PRICE_OUTPUT_PER_MTOK"
+    return None
+
+
+def _not_run(env: CaseEnvironment, case_id: str, mode: str, why: str) -> RunResult:
+    """A case the suite did not start. It stays in the denominator as a failure."""
+    return RunResult(
+        case_id=case_id,
+        mode=mode,
+        model=None,
+        status=f"{NOT_RUN_PREFIX}{why}",
+        detail="",
+        report=None,
+        events=[],
+        actions=[],
+        observed_refs=[],
+        final_state=env.state(case_id).value,
+        duration_ms=0.0,
+        usage=Usage(),
+        workflow_version="not_run",
+        tool_schema_version="not_run",
+        initial_state_hash=env.state_hash(case_id),
+    )
+
+
 def evaluate_mode(
     mode: str,
     *,
@@ -122,7 +162,15 @@ def evaluate_mode(
     case_ids: list[str] | None = None,
     command: str = "",
     on_progress: Callable[[int, int], None] = lambda done, total: None,
+    should_cancel: Callable[[], bool] = lambda: False,
+    max_suite_cost_usd: float | None = None,
+    max_suite_tokens: int | None = None,
 ) -> dict:
+    """Score ``mode`` over the suite.
+
+    The suite caps are checked before every model call, so spending can pass a
+    cap by at most the one call that was already allowed to start.
+    """
     budgets = budgets or Budgets()
     header = {
         "suite": SUITE_ID,
@@ -133,6 +181,7 @@ def evaluate_mode(
         "seed": seed,
         "mode": mode,
         "budgets": asdict(budgets),
+        "suite_limits": {"max_cost_usd": max_suite_cost_usd, "max_tokens": max_suite_tokens},
         "command": command,
         "created_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "package_version": __version__,
@@ -142,14 +191,43 @@ def evaluate_mode(
         status = llm_status()
         if not status.available:
             return {**header, "status": "unavailable", "missing": list(status.missing), "results": []}
+    problem = suite_limit_problem(
+        mode, mode == "llm" and provider is None, max_suite_cost_usd, max_suite_tokens
+    )
+    if problem:
+        return {**header, "status": "blocked", "missing": [problem], "results": []}
 
     selected = case_ids or sorted(EXPECTATIONS)
     world = build_world(seed)
     results, runs, manifest, versions, models = [], [], {}, set(), set()
+    spent_tokens, spent_cost, cancelled = 0, 0.0, False
     for index, case_id in enumerate(selected, 1):
         env = CaseEnvironment(":memory:", seed=seed)
         try:
-            run = run_case(env, case_id, mode, budgets=budgets, provider=provider)
+            cancelled = cancelled or should_cancel()
+            tokens_left = None if max_suite_tokens is None else max_suite_tokens - spent_tokens
+            cost_left = None if max_suite_cost_usd is None else max_suite_cost_usd - spent_cost
+            if cancelled:
+                run = _not_run(env, case_id, mode, "cancelled")
+            elif (tokens_left is not None and tokens_left <= 0) or (cost_left is not None and cost_left <= 0):
+                run = _not_run(env, case_id, mode, "suite_budget")
+            else:
+                limited = budgets
+                if tokens_left is not None:
+                    limited = replace(limited, max_total_tokens=min(limited.max_total_tokens, tokens_left))
+                if cost_left is not None:
+                    caps = [c for c in (limited.max_cost_usd, cost_left) if c is not None]
+                    limited = replace(limited, max_cost_usd=min(caps))
+                run = run_case(
+                    env,
+                    case_id,
+                    mode,
+                    budgets=limited,
+                    provider=provider,
+                    should_cancel=should_cancel,
+                )
+            spent_tokens += run.usage.input_tokens + run.usage.output_tokens
+            spent_cost += run.usage.estimated_cost_usd or 0.0
             results.append(evaluate_run(env, world[case_id], EXPECTATIONS[case_id], run))
         finally:
             env.close()
@@ -161,7 +239,7 @@ def evaluate_mode(
         on_progress(index, len(selected))
     return {
         **header,
-        "status": "executed",
+        "status": "cancelled" if cancelled or should_cancel() else "executed",
         "model": ", ".join(sorted(models)) or None,
         "versions": sorted(versions),
         "initial_state_manifest": manifest,

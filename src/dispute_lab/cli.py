@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -19,7 +20,7 @@ from .evaluation.runner import evaluate_mode, load_evaluations, write_artifacts,
 ROOT = Path(__file__).resolve().parents[2]
 RELEASE_DIR = ROOT / "results" / "release"
 LOCAL_DIR = ROOT / "results" / "local"
-WORKSPACE_DB = ROOT / ".data" / "workspace.db"
+WORKSPACE_DB = Path(os.environ.get("DISPUTE_LAB_DB") or ROOT / ".data" / "workspace.db")
 # Fields that legitimately differ between two executions of the same suite.
 _VOLATILE = ("duration_ms",)
 
@@ -39,8 +40,11 @@ def _print_run(run) -> None:
 
 
 def _print_summary(evaluation: dict) -> None:
-    if evaluation["status"] != "executed":
+    if evaluation["status"] == "unavailable":
         print(f"{evaluation['mode']}: unavailable; missing {', '.join(evaluation['missing'])}")
+        return
+    if evaluation["status"] == "blocked":
+        print(f"{evaluation['mode']}: not started; {', '.join(evaluation['missing'])}")
         return
     s = evaluation["summary"]
     print(
@@ -52,8 +56,8 @@ def _print_summary(evaluation: dict) -> None:
     )
 
 
-def _evaluate(modes: list[str], out: Path, seed: int, command: str) -> list[dict]:
-    evaluations = [evaluate_mode(mode, seed=seed, command=command) for mode in modes]
+def _evaluate(modes: list[str], out: Path, seed: int, command: str, **limits) -> list[dict]:
+    evaluations = [evaluate_mode(mode, seed=seed, command=command, **limits) for mode in modes]
     write_artifacts(evaluations, out)
     for evaluation in evaluations:
         _print_summary(evaluation)
@@ -117,7 +121,20 @@ def cmd_evaluate(args) -> int:
         print(f"Unknown mode(s): {', '.join(unknown)}", file=sys.stderr)
         return 2
     command = f"dispute-lab evaluate --modes {','.join(modes)} --seed {args.seed}"
-    _evaluate(modes, args.out, args.seed, command)
+    for flag, value in (
+        ("--max-suite-cost-usd", args.max_suite_cost_usd),
+        ("--max-suite-tokens", args.max_suite_tokens),
+    ):
+        if value is not None:
+            command += f" {flag} {value}"
+    _evaluate(
+        modes,
+        args.out,
+        args.seed,
+        command,
+        max_suite_cost_usd=args.max_suite_cost_usd,
+        max_suite_tokens=args.max_suite_tokens,
+    )
     return 0
 
 
@@ -177,6 +194,22 @@ def cmd_ui(args) -> int:
     return subprocess.call(command, cwd=ROOT)
 
 
+def cmd_serve(args) -> int:
+    try:
+        import uvicorn
+
+        from .api.app import create_app
+    except ImportError:
+        print("The API needs the optional dependencies: uv sync --extra api", file=sys.stderr)
+        return 3
+    from .service import LabService
+
+    app = create_app(LabService(args.db, seed=args.seed))
+    # Localhost only: there is no authentication.
+    uvicorn.run(app, host="127.0.0.1", port=args.port)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="dispute-lab", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -204,6 +237,10 @@ def build_parser() -> argparse.ArgumentParser:
     evaluate = add("evaluate", cmd_evaluate, "score modes over the development suite")
     evaluate.add_argument("--modes", default="reference,baseline")
     evaluate.add_argument("--out", type=Path, default=LOCAL_DIR / "latest")
+    evaluate.add_argument(
+        "--max-suite-cost-usd", type=float, help="required for a live model suite; needs price variables"
+    )
+    evaluate.add_argument("--max-suite-tokens", type=int, help="stop starting model calls past this total")
     export = add("export", cmd_export, "flatten saved results to CSV")
     export.add_argument("--source", type=Path, default=RELEASE_DIR)
     export.add_argument("--out", type=Path, default=LOCAL_DIR / "export.csv")
@@ -212,6 +249,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     add("llm-preflight", cmd_llm_preflight, "one small live request, if configured")
     add("ui", cmd_ui, "start the workbench").add_argument("--port", type=int, default=8502)
+    serve = add("serve", cmd_serve, "start the local HTTP API")
+    serve.add_argument("--port", type=int, default=8002)
+    serve.add_argument("--db", type=Path, default=WORKSPACE_DB)
     return parser
 
 

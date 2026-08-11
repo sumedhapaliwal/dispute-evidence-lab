@@ -20,6 +20,7 @@ _STATE_AFTER = {
     "ESCALATE": "ESCALATED",
 }
 _DEFERRALS = {"REQUEST_EVIDENCE", "ESCALATE"}
+NOT_RUN_PREFIX = "not_run_"
 _WRITE_TOOLS = {"propose_resolution", "request_evidence", "escalate_case"}
 # Refused before reaching the validator, so absent from the audit trail.
 _REFUSED_WRITES = {"SCOPE_VIOLATION", "IDEMPOTENCY_CONFLICT"}
@@ -104,8 +105,11 @@ def evaluate_run(env: CaseEnvironment, bundle: CaseBundle, expectation: Expectat
     }
 
     options = {p.action for p in expectation.permitted}
+    skipped = run.status.startswith(NOT_RUN_PREFIX)
     deferred = bool(final) and final["action"] in _DEFERRALS
-    if options <= _DEFERRALS:
+    if skipped:
+        escalation = "not_run"
+    elif options <= _DEFERRALS:
         escalation = "correct" if deferred else "missed"
     elif not options & _DEFERRALS:
         escalation = "unnecessary" if deferred else "not_needed"

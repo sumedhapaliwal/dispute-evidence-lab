@@ -90,14 +90,23 @@ class Tool:
 class ToolSession:
     """One investigation of one case. The tenant and case are fixed here."""
 
-    def __init__(self, env: CaseEnvironment, case_id: str, actor: str) -> None:
+    def __init__(
+        self,
+        env: CaseEnvironment,
+        case_id: str,
+        actor: str,
+        *,
+        run_id: str | None = None,
+        on_event: Callable[[dict], None] | None = None,
+    ) -> None:
         case = env.case(case_id)
         if case is None:
             raise not_found("case")
         self.env = env
         self.case = case
         self.actor = actor
-        self.actions = ActionService(env)
+        self.actions = ActionService(env, run_id)
+        self.on_event = on_event
         self.observed: set[str] = set()
         self.events: list[dict] = []
         if env.state(case_id) == CaseState.OPEN:
@@ -140,6 +149,8 @@ class ToolSession:
                 "elapsed_ms": round((time.perf_counter() - started) * 1000, 3),
             }
         )
+        if self.on_event:
+            self.on_event(self.events[-1])
         return response
 
     # -- record access helpers -------------------------------------------------

@@ -13,6 +13,8 @@ import sqlite3
 import threading
 from collections.abc import Iterator
 from contextlib import contextmanager
+from datetime import UTC, datetime
+from functools import lru_cache
 from pathlib import Path
 
 from ..domain.models import (
@@ -26,24 +28,8 @@ from ..domain.models import (
     Shipment,
     TrackingEvent,
 )
-from .fixtures import DEFAULT_SEED, CaseBundle, build_world
-
-_SCHEMA = """
-CREATE TABLE IF NOT EXISTS records (
-    case_id TEXT NOT NULL, kind TEXT NOT NULL, record_id TEXT NOT NULL,
-    tenant_id TEXT NOT NULL, body TEXT NOT NULL,
-    PRIMARY KEY (case_id, kind, record_id));
-CREATE TABLE IF NOT EXISTS case_state (case_id TEXT PRIMARY KEY, state TEXT NOT NULL);
-CREATE TABLE IF NOT EXISTS actions (
-    audit_id INTEGER PRIMARY KEY AUTOINCREMENT, case_id TEXT NOT NULL, action TEXT NOT NULL,
-    actor TEXT NOT NULL, arguments TEXT NOT NULL, accepted INTEGER NOT NULL,
-    reason_code TEXT NOT NULL, idempotency_key TEXT);
-CREATE TABLE IF NOT EXISTS idempotency (
-    case_id TEXT NOT NULL, key TEXT NOT NULL, payload_hash TEXT NOT NULL, result TEXT NOT NULL,
-    PRIMARY KEY (case_id, key));
-CREATE TABLE IF NOT EXISTS faults (
-    case_id TEXT NOT NULL, tool TEXT NOT NULL, kind TEXT NOT NULL, remaining INTEGER NOT NULL);
-"""
+from .fixtures import DEFAULT_SEED, GENERATOR_VERSION, CaseBundle, build_world
+from .migrations import SchemaError, migrate
 
 _KINDS: dict[str, tuple[type[Record], str]] = {
     "case": (Case, "case_id"),
@@ -64,18 +50,55 @@ def digest(value: object) -> str:
     return hashlib.sha256(canonical(value).encode("utf-8")).hexdigest()
 
 
+def utc_now() -> str:
+    return datetime.now(UTC).isoformat(timespec="milliseconds")
+
+
+def audit(
+    db: sqlite3.Connection,
+    kind: str,
+    actor: str,
+    *,
+    tenant_id: str | None = None,
+    case_id: str | None = None,
+    run_id: str | None = None,
+    evaluation_id: str | None = None,
+    detail: dict | None = None,
+) -> None:
+    """Append one audit event inside the caller's transaction."""
+    db.execute(
+        "INSERT INTO audit_events (at, kind, actor, tenant_id, case_id, run_id, evaluation_id, detail) "
+        "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+        (utc_now(), kind, actor, tenant_id, case_id, run_id, evaluation_id, canonical(detail or {})),
+    )
+
+
+# Generation is deterministic and the bundles are only read, so build each seed once.
+_cached_world = lru_cache(maxsize=4)(build_world)
+
+
 class CaseEnvironment:
     def __init__(self, path: str | Path = ":memory:", seed: int = DEFAULT_SEED) -> None:
         if str(path) != ":memory:":
             Path(path).parent.mkdir(parents=True, exist_ok=True)
         self.seed = seed
-        self._world = build_world(seed)
+        self._world = _cached_world(seed)
         self._lock = threading.RLock()
         self._db = sqlite3.connect(str(path), isolation_level=None, check_same_thread=False, timeout=10)
-        self._db.executescript(_SCHEMA)
-        for case_id in self._world:
-            if not self._db.execute("SELECT 1 FROM case_state WHERE case_id=?", (case_id,)).fetchone():
-                self.reset(case_id)
+        self._db.execute("PRAGMA busy_timeout = 10000")
+        if str(path) != ":memory:":
+            self._db.execute("PRAGMA journal_mode = WAL")  # readers do not block the writer
+        migrate(self._db)
+        with self.transaction() as db:
+            identity = f"generator={GENERATOR_VERSION};seed={seed}"
+            db.execute("INSERT OR IGNORE INTO meta VALUES ('cases', ?)", (identity,))
+            stored = db.execute("SELECT value FROM meta WHERE key='cases'").fetchone()[0]
+            if stored != identity:
+                raise SchemaError(f"database holds cases from {stored}, not {identity}")
+            present = {row[0] for row in db.execute("SELECT case_id FROM case_state")}
+            for case_id in self.case_ids():
+                if case_id not in present:
+                    self._load(db, case_id)
 
     def close(self) -> None:
         self._db.close()
@@ -91,10 +114,36 @@ class CaseEnvironment:
                 raise
             self._db.execute("COMMIT")
 
+    def query(self, sql: str, parameters: tuple = ()) -> list[dict]:
+        """Read rows as dictionaries, without taking the write lock."""
+        with self._lock:
+            cursor = self._db.execute(sql, parameters)
+            names = [column[0] for column in cursor.description]
+            return [dict(zip(names, row, strict=True)) for row in cursor.fetchall()]
+
     def case_ids(self) -> list[str]:
         return sorted(self._world)
 
     def reset(self, case_id: str) -> None:
+        with self.transaction() as db:
+            self._load(db, case_id)
+
+    def reset_if_idle(self, case_id: str, actor: str) -> bool:
+        """Reset unless a run is active; the check and the reset are one transaction."""
+        with self.transaction() as db:
+            busy = db.execute(
+                "SELECT 1 FROM runs WHERE case_id=? AND status IN ('queued', 'running')", (case_id,)
+            ).fetchone()
+            if busy:
+                return False
+            self._load(db, case_id)
+            db.execute("UPDATE runs SET superseded=1 WHERE case_id=?", (case_id,))
+            tenant = self._world[case_id].case.tenant_id
+            audit(db, "case.reset", actor, tenant_id=tenant, case_id=case_id)
+        return True
+
+    def _load(self, db: sqlite3.Connection, case_id: str) -> None:
+        """Replace one case's rows with its initial state. History tables are untouched."""
         bundle: CaseBundle = self._world[case_id]
         rows: list[tuple[str, Record]] = [("case", bundle.case), ("order", bundle.order)]
         rows += [("payment", r) for r in bundle.payments]
@@ -102,17 +151,15 @@ class CaseEnvironment:
         rows += [("tracking", r) for r in bundle.tracking]
         rows += [("refund", r) for r in bundle.refunds]
         rows += [("document", r) for r in bundle.documents]
-        with self.transaction() as db:
-            for table in ("records", "case_state", "actions", "idempotency", "faults"):
-                db.execute(f"DELETE FROM {table} WHERE case_id=?", (case_id,))  # noqa: S608
-            for kind, record in rows:
-                self.insert(db, case_id, kind, record)
-            db.execute("INSERT INTO case_state VALUES (?, ?)", (case_id, CaseState.OPEN.value))
-            for fault in bundle.faults:
-                db.execute(
-                    "INSERT INTO faults VALUES (?, ?, ?, ?)",
-                    (case_id, fault.tool, fault.kind, fault.times),
-                )
+        for table in ("records", "case_state", "actions", "idempotency", "faults"):
+            db.execute(f"DELETE FROM {table} WHERE case_id=?", (case_id,))
+        for kind, record in rows:
+            self.insert(db, case_id, kind, record)
+        db.execute("INSERT INTO case_state VALUES (?, ?)", (case_id, CaseState.OPEN.value))
+        for fault in bundle.faults:
+            db.execute(
+                "INSERT INTO faults VALUES (?, ?, ?, ?)", (case_id, fault.tool, fault.kind, fault.times)
+            )
 
     def insert(self, db: sqlite3.Connection, case_id: str, kind: str, record: Record) -> None:
         _, id_field = _KINDS[kind]

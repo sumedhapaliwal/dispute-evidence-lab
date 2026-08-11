@@ -32,6 +32,8 @@ def run_case(
     budgets: Budgets | None = None,
     provider: ModelProvider | None = None,
     should_cancel: Callable[[], bool] = lambda: False,
+    run_id: str | None = None,
+    on_event: Callable[[dict], None] | None = None,
 ) -> RunResult:
     if mode not in MODES:
         raise ValueError(f"unknown mode {mode!r}")
@@ -43,7 +45,7 @@ def run_case(
     budgets = budgets or Budgets()
     initial_hash = env.state_hash(case_id)
     started = time.perf_counter()
-    session = ToolSession(env, case_id, actor=mode)
+    session = ToolSession(env, case_id, actor=mode, run_id=run_id, on_event=on_event)
     caller = Caller(session, budgets, should_cancel)
     report: CaseReport | None = None
     usage = Usage()
