@@ -204,3 +204,16 @@ def test_newer_database_and_other_seed_are_refused(tmp_path):
     raw.close()
     with pytest.raises(migrations.SchemaError, match="newer version"):
         CaseEnvironment(path)
+
+
+def test_another_process_on_the_same_database_can_cancel(blocked):
+    owner, provider = blocked
+    run = owner.start_run("CASE-1001", "llm")
+    assert provider.entered.wait(WAIT)
+    other = LabService(owner.path)  # stands in for a second process
+    with pytest.raises(Conflict):
+        other.start_run("CASE-1001")
+    other.cancel_run(run["run_id"])
+    other.close()
+    provider.release.set()
+    assert finish(owner, run)["status"] == "cancelled"
