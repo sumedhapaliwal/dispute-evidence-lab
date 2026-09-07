@@ -22,8 +22,11 @@ not decide real disputes. No payment service is contacted.
 | Status-only baseline (deterministic, deliberately simple) | Working, for comparison |
 | LLM agent tool loop and Anthropic adapter | Implemented; **never run against a live model** |
 | Outcome evaluator, saved results, CSV/JSON export | Working |
-| Streamlit workbench: queue, case, evidence, run activity, evaluation lab | Working |
-| Dense or hybrid retrieval, trained reranker, verifier, HTTP API, payment sandbox | Not implemented |
+| Streamlit workbench: queue, case, evidence, run activity, evaluation lab, history | Working |
+| Persistent run history, append-only audit log, schema migrations | Working |
+| Cancellation, duplicate-request handling, recovery of interrupted runs | Working |
+| Local HTTP API (optional `api` extra, no authentication) | Working |
+| Dense or hybrid retrieval, trained reranker, verifier, payment sandbox | Not implemented |
 
 Retrieval is lexical (BM25) only. No model has been trained.
 
@@ -45,8 +48,12 @@ uv run dispute-lab run-case CASE-1004             # one case, with its tool trac
 uv run dispute-lab evaluate --modes reference,baseline --out results/local/latest
 uv run dispute-lab export --source results/release --out results/local/export.csv
 uv run dispute-lab check-results                  # re-run and compare with saved results
-uv run dispute-lab seed                           # create or reset .data/workspace.db
+uv run dispute-lab seed                           # reset every case in .data/workspace.db
+uv sync --extra api && uv run dispute-lab serve   # HTTP API on http://127.0.0.1:8002
 ```
+
+The workbench and the API share one database (`.data/workspace.db`, or `DISPUTE_LAB_DB`), so runs
+from either appear in the same history. See [the API guide](docs/api.md).
 
 ## Demo walkthrough
 
@@ -72,8 +79,12 @@ export ANTHROPIC_API_KEY=...             # never stored or printed by this proje
 export DISPUTE_LAB_MODEL=...             # a model identifier you choose; there is no default
 export DISPUTE_LAB_ALLOW_PAID_CALLS=1
 uv run dispute-lab llm-preflight         # one small paid request
-uv run dispute-lab evaluate --modes reference,llm --out results/local/llm
+uv run dispute-lab evaluate --modes reference,llm --out results/local/llm --max-suite-cost-usd 2
 ```
+
+A live model suite is refused without `--max-suite-cost-usd`, and the cap needs both price
+variables below. The cap is checked before every model call, so spending can pass it by at most the
+one call already allowed to start. Cases not started because of the cap count as not passed.
 
 The commands use shell syntax; in PowerShell set variables with `$env:NAME = "value"`. Token counts
 come from the provider's usage fields. Cost is estimated only if you set
@@ -112,6 +123,8 @@ src/dispute_lab/tools/        tool registry, scope checks, action validator
 src/dispute_lab/agents/       reference workflow, baseline, LLM loop, provider adapter
 src/dispute_lab/retrieval/    BM25 ranking
 src/dispute_lab/evaluation/   hidden expectations, evaluator, suite runner
+src/dispute_lab/service.py    runs, evaluations, sessions and audit, shared by UI and API
+src/dispute_lab/api/          FastAPI application
 app/                          Streamlit workbench
 ```
 
@@ -129,10 +142,13 @@ responses. See [policy](docs/policy.md), [dataset](docs/dataset.md),
   is good enough to contest; the evaluator measures that.
 - The prompt-injection case shows that deterministic limits hold for that document. It is not a
   general security claim.
-- Workbench runs are kept for the browser session only. There is no cancel button; a run can be
-  reset after it finishes.
-- A model request is bounded by the run's remaining time, but the SDK may retry it, so wall-clock
-  time can exceed the budget by that amount.
+- One workspace per database: everyone using the same database sees and resets the same cases. The
+  API has no authentication and its sessions only scope requests. Do not expose it to a network.
+- Cancellation takes effect before the next tool or model call; a model request in flight is not
+  interrupted. A model request is bounded by the run's remaining time, but the SDK may retry it, so
+  wall-clock time can exceed the budget by that amount.
+- Token and cost accounting covers responses received. A failed or timed-out request may still be
+  billed by the provider and is not counted.
 - The CI workflow in this repository has not been run yet.
 
 ## Licence

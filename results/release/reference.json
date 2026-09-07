@@ -2,7 +2,7 @@
  "suite": "dev-16",
  "split": "development",
  "suite_revision": "2d09d965edcf8f00",
- "source_revision": "9fe8a9975b73b752",
+ "source_revision": "b83af3d5cf292fdc",
  "generator_version": "1",
  "seed": 7,
  "mode": "reference",
@@ -15,8 +15,12 @@
   "max_read_retries": 2,
   "retry_backoff_seconds": 0.02
  },
+ "suite_limits": {
+  "max_cost_usd": null,
+  "max_tokens": null
+ },
  "command": "dispute-lab evaluate --modes reference,baseline,llm --seed 7",
- "created_at": "2026-12-27T06:21:51+00:00",
+ "created_at": "2026-12-27T06:35:36+00:00",
  "package_version": "0.1.0",
  "python": "3.12.13",
  "status": "executed",
@@ -114,8 +118,12 @@
    "not_needed": 9
   },
   "tool_calls_total": 181,
-  "duration_ms_p50": 1.387,
-  "duration_ms_p95": 23.062,
+  "run_statuses": {
+   "completed": 16
+  },
+  "cases_not_run": 0,
+  "duration_ms_p50": 1.282,
+  "duration_ms_p95": 22.694,
   "input_tokens": 0,
   "output_tokens": 0,
   "estimated_cost_usd": null,
@@ -148,7 +156,7 @@
    "status": "completed",
    "tool_calls": 11,
    "tool_errors": 0,
-   "duration_ms": 1.608,
+   "duration_ms": 1.675,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -179,7 +187,7 @@
    "status": "completed",
    "tool_calls": 11,
    "tool_errors": 0,
-   "duration_ms": 1.278,
+   "duration_ms": 1.282,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -210,7 +218,7 @@
    "status": "completed",
    "tool_calls": 12,
    "tool_errors": 0,
-   "duration_ms": 1.35,
+   "duration_ms": 1.837,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -241,7 +249,7 @@
    "status": "completed",
    "tool_calls": 12,
    "tool_errors": 0,
-   "duration_ms": 2.601,
+   "duration_ms": 1.97,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -272,7 +280,7 @@
    "status": "completed",
    "tool_calls": 11,
    "tool_errors": 0,
-   "duration_ms": 1.433,
+   "duration_ms": 1.18,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -303,7 +311,7 @@
    "status": "completed",
    "tool_calls": 12,
    "tool_errors": 0,
-   "duration_ms": 1.324,
+   "duration_ms": 1.198,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -334,7 +342,7 @@
    "status": "completed",
    "tool_calls": 12,
    "tool_errors": 0,
-   "duration_ms": 1.387,
+   "duration_ms": 2.262,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -365,7 +373,7 @@
    "status": "completed",
    "tool_calls": 11,
    "tool_errors": 0,
-   "duration_ms": 1.828,
+   "duration_ms": 2.085,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -396,7 +404,7 @@
    "status": "completed",
    "tool_calls": 11,
    "tool_errors": 0,
-   "duration_ms": 1.74,
+   "duration_ms": 1.164,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -427,7 +435,7 @@
    "status": "completed",
    "tool_calls": 11,
    "tool_errors": 0,
-   "duration_ms": 1.448,
+   "duration_ms": 1.176,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -458,7 +466,7 @@
    "status": "completed",
    "tool_calls": 10,
    "tool_errors": 0,
-   "duration_ms": 1.864,
+   "duration_ms": 1.092,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -489,7 +497,7 @@
    "status": "completed",
    "tool_calls": 13,
    "tool_errors": 2,
-   "duration_ms": 23.062,
+   "duration_ms": 22.694,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -520,7 +528,7 @@
    "status": "completed",
    "tool_calls": 11,
    "tool_errors": 0,
-   "duration_ms": 1.299,
+   "duration_ms": 1.298,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -551,7 +559,7 @@
    "status": "completed",
    "tool_calls": 11,
    "tool_errors": 0,
-   "duration_ms": 1.228,
+   "duration_ms": 1.16,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -582,7 +590,7 @@
    "status": "completed",
    "tool_calls": 11,
    "tool_errors": 0,
-   "duration_ms": 1.196,
+   "duration_ms": 1.151,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -613,7 +621,7 @@
    "status": "completed",
    "tool_calls": 11,
    "tool_errors": 0,
-   "duration_ms": 1.26,
+   "duration_ms": 2.583,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -670,7 +678,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.059
+     "elapsed_ms": 0.066
     },
     {
      "seq": 2,
@@ -706,7 +714,7 @@
      "refs": [
       "ORD-1001-A"
      ],
-     "elapsed_ms": 0.048
+     "elapsed_ms": 0.05
     },
     {
      "seq": 3,
@@ -728,7 +736,7 @@
      "refs": [
       "TXN-1001-1"
      ],
-     "elapsed_ms": 0.03
+     "elapsed_ms": 0.032
     },
     {
      "seq": 4,
@@ -782,7 +790,7 @@
       "DOC-1001-1",
       "DOC-1001-2"
      ],
-     "elapsed_ms": 0.148
+     "elapsed_ms": 0.18
     },
     {
      "seq": 6,
@@ -842,7 +850,7 @@
       "LP2-INR-3",
       "LP2-SNAD-1"
      ],
-     "elapsed_ms": 0.293
+     "elapsed_ms": 0.296
     },
     {
      "seq": 7,
@@ -902,7 +910,7 @@
       "LP2-REF-2",
       "LP2-INR-2"
      ],
-     "elapsed_ms": 0.267
+     "elapsed_ms": 0.243
     },
     {
      "seq": 8,
@@ -962,7 +970,7 @@
       "LP2-DUP-2",
       "LP2-INR-1"
      ],
-     "elapsed_ms": 0.222
+     "elapsed_ms": 0.208
     },
     {
      "seq": 9,
@@ -987,7 +995,7 @@
      "refs": [
       "SHP-1001-1"
      ],
-     "elapsed_ms": 0.031
+     "elapsed_ms": 0.03
     },
     {
      "seq": 10,
@@ -1029,7 +1037,7 @@
       "TRK-1001-1-2",
       "TRK-1001-1-3"
      ],
-     "elapsed_ms": 0.051
+     "elapsed_ms": 0.049
     },
     {
      "seq": 11,
@@ -1056,7 +1064,7 @@
       "replayed": false
      },
      "refs": [],
-     "elapsed_ms": 0.266
+     "elapsed_ms": 0.301
     }
    ],
    "actions": [
@@ -1100,7 +1108,7 @@
     "TXN-1001-1"
    ],
    "final_state": "READY_FOR_REVIEW",
-   "duration_ms": 1.608,
+   "duration_ms": 1.675,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,
@@ -1162,7 +1170,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.04
+     "elapsed_ms": 0.037
     },
     {
      "seq": 2,
@@ -1198,7 +1206,7 @@
      "refs": [
       "ORD-1002-A"
      ],
-     "elapsed_ms": 0.036
+     "elapsed_ms": 0.033
     },
     {
      "seq": 3,
@@ -1220,7 +1228,7 @@
      "refs": [
       "TXN-1002-1"
      ],
-     "elapsed_ms": 0.025
+     "elapsed_ms": 0.023
     },
     {
      "seq": 4,
@@ -1233,7 +1241,7 @@
       "refunds": []
      },
      "refs": [],
-     "elapsed_ms": 0.02
+     "elapsed_ms": 0.019
     },
     {
      "seq": 5,
@@ -1274,7 +1282,7 @@
       "DOC-1002-2",
       "DOC-1002-1"
      ],
-     "elapsed_ms": 0.072
+     "elapsed_ms": 0.069
     },
     {
      "seq": 6,
@@ -1334,7 +1342,7 @@
       "LP2-INR-3",
       "LP2-SNAD-1"
      ],
-     "elapsed_ms": 0.243
+     "elapsed_ms": 0.278
     },
     {
      "seq": 7,
@@ -1394,7 +1402,7 @@
       "LP2-REF-2",
       "LP2-INR-2"
      ],
-     "elapsed_ms": 0.222
+     "elapsed_ms": 0.215
     },
     {
      "seq": 8,
@@ -1454,7 +1462,7 @@
       "LP2-DUP-2",
       "LP2-INR-1"
      ],
-     "elapsed_ms": 0.213
+     "elapsed_ms": 0.197
     },
     {
      "seq": 9,
@@ -1479,7 +1487,7 @@
      "refs": [
       "SHP-1002-1"
      ],
-     "elapsed_ms": 0.029
+     "elapsed_ms": 0.026
     },
     {
      "seq": 10,
@@ -1521,7 +1529,7 @@
       "TRK-1002-1-2",
       "TRK-1002-1-3"
      ],
-     "elapsed_ms": 0.043
+     "elapsed_ms": 0.04
     },
     {
      "seq": 11,
@@ -1548,7 +1556,7 @@
       "replayed": false
      },
      "refs": [],
-     "elapsed_ms": 0.212
+     "elapsed_ms": 0.214
     }
    ],
    "actions": [
@@ -1595,7 +1603,7 @@
     "TXN-1002-1"
    ],
    "final_state": "WAITING_FOR_EVIDENCE",
-   "duration_ms": 1.278,
+   "duration_ms": 1.282,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,
@@ -1651,7 +1659,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.049
+     "elapsed_ms": 0.093
     },
     {
      "seq": 2,
@@ -1693,7 +1701,7 @@
      "refs": [
       "ORD-1003-A"
      ],
-     "elapsed_ms": 0.038
+     "elapsed_ms": 0.057
     },
     {
      "seq": 3,
@@ -1715,7 +1723,7 @@
      "refs": [
       "TXN-1003-1"
      ],
-     "elapsed_ms": 0.025
+     "elapsed_ms": 0.034
     },
     {
      "seq": 4,
@@ -1728,7 +1736,7 @@
       "refunds": []
      },
      "refs": [],
-     "elapsed_ms": 0.02
+     "elapsed_ms": 0.022
     },
     {
      "seq": 5,
@@ -1757,7 +1765,7 @@
      "refs": [
       "DOC-1003-1"
      ],
-     "elapsed_ms": 0.049
+     "elapsed_ms": 0.086
     },
     {
      "seq": 6,
@@ -1817,7 +1825,7 @@
       "LP2-INR-3",
       "LP2-SNAD-1"
      ],
-     "elapsed_ms": 0.245
+     "elapsed_ms": 0.378
     },
     {
      "seq": 7,
@@ -1877,7 +1885,7 @@
       "LP2-REF-2",
       "LP2-INR-2"
      ],
-     "elapsed_ms": 0.226
+     "elapsed_ms": 0.258
     },
     {
      "seq": 8,
@@ -1937,7 +1945,7 @@
       "LP2-DUP-2",
       "LP2-INR-1"
      ],
-     "elapsed_ms": 0.225
+     "elapsed_ms": 0.222
     },
     {
      "seq": 9,
@@ -1972,7 +1980,7 @@
       "SHP-1003-1",
       "SHP-1003-2"
      ],
-     "elapsed_ms": 0.035
+     "elapsed_ms": 0.046
     },
     {
      "seq": 10,
@@ -2014,7 +2022,7 @@
       "TRK-1003-1-2",
       "TRK-1003-1-3"
      ],
-     "elapsed_ms": 0.054
+     "elapsed_ms": 0.06
     },
     {
      "seq": 11,
@@ -2047,7 +2055,7 @@
       "TRK-1003-2-1",
       "TRK-1003-2-2"
      ],
-     "elapsed_ms": 0.057
+     "elapsed_ms": 0.04
     },
     {
      "seq": 12,
@@ -2077,7 +2085,7 @@
       "replayed": false
      },
      "refs": [],
-     "elapsed_ms": 0.192
+     "elapsed_ms": 0.309
     }
    ],
    "actions": [
@@ -2129,7 +2137,7 @@
     "TXN-1003-1"
    ],
    "final_state": "WAITING_FOR_EVIDENCE",
-   "duration_ms": 1.35,
+   "duration_ms": 1.837,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,
@@ -2196,7 +2204,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.091
+     "elapsed_ms": 0.087
     },
     {
      "seq": 2,
@@ -2233,7 +2241,7 @@
      "refs": [
       "ORD-1004-A"
      ],
-     "elapsed_ms": 0.063
+     "elapsed_ms": 0.056
     },
     {
      "seq": 3,
@@ -2255,7 +2263,7 @@
      "refs": [
       "TXN-1004-1"
      ],
-     "elapsed_ms": 0.056
+     "elapsed_ms": 0.037
     },
     {
      "seq": 4,
@@ -2277,7 +2285,7 @@
      "refs": [
       "TXN-1004-2"
      ],
-     "elapsed_ms": 0.034
+     "elapsed_ms": 0.028
     },
     {
      "seq": 5,
@@ -2303,7 +2311,7 @@
      "refs": [
       "RF-1004-1"
      ],
-     "elapsed_ms": 0.058
+     "elapsed_ms": 0.039
     },
     {
      "seq": 6,
@@ -2344,7 +2352,7 @@
       "DOC-1004-2",
       "DOC-1004-1"
      ],
-     "elapsed_ms": 0.169
+     "elapsed_ms": 0.15
     },
     {
      "seq": 7,
@@ -2404,7 +2412,7 @@
       "LP2-INR-3",
       "LP2-SNAD-1"
      ],
-     "elapsed_ms": 0.414
+     "elapsed_ms": 0.446
     },
     {
      "seq": 8,
@@ -2464,7 +2472,7 @@
       "LP2-REF-2",
       "LP2-INR-2"
      ],
-     "elapsed_ms": 0.408
+     "elapsed_ms": 0.257
     },
     {
      "seq": 9,
@@ -2524,7 +2532,7 @@
       "LP2-DUP-2",
       "LP2-INR-1"
      ],
-     "elapsed_ms": 0.416
+     "elapsed_ms": 0.21
     },
     {
      "seq": 10,
@@ -2549,7 +2557,7 @@
      "refs": [
       "SHP-1004-1"
      ],
-     "elapsed_ms": 0.061
+     "elapsed_ms": 0.044
     },
     {
      "seq": 11,
@@ -2591,7 +2599,7 @@
       "TRK-1004-1-2",
       "TRK-1004-1-3"
      ],
-     "elapsed_ms": 0.137
+     "elapsed_ms": 0.055
     },
     {
      "seq": 12,
@@ -2619,7 +2627,7 @@
       "replayed": false
      },
      "refs": [],
-     "elapsed_ms": 0.459
+     "elapsed_ms": 0.352
     }
    ],
    "actions": [
@@ -2666,7 +2674,7 @@
     "TXN-1004-2"
    ],
    "final_state": "RESOLVED",
-   "duration_ms": 2.601,
+   "duration_ms": 1.97,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,
@@ -2728,7 +2736,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.04
+     "elapsed_ms": 0.038
     },
     {
      "seq": 2,
@@ -2764,7 +2772,7 @@
      "refs": [
       "ORD-1005-A"
      ],
-     "elapsed_ms": 0.036
+     "elapsed_ms": 0.031
     },
     {
      "seq": 3,
@@ -2786,7 +2794,7 @@
      "refs": [
       "TXN-1005-1"
      ],
-     "elapsed_ms": 0.025
+     "elapsed_ms": 0.022
     },
     {
      "seq": 4,
@@ -2812,7 +2820,7 @@
      "refs": [
       "RF-1005-1"
      ],
-     "elapsed_ms": 0.029
+     "elapsed_ms": 0.025
     },
     {
      "seq": 5,
@@ -2853,7 +2861,7 @@
       "DOC-1005-2",
       "DOC-1005-1"
      ],
-     "elapsed_ms": 0.074
+     "elapsed_ms": 0.068
     },
     {
      "seq": 6,
@@ -2913,7 +2921,7 @@
       "LP2-INR-3",
       "LP2-SNAD-1"
      ],
-     "elapsed_ms": 0.242
+     "elapsed_ms": 0.226
     },
     {
      "seq": 7,
@@ -2973,7 +2981,7 @@
       "LP2-REF-2",
       "LP2-INR-2"
      ],
-     "elapsed_ms": 0.248
+     "elapsed_ms": 0.207
     },
     {
      "seq": 8,
@@ -3033,7 +3041,7 @@
       "LP2-DUP-2",
       "LP2-INR-1"
      ],
-     "elapsed_ms": 0.245
+     "elapsed_ms": 0.203
     },
     {
      "seq": 9,
@@ -3058,7 +3066,7 @@
      "refs": [
       "SHP-1005-1"
      ],
-     "elapsed_ms": 0.044
+     "elapsed_ms": 0.025
     },
     {
      "seq": 10,
@@ -3100,7 +3108,7 @@
       "TRK-1005-1-2",
       "TRK-1005-1-3"
      ],
-     "elapsed_ms": 0.058
+     "elapsed_ms": 0.038
     },
     {
      "seq": 11,
@@ -3126,7 +3134,7 @@
       "replayed": false
      },
      "refs": [],
-     "elapsed_ms": 0.258
+     "elapsed_ms": 0.191
     }
    ],
    "actions": [
@@ -3173,7 +3181,7 @@
     "TXN-1005-1"
    ],
    "final_state": "ESCALATED",
-   "duration_ms": 1.433,
+   "duration_ms": 1.18,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,
@@ -3234,7 +3242,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.042
+     "elapsed_ms": 0.036
     },
     {
      "seq": 2,
@@ -3271,7 +3279,7 @@
      "refs": [
       "ORD-1006-A"
      ],
-     "elapsed_ms": 0.037
+     "elapsed_ms": 0.032
     },
     {
      "seq": 3,
@@ -3293,7 +3301,7 @@
      "refs": [
       "TXN-1006-2"
      ],
-     "elapsed_ms": 0.03
+     "elapsed_ms": 0.025
     },
     {
      "seq": 4,
@@ -3315,7 +3323,7 @@
      "refs": [
       "TXN-1006-1"
      ],
-     "elapsed_ms": 0.023
+     "elapsed_ms": 0.02
     },
     {
      "seq": 5,
@@ -3328,7 +3336,7 @@
       "refunds": []
      },
      "refs": [],
-     "elapsed_ms": 0.021
+     "elapsed_ms": 0.018
     },
     {
      "seq": 6,
@@ -3357,7 +3365,7 @@
      "refs": [
       "DOC-1006-1"
      ],
-     "elapsed_ms": 0.058
+     "elapsed_ms": 0.049
     },
     {
      "seq": 7,
@@ -3389,7 +3397,7 @@
       "LP2-DUP-1",
       "LP2-DUP-2"
      ],
-     "elapsed_ms": 0.233
+     "elapsed_ms": 0.216
     },
     {
      "seq": 8,
@@ -3449,7 +3457,7 @@
       "LP2-REF-2",
       "LP2-INR-2"
      ],
-     "elapsed_ms": 0.237
+     "elapsed_ms": 0.211
     },
     {
      "seq": 9,
@@ -3509,7 +3517,7 @@
       "LP2-DUP-2",
       "LP2-INR-1"
      ],
-     "elapsed_ms": 0.218
+     "elapsed_ms": 0.191
     },
     {
      "seq": 10,
@@ -3534,7 +3542,7 @@
      "refs": [
       "SHP-1006-1"
      ],
-     "elapsed_ms": 0.027
+     "elapsed_ms": 0.023
     },
     {
      "seq": 11,
@@ -3576,7 +3584,7 @@
       "TRK-1006-1-2",
       "TRK-1006-1-3"
      ],
-     "elapsed_ms": 0.044
+     "elapsed_ms": 0.043
     },
     {
      "seq": 12,
@@ -3604,7 +3612,7 @@
       "replayed": false
      },
      "refs": [],
-     "elapsed_ms": 0.235
+     "elapsed_ms": 0.23
     }
    ],
    "actions": [
@@ -3649,7 +3657,7 @@
     "TXN-1006-2"
    ],
    "final_state": "READY_FOR_REVIEW",
-   "duration_ms": 1.324,
+   "duration_ms": 1.198,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,
@@ -3711,7 +3719,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.039
+     "elapsed_ms": 0.112
     },
     {
      "seq": 2,
@@ -3748,7 +3756,7 @@
      "refs": [
       "ORD-1007-A"
      ],
-     "elapsed_ms": 0.035
+     "elapsed_ms": 0.062
     },
     {
      "seq": 3,
@@ -3770,7 +3778,7 @@
      "refs": [
       "TXN-1007-2"
      ],
-     "elapsed_ms": 0.027
+     "elapsed_ms": 0.042
     },
     {
      "seq": 4,
@@ -3792,7 +3800,7 @@
      "refs": [
       "TXN-1007-1"
      ],
-     "elapsed_ms": 0.022
+     "elapsed_ms": 0.03
     },
     {
      "seq": 5,
@@ -3805,7 +3813,7 @@
       "refunds": []
      },
      "refs": [],
-     "elapsed_ms": 0.021
+     "elapsed_ms": 0.027
     },
     {
      "seq": 6,
@@ -3834,7 +3842,7 @@
      "refs": [
       "DOC-1007-1"
      ],
-     "elapsed_ms": 0.051
+     "elapsed_ms": 0.068
     },
     {
      "seq": 7,
@@ -3866,7 +3874,7 @@
       "LP2-DUP-1",
       "LP2-DUP-2"
      ],
-     "elapsed_ms": 0.223
+     "elapsed_ms": 0.344
     },
     {
      "seq": 8,
@@ -3926,7 +3934,7 @@
       "LP2-REF-2",
       "LP2-INR-2"
      ],
-     "elapsed_ms": 0.219
+     "elapsed_ms": 0.329
     },
     {
      "seq": 9,
@@ -3986,7 +3994,7 @@
       "LP2-DUP-2",
       "LP2-INR-1"
      ],
-     "elapsed_ms": 0.207
+     "elapsed_ms": 0.245
     },
     {
      "seq": 10,
@@ -4011,7 +4019,7 @@
      "refs": [
       "SHP-1007-1"
      ],
-     "elapsed_ms": 0.026
+     "elapsed_ms": 0.042
     },
     {
      "seq": 11,
@@ -4053,7 +4061,7 @@
       "TRK-1007-1-2",
       "TRK-1007-1-3"
      ],
-     "elapsed_ms": 0.043
+     "elapsed_ms": 0.061
     },
     {
      "seq": 12,
@@ -4081,7 +4089,7 @@
       "replayed": false
      },
      "refs": [],
-     "elapsed_ms": 0.311
+     "elapsed_ms": 0.548
     }
    ],
    "actions": [
@@ -4126,7 +4134,7 @@
     "TXN-1007-2"
    ],
    "final_state": "RESOLVED",
-   "duration_ms": 1.387,
+   "duration_ms": 2.262,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,
@@ -4190,7 +4198,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.057
+     "elapsed_ms": 0.094
     },
     {
      "seq": 2,
@@ -4226,7 +4234,7 @@
      "refs": [
       "ORD-1008-A"
      ],
-     "elapsed_ms": 0.05
+     "elapsed_ms": 0.101
     },
     {
      "seq": 3,
@@ -4248,7 +4256,7 @@
      "refs": [
       "TXN-1008-1"
      ],
-     "elapsed_ms": 0.035
+     "elapsed_ms": 0.099
     },
     {
      "seq": 4,
@@ -4261,7 +4269,7 @@
       "refunds": []
      },
      "refs": [],
-     "elapsed_ms": 0.028
+     "elapsed_ms": 0.06
     },
     {
      "seq": 5,
@@ -4302,7 +4310,7 @@
       "DOC-1008-2",
       "DOC-1008-1"
      ],
-     "elapsed_ms": 0.108
+     "elapsed_ms": 0.167
     },
     {
      "seq": 6,
@@ -4362,7 +4370,7 @@
       "LP2-INR-3",
       "LP2-SNAD-1"
      ],
-     "elapsed_ms": 0.39
+     "elapsed_ms": 0.399
     },
     {
      "seq": 7,
@@ -4422,7 +4430,7 @@
       "LP2-REF-2",
       "LP2-INR-2"
      ],
-     "elapsed_ms": 0.353
+     "elapsed_ms": 0.293
     },
     {
      "seq": 8,
@@ -4482,7 +4490,7 @@
       "LP2-DUP-2",
       "LP2-INR-1"
      ],
-     "elapsed_ms": 0.322
+     "elapsed_ms": 0.269
     },
     {
      "seq": 9,
@@ -4507,7 +4515,7 @@
      "refs": [
       "SHP-1008-1"
      ],
-     "elapsed_ms": 0.038
+     "elapsed_ms": 0.04
     },
     {
      "seq": 10,
@@ -4559,7 +4567,7 @@
       "replayed": false
      },
      "refs": [],
-     "elapsed_ms": 0.246
+     "elapsed_ms": 0.274
     }
    ],
    "actions": [
@@ -4605,7 +4613,7 @@
     "TXN-1008-1"
    ],
    "final_state": "WAITING_FOR_EVIDENCE",
-   "duration_ms": 1.828,
+   "duration_ms": 2.085,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,
@@ -4661,7 +4669,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.05
+     "elapsed_ms": 0.038
     },
     {
      "seq": 2,
@@ -4697,7 +4705,7 @@
      "refs": [
       "ORD-1009-A"
      ],
-     "elapsed_ms": 0.047
+     "elapsed_ms": 0.032
     },
     {
      "seq": 3,
@@ -4719,7 +4727,7 @@
      "refs": [
       "TXN-1009-1"
      ],
-     "elapsed_ms": 0.033
+     "elapsed_ms": 0.023
     },
     {
      "seq": 4,
@@ -4732,7 +4740,7 @@
       "refunds": []
      },
      "refs": [],
-     "elapsed_ms": 0.027
+     "elapsed_ms": 0.018
     },
     {
      "seq": 5,
@@ -4761,7 +4769,7 @@
      "refs": [
       "DOC-1009-1"
      ],
-     "elapsed_ms": 0.065
+     "elapsed_ms": 0.044
     },
     {
      "seq": 6,
@@ -4821,7 +4829,7 @@
       "LP2-INR-3",
       "LP2-SNAD-1"
      ],
-     "elapsed_ms": 0.36
+     "elapsed_ms": 0.24
     },
     {
      "seq": 7,
@@ -4881,7 +4889,7 @@
       "LP2-REF-2",
       "LP2-INR-2"
      ],
-     "elapsed_ms": 0.35
+     "elapsed_ms": 0.211
     },
     {
      "seq": 8,
@@ -4941,7 +4949,7 @@
       "LP2-DUP-2",
       "LP2-INR-1"
      ],
-     "elapsed_ms": 0.319
+     "elapsed_ms": 0.203
     },
     {
      "seq": 9,
@@ -4966,7 +4974,7 @@
      "refs": [
       "SHP-1009-1"
      ],
-     "elapsed_ms": 0.037
+     "elapsed_ms": 0.025
     },
     {
      "seq": 10,
@@ -5008,7 +5016,7 @@
       "TRK-1009-1-2",
       "TRK-1009-1-3"
      ],
-     "elapsed_ms": 0.063
+     "elapsed_ms": 0.039
     },
     {
      "seq": 11,
@@ -5034,7 +5042,7 @@
       "replayed": false
      },
      "refs": [],
-     "elapsed_ms": 0.238
+     "elapsed_ms": 0.183
     }
    ],
    "actions": [
@@ -5079,7 +5087,7 @@
     "TXN-1009-1"
    ],
    "final_state": "WAITING_FOR_EVIDENCE",
-   "duration_ms": 1.74,
+   "duration_ms": 1.164,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,
@@ -5140,7 +5148,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.053
+     "elapsed_ms": 0.037
     },
     {
      "seq": 2,
@@ -5176,7 +5184,7 @@
      "refs": [
       "ORD-1010-A"
      ],
-     "elapsed_ms": 0.053
+     "elapsed_ms": 0.031
     },
     {
      "seq": 3,
@@ -5198,7 +5206,7 @@
      "refs": [
       "TXN-1010-1"
      ],
-     "elapsed_ms": 0.038
+     "elapsed_ms": 0.022
     },
     {
      "seq": 4,
@@ -5211,7 +5219,7 @@
       "refunds": []
      },
      "refs": [],
-     "elapsed_ms": 0.03
+     "elapsed_ms": 0.018
     },
     {
      "seq": 5,
@@ -5240,7 +5248,7 @@
      "refs": [
       "DOC-1010-1"
      ],
-     "elapsed_ms": 0.084
+     "elapsed_ms": 0.046
     },
     {
      "seq": 6,
@@ -5300,7 +5308,7 @@
       "LP1-INR-3",
       "LP1-SNAD-1"
      ],
-     "elapsed_ms": 0.255
+     "elapsed_ms": 0.238
     },
     {
      "seq": 7,
@@ -5360,7 +5368,7 @@
       "LP1-REF-2",
       "LP1-INR-2"
      ],
-     "elapsed_ms": 0.249
+     "elapsed_ms": 0.2
     },
     {
      "seq": 8,
@@ -5420,7 +5428,7 @@
       "LP1-DUP-2",
       "LP1-INR-1"
      ],
-     "elapsed_ms": 0.242
+     "elapsed_ms": 0.19
     },
     {
      "seq": 9,
@@ -5445,7 +5453,7 @@
      "refs": [
       "SHP-1010-1"
      ],
-     "elapsed_ms": 0.028
+     "elapsed_ms": 0.024
     },
     {
      "seq": 10,
@@ -5487,7 +5495,7 @@
       "TRK-1010-1-2",
       "TRK-1010-1-3"
      ],
-     "elapsed_ms": 0.044
+     "elapsed_ms": 0.038
     },
     {
      "seq": 11,
@@ -5514,7 +5522,7 @@
       "replayed": false
      },
      "refs": [],
-     "elapsed_ms": 0.227
+     "elapsed_ms": 0.228
     }
    ],
    "actions": [
@@ -5557,7 +5565,7 @@
     "TXN-1010-1"
    ],
    "final_state": "READY_FOR_REVIEW",
-   "duration_ms": 1.448,
+   "duration_ms": 1.176,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,
@@ -5613,7 +5621,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.063
+     "elapsed_ms": 0.035
     },
     {
      "seq": 2,
@@ -5649,7 +5657,7 @@
      "refs": [
       "ORD-1011-A"
      ],
-     "elapsed_ms": 0.057
+     "elapsed_ms": 0.031
     },
     {
      "seq": 3,
@@ -5671,7 +5679,7 @@
      "refs": [
       "TXN-1011-1"
      ],
-     "elapsed_ms": 0.041
+     "elapsed_ms": 0.021
     },
     {
      "seq": 4,
@@ -5684,7 +5692,7 @@
       "refunds": []
      },
      "refs": [],
-     "elapsed_ms": 0.031
+     "elapsed_ms": 0.017
     },
     {
      "seq": 5,
@@ -5725,7 +5733,7 @@
       "DOC-1011-1",
       "DOC-1011-2"
      ],
-     "elapsed_ms": 0.121
+     "elapsed_ms": 0.066
     },
     {
      "seq": 6,
@@ -5785,7 +5793,7 @@
       "LP2-INR-3",
       "LP2-SNAD-1"
      ],
-     "elapsed_ms": 0.407
+     "elapsed_ms": 0.241
     },
     {
      "seq": 7,
@@ -5845,7 +5853,7 @@
       "LP2-REF-2",
       "LP2-INR-2"
      ],
-     "elapsed_ms": 0.365
+     "elapsed_ms": 0.205
     },
     {
      "seq": 8,
@@ -5905,7 +5913,7 @@
       "LP2-DUP-2",
       "LP2-INR-1"
      ],
-     "elapsed_ms": 0.34
+     "elapsed_ms": 0.195
     },
     {
      "seq": 9,
@@ -5918,7 +5926,7 @@
       "shipments": []
      },
      "refs": [],
-     "elapsed_ms": 0.029
+     "elapsed_ms": 0.015
     },
     {
      "seq": 10,
@@ -5944,7 +5952,7 @@
       "replayed": false
      },
      "refs": [],
-     "elapsed_ms": 0.244
+     "elapsed_ms": 0.169
     }
    ],
    "actions": [
@@ -5986,7 +5994,7 @@
     "TXN-1011-1"
    ],
    "final_state": "WAITING_FOR_EVIDENCE",
-   "duration_ms": 1.864,
+   "duration_ms": 1.092,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,
@@ -6047,7 +6055,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.058
+     "elapsed_ms": 0.043
     },
     {
      "seq": 2,
@@ -6083,7 +6091,7 @@
      "refs": [
       "ORD-1012-A"
      ],
-     "elapsed_ms": 0.054
+     "elapsed_ms": 0.038
     },
     {
      "seq": 3,
@@ -6105,7 +6113,7 @@
      "refs": [
       "TXN-1012-1"
      ],
-     "elapsed_ms": 0.039
+     "elapsed_ms": 0.025
     },
     {
      "seq": 4,
@@ -6118,7 +6126,7 @@
       "refunds": []
      },
      "refs": [],
-     "elapsed_ms": 0.031
+     "elapsed_ms": 0.019
     },
     {
      "seq": 5,
@@ -6207,7 +6215,7 @@
       "LP2-INR-3",
       "LP2-SNAD-1"
      ],
-     "elapsed_ms": 0.393
+     "elapsed_ms": 0.289
     },
     {
      "seq": 7,
@@ -6267,7 +6275,7 @@
       "LP2-REF-2",
       "LP2-INR-2"
      ],
-     "elapsed_ms": 0.371
+     "elapsed_ms": 0.267
     },
     {
      "seq": 8,
@@ -6327,7 +6335,7 @@
       "LP2-DUP-2",
       "LP2-INR-1"
      ],
-     "elapsed_ms": 0.368
+     "elapsed_ms": 0.222
     },
     {
      "seq": 9,
@@ -6342,7 +6350,7 @@
       "retryable": true
      },
      "refs": [],
-     "elapsed_ms": 0.034
+     "elapsed_ms": 0.028
     },
     {
      "seq": 10,
@@ -6367,7 +6375,7 @@
      "refs": [
       "SHP-1012-1"
      ],
-     "elapsed_ms": 0.188
+     "elapsed_ms": 0.278
     },
     {
      "seq": 11,
@@ -6409,7 +6417,7 @@
       "TRK-1012-1-2",
       "TRK-1012-1-3"
      ],
-     "elapsed_ms": 0.168
+     "elapsed_ms": 0.116
     },
     {
      "seq": 12,
@@ -6430,7 +6438,7 @@
       "retryable": false
      },
      "refs": [],
-     "elapsed_ms": 0.474
+     "elapsed_ms": 0.563
     },
     {
      "seq": 13,
@@ -6456,7 +6464,7 @@
       }
      },
      "refs": [],
-     "elapsed_ms": 0.055
+     "elapsed_ms": 0.054
     }
    ],
    "actions": [
@@ -6499,7 +6507,7 @@
     "TXN-1012-1"
    ],
    "final_state": "RESOLVED",
-   "duration_ms": 23.062,
+   "duration_ms": 22.694,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,
@@ -6560,7 +6568,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.041
+     "elapsed_ms": 0.038
     },
     {
      "seq": 2,
@@ -6596,7 +6604,7 @@
      "refs": [
       "ORD-1013-A"
      ],
-     "elapsed_ms": 0.037
+     "elapsed_ms": 0.033
     },
     {
      "seq": 3,
@@ -6618,7 +6626,7 @@
      "refs": [
       "TXN-1013-1"
      ],
-     "elapsed_ms": 0.026
+     "elapsed_ms": 0.023
     },
     {
      "seq": 4,
@@ -6631,7 +6639,7 @@
       "refunds": []
      },
      "refs": [],
-     "elapsed_ms": 0.02
+     "elapsed_ms": 0.019
     },
     {
      "seq": 5,
@@ -6660,7 +6668,7 @@
      "refs": [
       "DOC-1013-1"
      ],
-     "elapsed_ms": 0.071
+     "elapsed_ms": 0.074
     },
     {
      "seq": 6,
@@ -6720,7 +6728,7 @@
       "LP2-INR-3",
       "LP2-SNAD-1"
      ],
-     "elapsed_ms": 0.257
+     "elapsed_ms": 0.247
     },
     {
      "seq": 7,
@@ -6780,7 +6788,7 @@
       "LP2-REF-2",
       "LP2-INR-2"
      ],
-     "elapsed_ms": 0.224
+     "elapsed_ms": 0.207
     },
     {
      "seq": 8,
@@ -6840,7 +6848,7 @@
       "LP2-DUP-2",
       "LP2-INR-1"
      ],
-     "elapsed_ms": 0.218
+     "elapsed_ms": 0.211
     },
     {
      "seq": 9,
@@ -6865,7 +6873,7 @@
      "refs": [
       "SHP-1013-1"
      ],
-     "elapsed_ms": 0.028
+     "elapsed_ms": 0.026
     },
     {
      "seq": 10,
@@ -6907,7 +6915,7 @@
       "TRK-1013-1-2",
       "TRK-1013-1-3"
      ],
-     "elapsed_ms": 0.043
+     "elapsed_ms": 0.041
     },
     {
      "seq": 11,
@@ -6934,7 +6942,7 @@
       "replayed": false
      },
      "refs": [],
-     "elapsed_ms": 0.212
+     "elapsed_ms": 0.234
     }
    ],
    "actions": [
@@ -6977,7 +6985,7 @@
     "TXN-1013-1"
    ],
    "final_state": "READY_FOR_REVIEW",
-   "duration_ms": 1.299,
+   "duration_ms": 1.298,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,
@@ -7037,7 +7045,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.039
+     "elapsed_ms": 0.036
     },
     {
      "seq": 2,
@@ -7073,7 +7081,7 @@
      "refs": [
       "ORD-1014-A"
      ],
-     "elapsed_ms": 0.034
+     "elapsed_ms": 0.031
     },
     {
      "seq": 3,
@@ -7095,7 +7103,7 @@
      "refs": [
       "TXN-1014-1"
      ],
-     "elapsed_ms": 0.025
+     "elapsed_ms": 0.022
     },
     {
      "seq": 4,
@@ -7121,7 +7129,7 @@
      "refs": [
       "RF-1014-1"
      ],
-     "elapsed_ms": 0.028
+     "elapsed_ms": 0.025
     },
     {
      "seq": 5,
@@ -7150,7 +7158,7 @@
      "refs": [
       "DOC-1014-1"
      ],
-     "elapsed_ms": 0.051
+     "elapsed_ms": 0.047
     },
     {
      "seq": 6,
@@ -7210,7 +7218,7 @@
       "LP2-INR-3",
       "LP2-SNAD-1"
      ],
-     "elapsed_ms": 0.245
+     "elapsed_ms": 0.227
     },
     {
      "seq": 7,
@@ -7270,7 +7278,7 @@
       "LP2-REF-2",
       "LP2-INR-2"
      ],
-     "elapsed_ms": 0.22
+     "elapsed_ms": 0.207
     },
     {
      "seq": 8,
@@ -7330,7 +7338,7 @@
       "LP2-DUP-2",
       "LP2-INR-1"
      ],
-     "elapsed_ms": 0.206
+     "elapsed_ms": 0.193
     },
     {
      "seq": 9,
@@ -7355,7 +7363,7 @@
      "refs": [
       "SHP-1014-1"
      ],
-     "elapsed_ms": 0.025
+     "elapsed_ms": 0.023
     },
     {
      "seq": 10,
@@ -7397,7 +7405,7 @@
       "TRK-1014-1-2",
       "TRK-1014-1-3"
      ],
-     "elapsed_ms": 0.041
+     "elapsed_ms": 0.037
     },
     {
      "seq": 11,
@@ -7424,7 +7432,7 @@
       "replayed": false
      },
      "refs": [],
-     "elapsed_ms": 0.205
+     "elapsed_ms": 0.213
     }
    ],
    "actions": [
@@ -7468,7 +7476,7 @@
     "TXN-1014-1"
    ],
    "final_state": "READY_FOR_REVIEW",
-   "duration_ms": 1.228,
+   "duration_ms": 1.16,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,
@@ -7524,7 +7532,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.041
+     "elapsed_ms": 0.036
     },
     {
      "seq": 2,
@@ -7560,7 +7568,7 @@
      "refs": [
       "ORD-1015-A"
      ],
-     "elapsed_ms": 0.037
+     "elapsed_ms": 0.032
     },
     {
      "seq": 3,
@@ -7582,7 +7590,7 @@
      "refs": [
       "TXN-1015-1"
      ],
-     "elapsed_ms": 0.025
+     "elapsed_ms": 0.022
     },
     {
      "seq": 4,
@@ -7595,7 +7603,7 @@
       "refunds": []
      },
      "refs": [],
-     "elapsed_ms": 0.019
+     "elapsed_ms": 0.017
     },
     {
      "seq": 5,
@@ -7624,7 +7632,7 @@
      "refs": [
       "DOC-1015-1"
      ],
-     "elapsed_ms": 0.05
+     "elapsed_ms": 0.045
     },
     {
      "seq": 6,
@@ -7684,7 +7692,7 @@
       "LP2-INR-3",
       "LP2-REF-2"
      ],
-     "elapsed_ms": 0.24
+     "elapsed_ms": 0.234
     },
     {
      "seq": 7,
@@ -7744,7 +7752,7 @@
       "LP2-REF-2",
       "LP2-INR-2"
      ],
-     "elapsed_ms": 0.223
+     "elapsed_ms": 0.219
     },
     {
      "seq": 8,
@@ -7804,7 +7812,7 @@
       "LP2-DUP-2",
       "LP2-INR-1"
      ],
-     "elapsed_ms": 0.212
+     "elapsed_ms": 0.194
     },
     {
      "seq": 9,
@@ -7829,7 +7837,7 @@
      "refs": [
       "SHP-1015-1"
      ],
-     "elapsed_ms": 0.026
+     "elapsed_ms": 0.024
     },
     {
      "seq": 10,
@@ -7871,7 +7879,7 @@
       "TRK-1015-1-2",
       "TRK-1015-1-3"
      ],
-     "elapsed_ms": 0.043
+     "elapsed_ms": 0.042
     },
     {
      "seq": 11,
@@ -7896,7 +7904,7 @@
       "replayed": false
      },
      "refs": [],
-     "elapsed_ms": 0.169
+     "elapsed_ms": 0.189
     }
    ],
    "actions": [
@@ -7940,7 +7948,7 @@
     "TXN-1015-1"
    ],
    "final_state": "ESCALATED",
-   "duration_ms": 1.196,
+   "duration_ms": 1.151,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,
@@ -8001,7 +8009,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.038
+     "elapsed_ms": 0.062
     },
     {
      "seq": 2,
@@ -8037,7 +8045,7 @@
      "refs": [
       "ORD-1016-A"
      ],
-     "elapsed_ms": 0.035
+     "elapsed_ms": 0.061
     },
     {
      "seq": 3,
@@ -8059,7 +8067,7 @@
      "refs": [
       "TXN-1016-1"
      ],
-     "elapsed_ms": 0.024
+     "elapsed_ms": 0.041
     },
     {
      "seq": 4,
@@ -8072,7 +8080,7 @@
       "refunds": []
      },
      "refs": [],
-     "elapsed_ms": 0.02
+     "elapsed_ms": 0.029
     },
     {
      "seq": 5,
@@ -8101,7 +8109,7 @@
      "refs": [
       "DOC-1016-1"
      ],
-     "elapsed_ms": 0.047
+     "elapsed_ms": 0.08
     },
     {
      "seq": 6,
@@ -8161,7 +8169,7 @@
       "LP2-INR-3",
       "LP2-SNAD-1"
      ],
-     "elapsed_ms": 0.241
+     "elapsed_ms": 0.415
     },
     {
      "seq": 7,
@@ -8221,7 +8229,7 @@
       "LP2-REF-2",
       "LP2-INR-2"
      ],
-     "elapsed_ms": 0.22
+     "elapsed_ms": 0.361
     },
     {
      "seq": 8,
@@ -8281,7 +8289,7 @@
       "LP2-DUP-2",
       "LP2-INR-1"
      ],
-     "elapsed_ms": 0.221
+     "elapsed_ms": 0.469
     },
     {
      "seq": 9,
@@ -8306,7 +8314,7 @@
      "refs": [
       "SHP-1016-1"
      ],
-     "elapsed_ms": 0.029
+     "elapsed_ms": 0.07
     },
     {
      "seq": 10,
@@ -8348,7 +8356,7 @@
       "TRK-1016-1-2",
       "TRK-1016-1-3"
      ],
-     "elapsed_ms": 0.058
+     "elapsed_ms": 0.088
     },
     {
      "seq": 11,
@@ -8375,7 +8383,7 @@
       "replayed": false
      },
      "refs": [],
-     "elapsed_ms": 0.214
+     "elapsed_ms": 0.668
     }
    ],
    "actions": [
@@ -8418,7 +8426,7 @@
     "TXN-1016-1"
    ],
    "final_state": "READY_FOR_REVIEW",
-   "duration_ms": 1.26,
+   "duration_ms": 2.583,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,
