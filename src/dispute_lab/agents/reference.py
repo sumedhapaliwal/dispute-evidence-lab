@@ -7,6 +7,7 @@ from __future__ import annotations
 
 from ..domain import policy
 from ..domain.money import format_minor
+from ..retrieval import queries
 from .base import Caller, CaseReport, Fact
 
 WORKFLOW_VERSION = "reference-1"
@@ -59,6 +60,23 @@ def investigate(caller: Caller) -> CaseReport:
                 )
             )
 
+    item = order["items"][0]["description"]
+
+    def supporting(query: str) -> list[str]:
+        """The best-ranked document for ``query`` that belongs to this order, if attaching."""
+        if not caller.attach_documents:
+            return []
+        found = caller.read("search_evidence", {"case_id": case_id, "query": query})["documents"]
+        return [d["evidence_id"] for d in found if d["order_ref"] == case["order_id"]][:1]
+
+    def carrier_confirmation() -> list[str]:
+        tracking_number = shipments[0]["tracking_number"]
+        postcode = order["shipping_address"]["postcode"]
+        return supporting(queries.confirmation(tracking_number, case["order_id"], postcode))
+
+    def refund_record() -> list[str]:
+        return supporting(queries.refund_note(case["transaction_id"], item))
+
     def clauses(*codes: str) -> list[str]:
         return [f"{version}-{c}" for c in codes if f"{version}-{c}" in clause_ids]
 
@@ -103,7 +121,10 @@ def investigate(caller: Caller) -> CaseReport:
 
     # -- decision -------------------------------------------------------------
     if case["reason"] == "NOT_AS_DESCRIBED":
-        refs = [d["evidence_id"] for d in documents if d["source_type"] == "CUSTOMER_MESSAGE"]
+        if caller.attach_documents:
+            refs = supporting(queries.grievance(case["reason"], item))
+        else:
+            refs = [d["evidence_id"] for d in documents if d["source_type"] == "CUSTOMER_MESSAGE"]
         report.unresolved_questions.append("Condition of the delivered item cannot be checked from records.")
         return finish(
             "ESCALATE",
@@ -130,7 +151,7 @@ def investigate(caller: Caller) -> CaseReport:
     if completed_total >= disputed:
         return finish(
             "SUBMIT_REFUND_PROOF",
-            [r["refund_id"] for r in completed],
+            [r["refund_id"] for r in completed] + refund_record(),
             "Completed refunds already cover the disputed amount.",
             "REF-2",
         )
@@ -162,6 +183,8 @@ def investigate(caller: Caller) -> CaseReport:
     lost = [e for e in latest.values() if e["status"] in ("LOST", "RETURNED_TO_SENDER")]
     if lost and remaining:
         refs = [e["event_id"] for e in lost] + [r["refund_id"] for r in completed]
+        if completed:
+            refs += refund_record()
         report.established_facts.append(
             Fact(f"Carrier reports {lost[0]['status']}.", [e["event_id"] for e in lost])
         )
@@ -206,7 +229,7 @@ def investigate(caller: Caller) -> CaseReport:
         )
         return finish(
             "REQUEST_EVIDENCE",
-            refs + [case["order_id"]],
+            refs + [case["order_id"]] + carrier_confirmation(),
             "Delivery postcode does not match the order.",
             "INR-5",
             evidence_type="PROOF_OF_DELIVERY",
@@ -226,4 +249,10 @@ def investigate(caller: Caller) -> CaseReport:
 
     refs = [e["event_id"] for e in delivered]
     report.established_facts.append(Fact(f"All items delivered to {postcode}.", refs))
-    return finish("CONTEST", refs, "Delivery is shown for every disputed item.", "INR-1", "INR-2")
+    return finish(
+        "CONTEST",
+        refs + carrier_confirmation(),
+        "Delivery is shown for every disputed item.",
+        "INR-1",
+        "INR-2",
+    )

@@ -98,6 +98,7 @@ class ToolSession:
         *,
         run_id: str | None = None,
         on_event: Callable[[dict], None] | None = None,
+        retriever: lexical.Retriever | None = None,
     ) -> None:
         case = env.case(case_id)
         if case is None:
@@ -107,6 +108,7 @@ class ToolSession:
         self.actor = actor
         self.actions = ActionService(env, run_id)
         self.on_event = on_event
+        self.retriever = retriever or lexical.Bm25Retriever()
         self.observed: set[str] = set()
         self.events: list[dict] = []
         if env.state(case_id) == CaseState.OPEN:
@@ -212,7 +214,7 @@ def _search_evidence(session: ToolSession, args: SearchArgs):
         if d.case_id == session.case.case_id
         and (args.source_types is None or d.source_type in args.source_types)
     }
-    ranked = lexical.rank(args.query, [(k, f"{d.title} {d.text}") for k, d in documents.items()])
+    ranked = session.retriever.rank(args.query, [(k, f"{d.title} {d.text}") for k, d in documents.items()])
     matches = []
     for doc_id, score in ranked[:MAX_SEARCH_RESULTS]:
         data = _dump(documents[doc_id])

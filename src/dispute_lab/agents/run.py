@@ -6,6 +6,7 @@ import time
 from collections.abc import Callable
 
 from ..environment.store import CaseEnvironment
+from ..retrieval.lexical import Retriever
 from ..tools.registry import TOOL_SCHEMA_VERSION, ToolSession
 from . import baseline, controller, reference
 from .base import Budgets, Caller, CaseReport, RunResult, Stop, Usage
@@ -34,6 +35,8 @@ def run_case(
     should_cancel: Callable[[], bool] = lambda: False,
     run_id: str | None = None,
     on_event: Callable[[dict], None] | None = None,
+    retriever: Retriever | None = None,
+    attach_documents: bool = False,
 ) -> RunResult:
     if mode not in MODES:
         raise ValueError(f"unknown mode {mode!r}")
@@ -45,8 +48,8 @@ def run_case(
     budgets = budgets or Budgets()
     initial_hash = env.state_hash(case_id)
     started = time.perf_counter()
-    session = ToolSession(env, case_id, actor=mode, run_id=run_id, on_event=on_event)
-    caller = Caller(session, budgets, should_cancel)
+    session = ToolSession(env, case_id, actor=mode, run_id=run_id, on_event=on_event, retriever=retriever)
+    caller = Caller(session, budgets, should_cancel, attach_documents)
     report: CaseReport | None = None
     usage = Usage()
     detail = ""

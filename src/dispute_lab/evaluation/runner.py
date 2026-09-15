@@ -17,13 +17,13 @@ from .. import __version__
 from ..agents.base import Budgets, RunResult, Usage
 from ..agents.providers import ModelProvider, estimate_cost, llm_status
 from ..agents.run import run_case
-from ..environment.fixtures import DEFAULT_SEED, GENERATOR_VERSION, build_world
+from ..environment.fixtures import DEFAULT_SEED
 from ..environment.store import CaseEnvironment, digest
+from ..retrieval.lexical import Retriever
 from .evaluator import NOT_RUN_PREFIX, evaluate_run
-from .expectations import EXPECTATIONS
+from .suites import get_suite
 
 SUITE_ID = "dev-16"
-SPLIT = "development"
 CSV_FIELDS = (
     "mode",
     "case_id",
@@ -45,22 +45,9 @@ CSV_FIELDS = (
 )
 
 
-def suite_revision(seed: int = DEFAULT_SEED) -> str:
-    """Hash of the generated cases and the expectations they are scored against."""
-    world = {
-        case_id: {
-            "case": b.case.model_dump(mode="json"),
-            "order": b.order.model_dump(mode="json"),
-            **{
-                name: [r.model_dump(mode="json") for r in getattr(b, name)]
-                for name in ("payments", "shipments", "tracking", "refunds", "documents")
-            },
-            "faults": [asdict(f) for f in b.faults],
-        }
-        for case_id, b in build_world(seed).items()
-    }
-    truth = {case_id: asdict(e) for case_id, e in EXPECTATIONS.items()}
-    return digest({"world": world, "expectations": truth})[:16]
+def suite_revision(seed: int = DEFAULT_SEED, suite: str = SUITE_ID) -> str:
+    """Hash of the cases and the expectations they are scored against."""
+    return get_suite(suite, seed if suite == SUITE_ID else None).revision()
 
 
 def source_revision() -> str:
@@ -165,6 +152,8 @@ def evaluate_mode(
     should_cancel: Callable[[], bool] = lambda: False,
     max_suite_cost_usd: float | None = None,
     max_suite_tokens: int | None = None,
+    suite: str = SUITE_ID,
+    retriever: Retriever | None = None,
 ) -> dict:
     """Score ``mode`` over the suite.
 
@@ -172,13 +161,16 @@ def evaluate_mode(
     cap by at most the one call that was already allowed to start.
     """
     budgets = budgets or Budgets()
+    cases = get_suite(suite, seed if suite == SUITE_ID else None)
     header = {
-        "suite": SUITE_ID,
-        "split": SPLIT,
-        "suite_revision": suite_revision(seed),
+        "suite": cases.suite_id,
+        "split": cases.split,
+        "suite_revision": cases.revision(),
         "source_revision": source_revision(),
-        "generator_version": GENERATOR_VERSION,
-        "seed": seed,
+        "generator_version": cases.generator_version,
+        "seed": cases.seed,
+        "retrieval": retriever.name if retriever else "bm25",
+        "attach_documents": cases.attach_documents,
         "mode": mode,
         "budgets": asdict(budgets),
         "suite_limits": {"max_cost_usd": max_suite_cost_usd, "max_tokens": max_suite_tokens},
@@ -197,12 +189,11 @@ def evaluate_mode(
     if problem:
         return {**header, "status": "blocked", "missing": [problem], "results": []}
 
-    selected = case_ids or sorted(EXPECTATIONS)
-    world = build_world(seed)
+    selected = case_ids or sorted(cases.expectations)
     results, runs, manifest, versions, models = [], [], {}, set(), set()
     spent_tokens, spent_cost, cancelled = 0, 0.0, False
     for index, case_id in enumerate(selected, 1):
-        env = CaseEnvironment(":memory:", seed=seed)
+        env = CaseEnvironment(":memory:", seed=cases.seed, world={case_id: cases.world[case_id]})
         try:
             cancelled = cancelled or should_cancel()
             tokens_left = None if max_suite_tokens is None else max_suite_tokens - spent_tokens
@@ -225,10 +216,12 @@ def evaluate_mode(
                     budgets=limited,
                     provider=provider,
                     should_cancel=should_cancel,
+                    retriever=retriever,
+                    attach_documents=cases.attach_documents,
                 )
             spent_tokens += run.usage.input_tokens + run.usage.output_tokens
             spent_cost += run.usage.estimated_cost_usd or 0.0
-            results.append(evaluate_run(env, world[case_id], EXPECTATIONS[case_id], run))
+            results.append(evaluate_run(env, cases.world[case_id], cases.expectations[case_id], run))
         finally:
             env.close()
         runs.append(run.to_dict())

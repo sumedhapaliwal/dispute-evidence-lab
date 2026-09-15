@@ -15,11 +15,19 @@ from .agents.run import MODE_LABELS, MODES, ModeUnavailable, run_case
 from .domain.money import format_minor
 from .environment.fixtures import DEFAULT_SEED
 from .environment.store import CaseEnvironment
-from .evaluation.runner import evaluate_mode, load_evaluations, write_artifacts, write_csv
+from .evaluation.runner import (
+    SUITE_ID,
+    evaluate_mode,
+    load_evaluations,
+    write_artifacts,
+    write_csv,
+)
+from .evaluation.suites import SUITE_IDS, manifest
 
 ROOT = Path(__file__).resolve().parents[2]
 RELEASE_DIR = ROOT / "results" / "release"
 LOCAL_DIR = ROOT / "results" / "local"
+HELDOUT_MANIFEST = ROOT / "configs" / "heldout_manifest.json"
 WORKSPACE_DB = Path(os.environ.get("DISPUTE_LAB_DB") or ROOT / ".data" / "workspace.db")
 # Fields that legitimately differ between two executions of the same suite.
 _VOLATILE = ("duration_ms",)
@@ -121,6 +129,8 @@ def cmd_evaluate(args) -> int:
         print(f"Unknown mode(s): {', '.join(unknown)}", file=sys.stderr)
         return 2
     command = f"dispute-lab evaluate --modes {','.join(modes)} --seed {args.seed}"
+    if args.suite != SUITE_ID:
+        command += f" --suite {args.suite}"
     for flag, value in (
         ("--max-suite-cost-usd", args.max_suite_cost_usd),
         ("--max-suite-tokens", args.max_suite_tokens),
@@ -134,6 +144,7 @@ def cmd_evaluate(args) -> int:
         command,
         max_suite_cost_usd=args.max_suite_cost_usd,
         max_suite_tokens=args.max_suite_tokens,
+        suite=args.suite,
     )
     return 0
 
@@ -164,11 +175,23 @@ def cmd_check_results(args) -> int:
         if old["status"] != "executed" or old["mode"] == "llm":
             print(f"{old['mode']}: not re-run")
             continue
-        new = evaluate_mode(old["mode"], seed=old["seed"])
+        new = evaluate_mode(old["mode"], seed=old["seed"], suite=old["suite"])
         same = new["suite_revision"] == old["suite_revision"] and _stable(new) == _stable(old)
         failures += not same
         print(f"{old['mode']}: {'matches' if same else 'DIFFERS from'} the saved results")
     return 1 if failures else 0
+
+
+def cmd_freeze_manifest(args) -> int:
+    """Write the held-out manifest once. An existing manifest is never overwritten."""
+    if args.out.exists():
+        print(f"{args.out} already exists; a frozen manifest is not rewritten.", file=sys.stderr)
+        return 2
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    document = manifest()
+    args.out.write_text(json.dumps(document, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(f"Froze {len(document['cases'])} held-out cases, revision {document['revision']}")
+    return 0
 
 
 def cmd_llm_preflight(args) -> int:
@@ -237,6 +260,7 @@ def build_parser() -> argparse.ArgumentParser:
     evaluate = add("evaluate", cmd_evaluate, "score modes over the development suite")
     evaluate.add_argument("--modes", default="reference,baseline")
     evaluate.add_argument("--out", type=Path, default=LOCAL_DIR / "latest")
+    evaluate.add_argument("--suite", choices=sorted(SUITE_IDS), default=SUITE_ID)
     evaluate.add_argument(
         "--max-suite-cost-usd", type=float, help="required for a live model suite; needs price variables"
     )
@@ -246,6 +270,9 @@ def build_parser() -> argparse.ArgumentParser:
     export.add_argument("--out", type=Path, default=LOCAL_DIR / "export.csv")
     add("check-results", cmd_check_results, "re-run saved suites and compare").add_argument(
         "--source", type=Path, default=RELEASE_DIR
+    )
+    add("freeze-manifest", cmd_freeze_manifest, "record the held-out cases once").add_argument(
+        "--out", type=Path, default=HELDOUT_MANIFEST
     )
     add("llm-preflight", cmd_llm_preflight, "one small live request, if configured")
     add("ui", cmd_ui, "start the workbench").add_argument("--port", type=int, default=8502)

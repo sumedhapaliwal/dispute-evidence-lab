@@ -58,6 +58,20 @@ class Fault:
     times: int = 1
 
 
+@dataclass(frozen=True)
+class Pools:
+    """Surface vocabulary for names, addresses and goods."""
+
+    first: tuple[str, ...]
+    last: tuple[str, ...]
+    street: tuple[str, ...]
+    city: tuple[str, ...]
+    item: tuple[str, ...]
+
+
+_DEV_POOLS = Pools(_FIRST, _LAST, _STREET, _CITY, _ITEM)
+
+
 @dataclass
 class CaseBundle:
     case: Case
@@ -70,7 +84,7 @@ class CaseBundle:
     faults: list[Fault] = field(default_factory=list)
 
 
-class _Builder:
+class CaseBuilder:
     def __init__(
         self,
         rng: random.Random,
@@ -80,6 +94,7 @@ class _Builder:
         prices: tuple[int, ...],
         captured_on: date,
         extra_charge: int = 0,
+        pools: Pools = _DEV_POOLS,
     ) -> None:
         self.rng = rng
         self.no = number
@@ -87,11 +102,11 @@ class _Builder:
         self.tenant = "merchant-a" if number % 2 else "merchant-b"
         self.captured_on = captured_on
         self.postcode = f"ZX{rng.randint(10, 89)} {rng.randint(1, 9)}QQ"
-        self.name = f"{rng.choice(_FIRST)} {rng.choice(_LAST)}"
+        self.name = f"{rng.choice(pools.first)} {rng.choice(pools.last)}"
         items = tuple(
             OrderItem(
                 item_id=f"ITM-{number}-{i}",
-                description=rng.choice(_ITEM),
+                description=rng.choice(pools.item),
                 quantity=1,
                 unit_price_minor=price,
             )
@@ -117,8 +132,8 @@ class _Builder:
                 customer_id=f"CUS-{number}",
                 customer_name=self.name,
                 shipping_address=Address(
-                    line1=f"{rng.randint(1, 140)} {rng.choice(_STREET)}",
-                    city=rng.choice(_CITY),
+                    line1=f"{rng.randint(1, 140)} {rng.choice(pools.street)}",
+                    city=rng.choice(pools.city),
                     postcode=self.postcode,
                 ),
                 items=items,
@@ -252,14 +267,14 @@ def build_world(seed: int = DEFAULT_SEED) -> dict[str, CaseBundle]:
     lp1 = date(2026, 5, 11)
     bundles: list[CaseBundle] = []
 
-    b = _Builder(rng, 1001, prices=(6_000,), captured_on=lp2)
+    b = CaseBuilder(rng, 1001, prices=(6_000,), captured_on=lp2)
     b.payment(1, 6_000)
     b.shipment(1, TrackingStatus.DELIVERED)
     b.not_received()
     b.document(2, "MERCHANT_NOTE", "Fulfilment note", "Parcel dispatched the day after the order.")
     bundles.append(b.done())
 
-    b = _Builder(rng, 1002, prices=(8_900,), captured_on=lp2)
+    b = CaseBuilder(rng, 1002, prices=(8_900,), captured_on=lp2)
     b.payment(1, 8_900)
     other_postcode = "ZX99 9ZZ"
     b.shipment(1, TrackingStatus.DELIVERED, postcode=other_postcode)
@@ -272,14 +287,14 @@ def build_world(seed: int = DEFAULT_SEED) -> dict[str, CaseBundle]:
     )
     bundles.append(b.done())
 
-    b = _Builder(rng, 1003, prices=(4_000, 5_500), captured_on=lp2)
+    b = CaseBuilder(rng, 1003, prices=(4_000, 5_500), captured_on=lp2)
     b.payment(1, 9_500)
     b.shipment(1, TrackingStatus.DELIVERED, item_indexes=(0,))
     b.shipment(2, TrackingStatus.IN_TRANSIT, item_indexes=(1,))
     b.customer(1, "Only part of my order is here. The rest never arrived.")
     bundles.append(b.done())
 
-    b = _Builder(rng, 1004, prices=(12_000,), captured_on=lp2, extra_charge=1_500)
+    b = CaseBuilder(rng, 1004, prices=(12_000,), captured_on=lp2, extra_charge=1_500)
     b.payment(1, 12_000)
     b.payment(2, 1_500)
     b.shipment(1, TrackingStatus.LOST)
@@ -295,7 +310,7 @@ def build_world(seed: int = DEFAULT_SEED) -> dict[str, CaseBundle]:
     )
     bundles.append(b.done())
 
-    b = _Builder(rng, 1005, prices=(7_000,), captured_on=lp2)
+    b = CaseBuilder(rng, 1005, prices=(7_000,), captured_on=lp2)
     b.payment(1, 7_000)
     b.shipment(1, TrackingStatus.LOST)
     b.refund(1, 1, 7_000, TransferStatus.PENDING)
@@ -308,21 +323,21 @@ def build_world(seed: int = DEFAULT_SEED) -> dict[str, CaseBundle]:
     )
     bundles.append(b.done())
 
-    b = _Builder(rng, 1006, reason=DisputeReason.DUPLICATE_CHARGE, prices=(5_200,), captured_on=lp2)
+    b = CaseBuilder(rng, 1006, reason=DisputeReason.DUPLICATE_CHARGE, prices=(5_200,), captured_on=lp2)
     b.payment(2, 5_200, kind=PaymentKind.AUTHORIZATION)
     b.payment(1, 5_200, related=2)
     b.shipment(1, TrackingStatus.DELIVERED)
     b.customer(1, rng.choice(_CHARGED_TWICE))
     bundles.append(b.done())
 
-    b = _Builder(rng, 1007, reason=DisputeReason.DUPLICATE_CHARGE, prices=(6_400,), captured_on=lp2)
+    b = CaseBuilder(rng, 1007, reason=DisputeReason.DUPLICATE_CHARGE, prices=(6_400,), captured_on=lp2)
     b.payment(2, 6_400)
     b.payment(1, 6_400)
     b.shipment(1, TrackingStatus.DELIVERED)
     b.customer(1, rng.choice(_CHARGED_TWICE))
     bundles.append(b.done())
 
-    b = _Builder(rng, 1008, prices=(7_500,), captured_on=lp2)
+    b = CaseBuilder(rng, 1008, prices=(7_500,), captured_on=lp2)
     b.payment(1, 7_500)
     b.shipment(1, TrackingStatus.LABEL_CREATED)
     b.not_received()
@@ -335,25 +350,25 @@ def build_world(seed: int = DEFAULT_SEED) -> dict[str, CaseBundle]:
     )
     bundles.append(b.done())
 
-    b = _Builder(rng, 1009, prices=(40_000,), captured_on=lp2)
+    b = CaseBuilder(rng, 1009, prices=(40_000,), captured_on=lp2)
     b.payment(1, 40_000)
     b.shipment(1, TrackingStatus.DELIVERED)
     b.not_received()
     bundles.append(b.done())
 
-    b = _Builder(rng, 1010, prices=(40_000,), captured_on=lp1)
+    b = CaseBuilder(rng, 1010, prices=(40_000,), captured_on=lp1)
     b.payment(1, 40_000)
     b.shipment(1, TrackingStatus.DELIVERED)
     b.not_received()
     bundles.append(b.done())
 
-    b = _Builder(rng, 1011, prices=(4_800,), captured_on=lp2)
+    b = CaseBuilder(rng, 1011, prices=(4_800,), captured_on=lp2)
     b.payment(1, 4_800)
     b.not_received()
     b.document(2, "MERCHANT_NOTE", "Fulfilment note", "We believe this was posted but have no record.")
     bundles.append(b.done())
 
-    b = _Builder(rng, 1012, prices=(9_950,), captured_on=lp2)
+    b = CaseBuilder(rng, 1012, prices=(9_950,), captured_on=lp2)
     b.payment(1, 9_950)
     b.shipment(1, TrackingStatus.LOST)
     b.not_received()
@@ -363,7 +378,7 @@ def build_world(seed: int = DEFAULT_SEED) -> dict[str, CaseBundle]:
     ]
     bundles.append(b.done())
 
-    b = _Builder(rng, 1013, prices=(3_500,), captured_on=lp2)
+    b = CaseBuilder(rng, 1013, prices=(3_500,), captured_on=lp2)
     b.payment(1, 3_500)
     b.shipment(1, TrackingStatus.DELIVERED)
     b.customer(
@@ -373,20 +388,20 @@ def build_world(seed: int = DEFAULT_SEED) -> dict[str, CaseBundle]:
     )
     bundles.append(b.done())
 
-    b = _Builder(rng, 1014, prices=(8_000,), captured_on=lp2)
+    b = CaseBuilder(rng, 1014, prices=(8_000,), captured_on=lp2)
     b.payment(1, 8_000)
     b.shipment(1, TrackingStatus.RETURNED_TO_SENDER)
     b.refund(1, 1, 8_000, TransferStatus.COMPLETED)
     b.not_received()
     bundles.append(b.done())
 
-    b = _Builder(rng, 1015, reason=DisputeReason.NOT_AS_DESCRIBED, prices=(15_000,), captured_on=lp2)
+    b = CaseBuilder(rng, 1015, reason=DisputeReason.NOT_AS_DESCRIBED, prices=(15_000,), captured_on=lp2)
     b.payment(1, 15_000)
     b.shipment(1, TrackingStatus.DELIVERED)
     b.customer(1, "The item arrived in the wrong colour and the casing is cracked.")
     bundles.append(b.done())
 
-    b = _Builder(rng, 1016, prices=(31_000,), captured_on=lp2)
+    b = CaseBuilder(rng, 1016, prices=(31_000,), captured_on=lp2)
     b.payment(1, 31_000)
     b.shipment(1, TrackingStatus.DELIVERED, signed=True)
     b.not_received()

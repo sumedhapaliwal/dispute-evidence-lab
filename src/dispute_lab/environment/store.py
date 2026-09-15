@@ -78,11 +78,16 @@ _cached_world = lru_cache(maxsize=4)(build_world)
 
 
 class CaseEnvironment:
-    def __init__(self, path: str | Path = ":memory:", seed: int = DEFAULT_SEED) -> None:
+    def __init__(
+        self,
+        path: str | Path = ":memory:",
+        seed: int = DEFAULT_SEED,
+        world: dict[str, CaseBundle] | None = None,
+    ) -> None:
         if str(path) != ":memory:":
             Path(path).parent.mkdir(parents=True, exist_ok=True)
         self.seed = seed
-        self._world = _cached_world(seed)
+        self._world = _cached_world(seed) if world is None else world
         self._lock = threading.RLock()
         self._db = sqlite3.connect(str(path), isolation_level=None, check_same_thread=False, timeout=10)
         self._db.execute("PRAGMA busy_timeout = 10000")
@@ -91,6 +96,8 @@ class CaseEnvironment:
         migrate(self._db)
         with self.transaction() as db:
             identity = f"generator={GENERATOR_VERSION};seed={seed}"
+            if world is not None:
+                identity = f"supplied={digest(sorted(world))[:16]}"
             db.execute("INSERT OR IGNORE INTO meta VALUES ('cases', ?)", (identity,))
             stored = db.execute("SELECT value FROM meta WHERE key='cases'").fetchone()[0]
             if stored != identity:

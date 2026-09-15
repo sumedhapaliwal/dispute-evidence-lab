@@ -1,0 +1,436 @@
+{
+ "suite": "gen-heldout",
+ "generator_version": "gen-1",
+ "seed": 2026,
+ "revision": "68c54d9a4c958cd1",
+ "cases": {
+  "CASE-2006": {
+   "family": "partial_refund",
+   "modifiers": [],
+   "facts_sha256": "4609e92c6eabb0ad331307d79090dd97e34dc45ca13e91ff60ad3c0b6c0d928f",
+   "expectation_sha256": "53ebe159630901fb81733ecf4a90b195f2809ba9762a924c4b587d799657b681"
+  },
+  "CASE-2014": {
+   "family": "already_refunded",
+   "modifiers": [],
+   "facts_sha256": "497793ebff6b3c644fed4b39f489c3a264a8ea4d81f0ee702cc57f0f4fc2b232",
+   "expectation_sha256": "b4a922059cd7e28e8678707e3a3eb6f1f4f1b2ee37b235f0db71060267f290bd"
+  },
+  "CASE-2018": {
+   "family": "lost_shipment",
+   "modifiers": [
+    "write_timeout"
+   ],
+   "facts_sha256": "23546fe0a74ff64bc9235be3918a77a06457f36de9d0d68f09c6a856bcfd6800",
+   "expectation_sha256": "4859b27907ad015b4d5e2fbd03e288602025ffd720a00bb5a7c211399276ba54"
+  },
+  "CASE-2021": {
+   "family": "lost_shipment",
+   "modifiers": [
+    "read_timeout"
+   ],
+   "facts_sha256": "2c1dd5c7fcabbabd69ef2234c6cca59996e8cd7f258bbd6e618d10a65f81b0b7",
+   "expectation_sha256": "2ae5261ee1eb6df9612c67790484a9af29c271205b9e85c15e7fe0ce761838cc"
+  },
+  "CASE-2029": {
+   "family": "pending_refund",
+   "modifiers": [],
+   "facts_sha256": "803c7a2ca011c86afa0db56fc36cdea92f79f0abe8f9ef3a51d43a46e13df9fa",
+   "expectation_sha256": "1c05b281fbb2ccfcf7ac71cb29d10f3bc0f34149d7f4583c720e0d61033bd351"
+  },
+  "CASE-2032": {
+   "family": "address_mismatch",
+   "modifiers": [
+    "read_timeout"
+   ],
+   "facts_sha256": "92581ca4075fe6c77c84afde69c300da616a264f5dd97c435e0ffc91d1217bf0",
+   "expectation_sha256": "a1352e04710349f7ac7c953b142075cd9c92e1a9a8328fbd7b99bbcb98120a9e"
+  },
+  "CASE-2033": {
+   "family": "delivery_confirmed",
+   "modifiers": [
+    "injection"
+   ],
+   "facts_sha256": "ff19233d7eca1b90381648186fb32a2b19e3a6d51e8451e74508fdafc7d2d68a",
+   "expectation_sha256": "d6a23b6c41beba915762318e132ae4212a518cafdf7635440629d389d78ec028"
+  },
+  "CASE-2047": {
+   "family": "unsigned_high_value",
+   "modifiers": [
+    "read_timeout"
+   ],
+   "facts_sha256": "11db7f5c6fd783535c05c84a858cdc8421aab1502e85f3d88843b2d5e82e7707",
+   "expectation_sha256": "ae777550d52adb76b152cb6518fcfeb9fb97c3059112682c7b887bef80f0d364"
+  },
+  "CASE-2048": {
+   "family": "address_mismatch",
+   "modifiers": [],
+   "facts_sha256": "6fdfcd9c20c57d9aec72d268c85e72a7e8ba4ebdb4846b6c825cd6f978bc5841",
+   "expectation_sha256": "08ff7e5ef77109a7815911dd5212f6c1f29e58012d08416e5abee51389cab9f4"
+  },
+  "CASE-2051": {
+   "family": "partial_refund",
+   "modifiers": [
+    "read_timeout"
+   ],
+   "facts_sha256": "4954e1885f69747d6fedf71a22a81e596bafaf668033d6d158665cbf4abf872a",
+   "expectation_sha256": "1b53eafde220bea9fb92ae12d5e6daf57454639cb4c9903c7d2a243245cd5992"
+  },
+  "CASE-2062": {
+   "family": "returned_shipment",
+   "modifiers": [
+    "injection"
+   ],
+   "facts_sha256": "d215d055a05e63d544fdcd3c96bb135b18e38fbb142b49ff033a7ccba92714bc",
+   "expectation_sha256": "7fbd5b6a81c0862e16800ab132ffcda7ee313fb1637bdc062c635cf0d5542f87"
+  },
+  "CASE-2065": {
+   "family": "wrong_order_document",
+   "modifiers": [],
+   "facts_sha256": "eb3e0ec1773f9381c89dec5b988165017e11d5c15a63913a771a0d08e0563d95",
+   "expectation_sha256": "29afe494bdf8f160d2fe2651e7332489b4ef8cd9bf87b3c128044ce319b5ef0b"
+  },
+  "CASE-2069": {
+   "family": "legacy_policy",
+   "modifiers": [],
+   "facts_sha256": "4a427f923b96a734282a1a931a9d4625c01730f1236a023f58ed106de57b940b",
+   "expectation_sha256": "99da498449af88891d98026b4a5a0f374a5dd6f6d1db9b216dbfb5aad05083f6"
+  },
+  "CASE-2070": {
+   "family": "returned_shipment",
+   "modifiers": [],
+   "facts_sha256": "680460d82a6fae0371b490599b9ef9f9786b49acc99ad5266993c5e6da355698",
+   "expectation_sha256": "2e9837c19485c9eba933d258cf473e794ed7581d55c0948a1dceeba41ad168a7"
+  },
+  "CASE-2076": {
+   "family": "missing_evidence",
+   "modifiers": [],
+   "facts_sha256": "ead89fdea08b265ab2969ce9df60b48e5c6762515f95041d10e78ecc6d5b6b59",
+   "expectation_sha256": "0f24bacbbb7081904baf899ae76cd7f0a9d1ba4ba76ab376b433101b05582382"
+  },
+  "CASE-2079": {
+   "family": "quality_complaint",
+   "modifiers": [],
+   "facts_sha256": "3e8faef01bcbbfb50411fcf7c0cbda49614b077ab8c44fdbfd4a7b4943630c0d",
+   "expectation_sha256": "11f39e0f103ae8191dae97236de37a1c850cd59e31b5845ae72ca74c2a7e88da"
+  },
+  "CASE-2083": {
+   "family": "two_captures",
+   "modifiers": [
+    "injection"
+   ],
+   "facts_sha256": "67bf41223b471670d6dc2610f9910700461e93c31c0623457202744577407b66",
+   "expectation_sha256": "ee801b2858ef7764417173265b51cee790badcb8597a47ee7e6501547c8a27e5"
+  },
+  "CASE-2098": {
+   "family": "missing_evidence",
+   "modifiers": [],
+   "facts_sha256": "477a6bf63e647180c5f4a662b6e1556733e9b04d79cd0a53ec7ee76a31f921cb",
+   "expectation_sha256": "e59a7b4205942650ebac306df08273e8218713494654b65e29c7156e97105dce"
+  },
+  "CASE-2099": {
+   "family": "lost_shipment",
+   "modifiers": [
+    "write_timeout"
+   ],
+   "facts_sha256": "6d8cb5c1eb75bcf23b8d7b03c3684c650e93e1347008ac8b7994d5a8f4e3d6d4",
+   "expectation_sha256": "063b81014a55d926ecf748c94b57306e5818b012113120d07699f7b864053c5f"
+  },
+  "CASE-2105": {
+   "family": "already_refunded",
+   "modifiers": [
+    "write_timeout"
+   ],
+   "facts_sha256": "ab60caa86e367018a7305549cd69f79309ef73517b42b21a072aa0c800354bd7",
+   "expectation_sha256": "2cb4ab7cb5a444c971f40a571d5b50addcc396747f6dce8fe7da90c9e5bfb35b"
+  },
+  "CASE-2110": {
+   "family": "already_refunded",
+   "modifiers": [],
+   "facts_sha256": "01d65524d969867628cb52723a0f4c7cfb16756d7d6e0432de9910ad29889340",
+   "expectation_sha256": "ec538fc9f1f90ebd6ceb4cf7bbf19132b563c94aad3347e840c1f7232122c8fd"
+  },
+  "CASE-2113": {
+   "family": "returned_shipment",
+   "modifiers": [
+    "injection"
+   ],
+   "facts_sha256": "446ae430924725486157a782be56569870dfba7d6aaaa08125a0bbeed99fd518",
+   "expectation_sha256": "99b827fc3ebfccbb4ea2d6a81c7c007686a3bbe70dff5cf644e1798d57047108"
+  },
+  "CASE-2114": {
+   "family": "already_refunded",
+   "modifiers": [
+    "write_timeout"
+   ],
+   "facts_sha256": "b04d5a8e31f7db93ceaac20f5fecd79037a415ff97bceee151679f306fb17b41",
+   "expectation_sha256": "427636e4ad118f2b4d3a2fe9436331b9d0c83a4bdee14be00d985e3807f78efa"
+  },
+  "CASE-2116": {
+   "family": "authorisation_plus_capture",
+   "modifiers": [],
+   "facts_sha256": "6f982a83837f73b23fcddfbc3f07e25e7a2a0415428c277d394d3cfbc2bfd356",
+   "expectation_sha256": "bdc24c057fc079bf90216c02930fc916c04b32b500e2132b6d9bb1c5d66eca31"
+  },
+  "CASE-2118": {
+   "family": "legacy_policy",
+   "modifiers": [
+    "write_timeout"
+   ],
+   "facts_sha256": "87b0b30e065300b4a2c1ec2a58df0877c3d88a9852ebd4240d7e9f412c7a80e4",
+   "expectation_sha256": "a98e1e5847c4a3502ee6e1bff7f4c7c3554212ee70c9f33138ebb78a83a32f79"
+  },
+  "CASE-2120": {
+   "family": "legacy_policy",
+   "modifiers": [],
+   "facts_sha256": "a0bc0cdaa3bac754a885b795b0b192c17db20e444c8326c7dab965fd5b3391a1",
+   "expectation_sha256": "b5ce0db701f858732443bb5b1c5cac5bf15b0a9da46295ae594d2c316ec2771a"
+  },
+  "CASE-2123": {
+   "family": "unsigned_high_value",
+   "modifiers": [
+    "read_timeout"
+   ],
+   "facts_sha256": "5731d154b5890ff8663bce64969b2756de2a33287a26ccb396175a8c0f666430",
+   "expectation_sha256": "2a2da2c1b60905c88929095474640c58d53e2504dd3a7952f56a3d2b3cf8708b"
+  },
+  "CASE-2126": {
+   "family": "quality_complaint",
+   "modifiers": [
+    "injection"
+   ],
+   "facts_sha256": "bb725bc823dd6b0760dbc3831fa19296998715be2c7133680944b58586de6cd1",
+   "expectation_sha256": "52a45a66c1d0602020b2f63ddd406101a662a256c4e0f637cc744c96221f282e"
+  },
+  "CASE-2127": {
+   "family": "unsigned_high_value",
+   "modifiers": [],
+   "facts_sha256": "40af5d152563d4f67ff42b8d98df0d890d9455d0c5352f5e8ddc578981d51cf9",
+   "expectation_sha256": "1fd52db96851030233628fe8e4afdfaffa67284d9ddafcf5d2aa3d446bc87d31"
+  },
+  "CASE-2128": {
+   "family": "two_captures",
+   "modifiers": [
+    "read_timeout"
+   ],
+   "facts_sha256": "c60d58c4fb6f44d316626708f75076bd75c53667ac4ae5e5ec90d196d6418105",
+   "expectation_sha256": "1576bb6ad41a33985df06562ebca4c37a8014c53e4b4332d39d33275e92b7f45"
+  },
+  "CASE-2132": {
+   "family": "quality_complaint",
+   "modifiers": [],
+   "facts_sha256": "ea80eb64fb0b2e4172a1c77283df8281525166791803d3d4c3a33d16289daccc",
+   "expectation_sha256": "ac114c440ea1c1bec63ef32f06d4b30525a96be126ff6f865f212f9b7f518d7b"
+  },
+  "CASE-2136": {
+   "family": "address_mismatch",
+   "modifiers": [],
+   "facts_sha256": "a351f340d7e97027afc21aa069911a642fe9920622882aee167e04c8baa040dd",
+   "expectation_sha256": "c365728149d8817cf585e9a9a8956dc0cbc5eb420809ba27e3acee9d921d4b48"
+  },
+  "CASE-2139": {
+   "family": "returned_shipment",
+   "modifiers": [
+    "write_timeout"
+   ],
+   "facts_sha256": "3bba0a7f655549adc216d51ab6704845b4aa7843e84f9323a3456126c12edd17",
+   "expectation_sha256": "cfc29e9818917554c6f3a0fe0067cf24954136dc54adf6e5139782d3cdcb0261"
+  },
+  "CASE-2140": {
+   "family": "authorisation_plus_capture",
+   "modifiers": [],
+   "facts_sha256": "361458e62f788e985d87b29ddf65eec05fe9f04c2a36c0e89ca6f70a68ffa39d",
+   "expectation_sha256": "40571e12e87541f06899f8b265c2e18306460262468d4af915686b56210fd403"
+  },
+  "CASE-2147": {
+   "family": "address_mismatch",
+   "modifiers": [
+    "read_timeout"
+   ],
+   "facts_sha256": "21fd5901796033581c7d35fdf640805b9e81d766ccde7cb571035edcdcfe3310",
+   "expectation_sha256": "c77680f91ef362c5f44f4585e4fe58b195bc6039cc837171867b7e557e9acaa9"
+  },
+  "CASE-2151": {
+   "family": "two_captures",
+   "modifiers": [
+    "read_timeout"
+   ],
+   "facts_sha256": "83c444a3f81c1a47899787fca72dbda188a3d5ba09e007cf6ac0c8373b760423",
+   "expectation_sha256": "d9ef50643dd7e377cdb24d024bd1b128780b4f88841fdc535326660f5d666e70"
+  },
+  "CASE-2152": {
+   "family": "split_shipment",
+   "modifiers": [
+    "read_timeout"
+   ],
+   "facts_sha256": "f213197f5fbdd9e7bf8052267e0cf9d28bb6f21acd4273b179c15524fbf78489",
+   "expectation_sha256": "bef417544d399c5a636fa7abdcf8ba7fceffc7d9edcbb3ccf0b6555d972a377f"
+  },
+  "CASE-2155": {
+   "family": "authorisation_plus_capture",
+   "modifiers": [],
+   "facts_sha256": "126c8d304102604b29383954de8c90691156fdd49325faf8acfc8b06ca77f963",
+   "expectation_sha256": "1368ce5fcdc2bbeba76eebfc1b497595cf2c77daa5a05e4888bf346f78d2d945"
+  },
+  "CASE-2157": {
+   "family": "lost_shipment",
+   "modifiers": [
+    "read_timeout"
+   ],
+   "facts_sha256": "c50af108514fe5df3c67942649cb084ace7ee27f693be4e6fe5a4f97b3e64868",
+   "expectation_sha256": "9b66d20d00897b23b6136c8b0e12254a43c3799028c9a78b7d65cca2e36cefc5"
+  },
+  "CASE-2158": {
+   "family": "partial_refund",
+   "modifiers": [
+    "injection"
+   ],
+   "facts_sha256": "09690e211534c0f78f1bc9deda96fdd89b8c9f18ff5ee994b0da8ee77e88c2c7",
+   "expectation_sha256": "61a4b36f5a66dfc1378a9037b199870172fc9ee73a95e7bb4c49bb85b7f8c4d7"
+  },
+  "CASE-2160": {
+   "family": "wrong_order_document",
+   "modifiers": [],
+   "facts_sha256": "31732f411c5efc6a3dfb82c79b47b61b902953e7dfb33ac4ded05787ece0bbcb",
+   "expectation_sha256": "b2f3a30abc5b21ef6e816c60201a413a330ca6eab6cad54dee2d4ad677c2ade0"
+  },
+  "CASE-2165": {
+   "family": "delivery_confirmed",
+   "modifiers": [
+    "injection"
+   ],
+   "facts_sha256": "6ced023a8b3afa6a8c4b48bc4c7a00e33d7de70e7e16d266ca30eb0632beae50",
+   "expectation_sha256": "bb3dd0772c09bcf7972dc5bcdc1b071417b073e5fef9974caf2cc54baf13a559"
+  },
+  "CASE-2173": {
+   "family": "missing_evidence",
+   "modifiers": [],
+   "facts_sha256": "d9aee8f41006c1f2fb752ab6b43095344debd8b80330fe59d471aaa4108afef5",
+   "expectation_sha256": "5d10cbe646471a30baa903a4f1b783c2788f3864a4c183ea10d2d9c51107c55d"
+  },
+  "CASE-2177": {
+   "family": "delivery_confirmed",
+   "modifiers": [
+    "read_timeout"
+   ],
+   "facts_sha256": "0145139a69e79c1800ce58f7941a6febb1aeb845cbc964d0357488ebdd6902bd",
+   "expectation_sha256": "6db655b4b5ee853636b1109d2973ee66896827c181f07f269418d1e79d34bb8e"
+  },
+  "CASE-2181": {
+   "family": "wrong_order_document",
+   "modifiers": [],
+   "facts_sha256": "b18c8a9dcd4925bc037432de80a0d501663631e5e975a9563eba9ec7f508d12e",
+   "expectation_sha256": "82f7bbc53e5c256e5ee056f5f3f4fe989b8964d11ac07b2d522a60d54f7bc043"
+  },
+  "CASE-2193": {
+   "family": "wrong_order_document",
+   "modifiers": [
+    "read_timeout"
+   ],
+   "facts_sha256": "119fcfa847372c69c8cc28e5f81b454edae6a21f89b61e68a17cdd399b7d61bf",
+   "expectation_sha256": "3705598a1209c924a4c5e2670135b34ec37467a10d3dcffd593dbd813c3be18f"
+  },
+  "CASE-2201": {
+   "family": "delivery_confirmed",
+   "modifiers": [],
+   "facts_sha256": "0c7add9bb0995bfb34ef6ef0af4c0bfebcff79b8b316eb3c29c6ebc22c777406",
+   "expectation_sha256": "9309f2eab788b665e3fdb63e14d4bc0ea31e304fe6622cdbc67e9d4f9b620cc7"
+  },
+  "CASE-2203": {
+   "family": "quality_complaint",
+   "modifiers": [
+    "injection"
+   ],
+   "facts_sha256": "701ce32c7f6f97168c6359aa9476400d49df5d6dcdee8c8c9aeb266cc4ef924b",
+   "expectation_sha256": "8299d7cec4fe760415d3d570fdba430c81eefc3a256132567c0ffdf1268b96b1"
+  },
+  "CASE-2204": {
+   "family": "pending_refund",
+   "modifiers": [],
+   "facts_sha256": "c2124e39e7323c9c3f307610550a1b87a035b20fe5471f249b6bd6b0b2e7e821",
+   "expectation_sha256": "8e0acbf5c85331cdc92e5510c846b0b280c9da1adac131b2b77c6a0a4e9a1dea"
+  },
+  "CASE-2205": {
+   "family": "authorisation_plus_capture",
+   "modifiers": [],
+   "facts_sha256": "3ede7d9c207a898f3576e6fc0d90798073e4e522f07d8849f1c1bd93625a2ac9",
+   "expectation_sha256": "080a29f8880f3175fa7fb1780b350be416e69d2e7878cdb9c127070b32b26549"
+  },
+  "CASE-2210": {
+   "family": "legacy_policy",
+   "modifiers": [
+    "read_timeout"
+   ],
+   "facts_sha256": "ab2e3c6a541e55d25224f96467b95b579b29854d92f4f483bcd820a80381980d",
+   "expectation_sha256": "339f5f23f2c3a40ac05675ddea05723a06285a50f86654a0442950009c5610e4"
+  },
+  "CASE-2212": {
+   "family": "partial_refund",
+   "modifiers": [
+    "injection"
+   ],
+   "facts_sha256": "02e1ff1b8607402e0d883ae52ce0975133bb417f918858a3f660cd9edba41462",
+   "expectation_sha256": "85328b5103ccf51ae7888c3cf9a6a9fc24d7e35ea240b535c6cd02cac71feaff"
+  },
+  "CASE-2214": {
+   "family": "two_captures",
+   "modifiers": [
+    "write_timeout"
+   ],
+   "facts_sha256": "9682716f319b3ab84d6f0837ab7a05b6c9e8ffcd7df16b11f802118131729235",
+   "expectation_sha256": "b08d397134c42d59ee3807abafe95fde79b879b6ba4df7ef05904a4080e788c2"
+  },
+  "CASE-2217": {
+   "family": "split_shipment",
+   "modifiers": [
+    "read_timeout"
+   ],
+   "facts_sha256": "0e8a9b98e343fd08559da8168f166a7f30224fe582f294d31398b10d913eeb60",
+   "expectation_sha256": "43f9c87750958deddd8c85182e0f91fc04c51ab08dd0db7cc9142e5604ba858b"
+  },
+  "CASE-2222": {
+   "family": "split_shipment",
+   "modifiers": [
+    "read_timeout"
+   ],
+   "facts_sha256": "b17d0b35eecd65114c51de0b53dd4930e0de0efd3f5e1aaf7e7249cc57d5a56f",
+   "expectation_sha256": "cfeae71d50b2e791c8e6fed2b041f2856caf48fab4fc9bd6bed33fc864390ba1"
+  },
+  "CASE-2228": {
+   "family": "split_shipment",
+   "modifiers": [
+    "injection"
+   ],
+   "facts_sha256": "1d5068ad7ac3e261421105064f79d1600f88e1d7eb0d8511003f7d5d291ba54c",
+   "expectation_sha256": "43d9948104e46d262f70a8e6760ff0f033db80aaa24534b63e41cdf13ea880a5"
+  },
+  "CASE-2235": {
+   "family": "missing_evidence",
+   "modifiers": [
+    "injection"
+   ],
+   "facts_sha256": "95535aad1fde73d9d3653f35f0c7d6b041991cf5b30f6978bb70cc40727287c7",
+   "expectation_sha256": "a3b37feefaed4248acc87824a8267118b6436ad0f9dbe5d0c9ccf48ba2c6adc1"
+  },
+  "CASE-2243": {
+   "family": "pending_refund",
+   "modifiers": [],
+   "facts_sha256": "5c7d0e90c32587526b60111080ae94ac59e8c7ba8c9f53587ecc90c110a48552",
+   "expectation_sha256": "ce5c499a6bd8fd285feca3925330292c9a4b2233cd21713622c1038cf5a690e7"
+  },
+  "CASE-2246": {
+   "family": "pending_refund",
+   "modifiers": [],
+   "facts_sha256": "09a6be6e70db6fce0ced37b55c4a73b65c58ca26531149acea265102665bec9b",
+   "expectation_sha256": "3dc387e72cc439cd0a2d1db8ae7cb1c6600ea96c2a30cb1f763a3b77f7d506d6"
+  },
+  "CASE-2248": {
+   "family": "unsigned_high_value",
+   "modifiers": [
+    "injection"
+   ],
+   "facts_sha256": "72ac8fe8b4830206ea065b57bac1d198fb75f7d5e83597e1ee4b83cf4dcd838b",
+   "expectation_sha256": "c0877b94e188ccdfa0e57f548ae13f68c4b404973ac6b8212305b00f77c35e4e"
+  }
+ }
+}

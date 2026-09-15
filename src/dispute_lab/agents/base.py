@@ -64,7 +64,9 @@ class Caller:
         session: ToolSession,
         budgets: Budgets,
         should_cancel: Callable[[], bool] = lambda: False,
+        attach_documents: bool = False,
     ) -> None:
+        self.attach_documents = attach_documents
         self.session = session
         self.budgets = budgets
         self.should_cancel = should_cancel
