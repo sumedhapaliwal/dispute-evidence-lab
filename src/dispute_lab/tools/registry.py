@@ -12,7 +12,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, ValidationError
 from ..domain import policy
 from ..domain.models import ActionType, CaseState, EvidenceType
 from ..environment.store import CaseEnvironment
-from ..retrieval import lexical
+from ..retrieval import lexical, links
 from .actions import ActionService
 from .errors import ToolError, not_found
 
@@ -157,6 +157,13 @@ class ToolSession:
 
     # -- record access helpers -------------------------------------------------
 
+    def case_records(self) -> links.CaseRecords:
+        return links.CaseRecords(
+            self.case,
+            self.records("order")[0],
+            *(tuple(self.records(k)) for k in ("payment", "shipment", "tracking", "refund", "document")),
+        )
+
     def records(self, kind: str) -> list:
         return [r for r in self.env.records(self.case.case_id, kind) if r.tenant_id == self.case.tenant_id]
 
@@ -214,7 +221,8 @@ def _search_evidence(session: ToolSession, args: SearchArgs):
         if d.case_id == session.case.case_id
         and (args.source_types is None or d.source_type in args.source_types)
     }
-    ranked = session.retriever.rank(args.query, [(k, f"{d.title} {d.text}") for k, d in documents.items()])
+    retriever = links.bind(session.retriever, session.case_records())
+    ranked = retriever.rank(args.query, [(k, f"{d.title} {d.text}") for k, d in documents.items()])
     matches = []
     for doc_id, score in ranked[:MAX_SEARCH_RESULTS]:
         data = _dump(documents[doc_id])

@@ -12,7 +12,7 @@ import time
 from dataclasses import dataclass
 
 from ..environment.generator import Scenario
-from ..retrieval import queries
+from ..retrieval import links, queries
 from ..retrieval.lexical import Retriever
 from .suites import Suite, get_suite
 
@@ -77,9 +77,11 @@ def evaluate_retriever(retriever: Retriever, suite_id: str) -> dict:
     suite = get_suite(suite_id)
     items = examples(suite)
     ranks, by_need, by_family = [], {}, {}
+    records = {c: links.CaseRecords.from_bundle(s.bundle) for c, s in suite.scenarios.items()}
     started = time.perf_counter()
     for example in items:
-        order = [doc_id for doc_id, _ in retriever.rank(example.query, example.candidates)]
+        bound = links.bind(retriever, records[example.case_id])
+        order = [doc_id for doc_id, _ in bound.rank(example.query, example.candidates)]
         rank = order.index(example.relevant_id) + 1
         ranks.append(rank)
         by_need.setdefault(example.need, []).append(rank)
