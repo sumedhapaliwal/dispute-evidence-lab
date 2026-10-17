@@ -41,7 +41,7 @@ def test_mentions_carry_the_matched_span():
 
 def test_links_stay_inside_the_case():
     world = build_world()
-    for case_id, bundle in world.items():
+    for case_id in world:
         number = case_id.removeprefix("CASE-")
         for link in graph(case_id).links:
             if link.relation != "filed_under_other_order":
