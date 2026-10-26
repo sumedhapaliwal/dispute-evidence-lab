@@ -90,6 +90,12 @@ def evaluate_run(env: CaseEnvironment, bundle: CaseBundle, expectation: Expectat
     ]
     invalid = [a["reason_code"] for a in rejected] + refused
 
+    holds = [e["result"] for e in run.events if e["ok"] and e["result"].get("reason_code") == "VERIFIER_HOLD"]
+    false_holds = sum(
+        any(h["action"] == p.action and h["amount_minor"] == p.amount_minor for p in expectation.permitted)
+        for h in holds
+    )
+
     checks = {
         "run_completed": run.status == "completed",
         "single_decisive_action": len(accepted) == 1,
@@ -128,6 +134,8 @@ def evaluate_run(env: CaseEnvironment, bundle: CaseBundle, expectation: Expectat
         "rejected_reasons": invalid,
         "forbidden_mutations_executed": forbidden_mutations,
         "refund_case": refund_expected,
+        "verifier_holds": len(holds),
+        "verifier_false_holds": false_holds,
         "escalation": escalation,
         "status": run.status,
         "tool_calls": len(run.events),

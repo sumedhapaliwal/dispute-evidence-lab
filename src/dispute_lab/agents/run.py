@@ -8,15 +8,16 @@ from collections.abc import Callable
 from ..environment.store import CaseEnvironment
 from ..retrieval.lexical import Retriever
 from ..tools.registry import TOOL_SCHEMA_VERSION, ToolSession
-from . import baseline, controller, reference
+from . import baseline, controller, escalate_all, reference, verifier
 from .base import Budgets, Caller, CaseReport, RunResult, Stop, Usage
 from .providers import MODEL_ENV, AnthropicProvider, ModelProvider, llm_status
 
-SCRIPTED_MODES = {"reference": reference, "baseline": baseline}
-MODES = ("reference", "baseline", "llm")
+SCRIPTED_MODES = {"reference": reference, "baseline": baseline, "escalate": escalate_all}
+MODES = ("reference", "baseline", "escalate", "llm")
 MODE_LABELS = {
     "reference": "Reference workflow (deterministic, not an LLM)",
     "baseline": "Status-only baseline (deterministic, deliberately simple)",
+    "escalate": "Escalate everything (floor for comparison)",
     "llm": "LLM agent",
 }
 
@@ -37,6 +38,7 @@ def run_case(
     on_event: Callable[[dict], None] | None = None,
     retriever: Retriever | None = None,
     attach_documents: bool = False,
+    verify_proposals: bool = False,
 ) -> RunResult:
     if mode not in MODES:
         raise ValueError(f"unknown mode {mode!r}")
@@ -48,7 +50,15 @@ def run_case(
     budgets = budgets or Budgets()
     initial_hash = env.state_hash(case_id)
     started = time.perf_counter()
-    session = ToolSession(env, case_id, actor=mode, run_id=run_id, on_event=on_event, retriever=retriever)
+    session = ToolSession(
+        env,
+        case_id,
+        actor=mode,
+        run_id=run_id,
+        on_event=on_event,
+        retriever=retriever,
+        verifier=verifier.verify if verify_proposals else None,
+    )
     caller = Caller(session, budgets, should_cancel, attach_documents)
     report: CaseReport | None = None
     usage = Usage()

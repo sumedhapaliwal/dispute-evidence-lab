@@ -119,7 +119,18 @@ class Caller:
             response = self.call(name, arguments)  # same key: cannot execute twice
         if not response["ok"]:
             raise Stop("tool_error", f"{name}: {response['error']['code']}")
-        return response["result"]
+        result = response["result"]
+        if result.get("reason_code") == "VERIFIER_HOLD":
+            # A scripted investigator cannot argue with the verifier: hand the case over.
+            self.read(
+                "escalate_case",
+                {
+                    "case_id": self.session.case.case_id,
+                    "reason": ("Verifier held the proposal: " + "; ".join(result["objections"]))[:500],
+                    "evidence_ids": arguments["evidence_ids"],
+                },
+            )
+        return result
 
 
 @dataclass

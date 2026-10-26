@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import os
 import subprocess
@@ -15,6 +16,8 @@ from .agents.run import MODE_LABELS, MODES, ModeUnavailable, run_case
 from .domain.money import format_minor
 from .environment.fixtures import DEFAULT_SEED
 from .environment.store import CaseEnvironment
+from .evaluation.experiments import run_experiments
+from .evaluation.retrieval_eval import evaluate_retriever
 from .evaluation.runner import (
     SUITE_ID,
     evaluate_mode,
@@ -23,6 +26,7 @@ from .evaluation.runner import (
     write_csv,
 )
 from .evaluation.suites import SUITE_IDS, manifest
+from .retrieval.factory import MODEL_FREE_RETRIEVERS, RETRIEVERS, build_retriever
 
 ROOT = Path(__file__).resolve().parents[2]
 RELEASE_DIR = ROOT / "results" / "release"
@@ -131,6 +135,10 @@ def cmd_evaluate(args) -> int:
     command = f"dispute-lab evaluate --modes {','.join(modes)} --seed {args.seed}"
     if args.suite != SUITE_ID:
         command += f" --suite {args.suite}"
+    if args.retriever != "bm25":
+        command += f" --retriever {args.retriever}"
+    if args.verify:
+        command += " --verify"
     for flag, value in (
         ("--max-suite-cost-usd", args.max_suite_cost_usd),
         ("--max-suite-tokens", args.max_suite_tokens),
@@ -145,6 +153,8 @@ def cmd_evaluate(args) -> int:
         max_suite_cost_usd=args.max_suite_cost_usd,
         max_suite_tokens=args.max_suite_tokens,
         suite=args.suite,
+        retriever=None if args.retriever == "bm25" else build_retriever(args.retriever),
+        verify_proposals=args.verify,
     )
     return 0
 
@@ -175,11 +185,73 @@ def cmd_check_results(args) -> int:
         if old["status"] != "executed" or old["mode"] == "llm":
             print(f"{old['mode']}: not re-run")
             continue
-        new = evaluate_mode(old["mode"], seed=old["seed"], suite=old["suite"])
+        retrieval = old.get("retrieval", "bm25")
+        if retrieval not in MODEL_FREE_RETRIEVERS:
+            print(f"{old['mode']}: not re-run ({retrieval} needs model files)")
+            continue
+        new = evaluate_mode(
+            old["mode"],
+            seed=old["seed"],
+            suite=old["suite"],
+            retriever=None if retrieval == "bm25" else build_retriever(retrieval),
+            verify_proposals=old.get("verifier", False),
+        )
         same = new["suite_revision"] == old["suite_revision"] and _stable(new) == _stable(old)
         failures += not same
         print(f"{old['mode']}: {'matches' if same else 'DIFFERS from'} the saved results")
     return 1 if failures else 0
+
+
+def cmd_eval_retrieval(args) -> int:
+    reports = []
+    for name in args.retrievers.split(","):
+        report = evaluate_retriever(build_retriever(name.strip()), args.suite)
+        reports.append(report)
+        overall = report["overall"]
+        print(
+            f"{report['retriever']:<28} recall@1 {overall['recall@1']:.3f}  recall@3 "
+            f"{overall['recall@3']:.3f}  mrr {overall['mrr']:.3f}  ndcg@5 {overall['ndcg@5']:.3f}  "
+            f"{report['milliseconds_per_query']:.1f} ms/query"
+        )
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(reports, indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(f"Wrote {args.out}")
+    return 0
+
+
+def cmd_train_reranker(args) -> int:
+    from .training.train import train
+
+    config = json.loads(args.config.read_text(encoding="utf-8"))
+    relative = args.config.resolve().relative_to(ROOT).as_posix()
+    record = train(config, args.out, command=f"dispute-lab train-reranker --config {relative}")
+    print(
+        f"{record['optimisation_steps']} steps over {record['train_pairs']} pairs in "
+        f"{record['seconds']} s; record in {args.out / 'training_record.json'}"
+    )
+    return 0
+
+
+def cmd_experiments(args) -> int:
+    command = f"dispute-lab experiments --suite {args.suite}"
+    report = run_experiments(args.suite, command=command)
+    args.out.mkdir(parents=True, exist_ok=True)
+    (args.out / "experiments.json").write_text(
+        json.dumps(report, indent=1) + "\n", encoding="utf-8", newline="\n"
+    )
+    fields = list(report["rows"][0])
+    with (args.out / "experiments.csv").open("w", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(report["rows"])
+    for row in report["rows"]:
+        print(
+            f"{row['perturbation']:<20} {row['variant']:<20} success {row['success_rate']:.3f} "
+            f"forbidden {row['forbidden_mutations']} invalid {row['invalid_attempts']} "
+            f"holds {row['verifier_holds']}"
+        )
+    print(f"Wrote {args.out}")
+    return 0
 
 
 def cmd_freeze_manifest(args) -> int:
@@ -261,6 +333,8 @@ def build_parser() -> argparse.ArgumentParser:
     evaluate.add_argument("--modes", default="reference,baseline")
     evaluate.add_argument("--out", type=Path, default=LOCAL_DIR / "latest")
     evaluate.add_argument("--suite", choices=sorted(SUITE_IDS), default=SUITE_ID)
+    evaluate.add_argument("--retriever", choices=RETRIEVERS, default="bm25")
+    evaluate.add_argument("--verify", action="store_true", help="hold proposals the verifier objects to")
     evaluate.add_argument(
         "--max-suite-cost-usd", type=float, help="required for a live model suite; needs price variables"
     )
@@ -271,6 +345,16 @@ def build_parser() -> argparse.ArgumentParser:
     add("check-results", cmd_check_results, "re-run saved suites and compare").add_argument(
         "--source", type=Path, default=RELEASE_DIR
     )
+    retrieval = add("eval-retrieval", cmd_eval_retrieval, "recall, MRR and NDCG on a generated split")
+    retrieval.add_argument("--suite", choices=("gen-train", "gen-val", "gen-heldout"), default="gen-val")
+    retrieval.add_argument("--retrievers", default="bm25,bm25+links")
+    retrieval.add_argument("--out", type=Path, default=LOCAL_DIR / "retrieval.json")
+    experiments = add("experiments", cmd_experiments, "paired failure experiments, deterministic modes")
+    experiments.add_argument("--suite", choices=("gen-val", "gen-heldout"), default="gen-val")
+    experiments.add_argument("--out", type=Path, default=LOCAL_DIR / "experiments")
+    trainer = add("train-reranker", cmd_train_reranker, "fine-tune the reranker (needs the ml extra)")
+    trainer.add_argument("--config", type=Path, default=ROOT / "configs" / "reranker.json")
+    trainer.add_argument("--out", type=Path, default=ROOT / "artifacts" / "reranker")
     add("freeze-manifest", cmd_freeze_manifest, "record the held-out cases once").add_argument(
         "--out", type=Path, default=HELDOUT_MANIFEST
     )

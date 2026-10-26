@@ -29,8 +29,13 @@ RELEASE_DIR = ROOT / "results" / "release"
 RUN_WAIT_SECONDS = 2.0
 SUITE_WAIT_SECONDS = 20.0
 # Fixed colour per mode, so a mode keeps its colour whatever else is shown.
-MODE_COLORS = {"reference": "#257de0", "baseline": "#f47230", "llm": "#00b894"}
-SHORT_LABELS = {"reference": "Reference workflow", "baseline": "Status-only baseline", "llm": "LLM agent"}
+MODE_COLORS = {"reference": "#257de0", "baseline": "#f47230", "llm": "#00b894", "escalate": "#f2a600"}
+SHORT_LABELS = {
+    "reference": "Reference workflow",
+    "baseline": "Status-only baseline",
+    "llm": "LLM agent",
+    "escalate": "Escalate everything",
+}
 
 st.set_page_config(page_title="Dispute Evidence Lab", layout="wide")
 

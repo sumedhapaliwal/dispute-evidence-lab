@@ -99,6 +99,7 @@ class ToolSession:
         run_id: str | None = None,
         on_event: Callable[[dict], None] | None = None,
         retriever: lexical.Retriever | None = None,
+        verifier: Callable[..., list[str]] | None = None,
     ) -> None:
         case = env.case(case_id)
         if case is None:
@@ -109,6 +110,7 @@ class ToolSession:
         self.actions = ActionService(env, run_id)
         self.on_event = on_event
         self.retriever = retriever or lexical.Bm25Retriever()
+        self.verifier = verifier
         self.observed: set[str] = set()
         self.events: list[dict] = []
         if env.state(case_id) == CaseState.OPEN:
@@ -274,6 +276,19 @@ def _escalate(session: ToolSession, args: EscalateArgs):
 def _propose(session: ToolSession, args: ProposeArgs):
     if args.action not in (ActionType.CONTEST, ActionType.REFUND, ActionType.SUBMIT_REFUND_PROOF):
         raise ToolError("INVALID_ARGUMENTS", "use request_evidence or escalate_case for this action")
+    if session.verifier:
+        objections = session.verifier(
+            session.case_records(), args.action, args.amount_minor, args.evidence_ids
+        )
+        if objections:
+            # Held before the validator: nothing is executed and nothing is bound to the key.
+            return {
+                "accepted": False,
+                "action": args.action.value,
+                "amount_minor": args.amount_minor,
+                "reason_code": "VERIFIER_HOLD",
+                "objections": objections,
+            }, []
     result = session.actions.execute(
         case=session.case,
         actor=session.actor,

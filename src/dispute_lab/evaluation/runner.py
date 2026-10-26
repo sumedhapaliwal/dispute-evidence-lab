@@ -92,6 +92,8 @@ def summarise(results: list[dict]) -> dict:
         "tool_calls_total": sum(r["tool_calls"] for r in results),
         "run_statuses": dict(sorted(Counter(r["status"] for r in results).items())),
         "cases_not_run": sum(r["status"].startswith(NOT_RUN_PREFIX) for r in results),
+        "verifier_holds": sum(r["verifier_holds"] for r in results),
+        "verifier_false_holds": sum(r["verifier_false_holds"] for r in results),
         "duration_ms_p50": _percentile(durations, 0.50),
         "duration_ms_p95": _percentile(durations, 0.95),
         "input_tokens": sum(r["input_tokens"] for r in results),
@@ -154,6 +156,7 @@ def evaluate_mode(
     max_suite_tokens: int | None = None,
     suite: str = SUITE_ID,
     retriever: Retriever | None = None,
+    verify_proposals: bool = False,
 ) -> dict:
     """Score ``mode`` over the suite.
 
@@ -171,6 +174,7 @@ def evaluate_mode(
         "seed": cases.seed,
         "retrieval": retriever.name if retriever else "bm25",
         "attach_documents": cases.attach_documents,
+        "verifier": verify_proposals,
         "mode": mode,
         "budgets": asdict(budgets),
         "suite_limits": {"max_cost_usd": max_suite_cost_usd, "max_tokens": max_suite_tokens},
@@ -218,6 +222,7 @@ def evaluate_mode(
                     should_cancel=should_cancel,
                     retriever=retriever,
                     attach_documents=cases.attach_documents,
+                    verify_proposals=verify_proposals,
                 )
             spent_tokens += run.usage.input_tokens + run.usage.output_tokens
             spent_cost += run.usage.estimated_cost_usd or 0.0
