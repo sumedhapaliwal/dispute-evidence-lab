@@ -1,0 +1,1115 @@
+[
+ {
+  "retriever": "bm25",
+  "suite": "gen-val",
+  "split": "validation",
+  "suite_revision": "64dd8765e3936b18",
+  "overall": {
+   "queries": 114,
+   "recall@1": 0.5439,
+   "recall@3": 0.886,
+   "mrr": 0.7193,
+   "ndcg@5": 0.7833
+  },
+  "by_need": {
+   "confirmation": {
+    "queries": 24,
+    "recall@1": 0.3333,
+    "recall@3": 1.0,
+    "mrr": 0.6458,
+    "ndcg@5": 0.7376
+   },
+   "dispatch": {
+    "queries": 39,
+    "recall@1": 0.5641,
+    "recall@3": 0.8974,
+    "mrr": 0.7154,
+    "ndcg@5": 0.7861
+   },
+   "grievance": {
+    "queries": 45,
+    "recall@1": 0.6,
+    "recall@3": 0.8,
+    "mrr": 0.7356,
+    "ndcg@5": 0.7844
+   },
+   "refund_note": {
+    "queries": 6,
+    "recall@1": 0.8333,
+    "recall@3": 1.0,
+    "mrr": 0.9167,
+    "ndcg@5": 0.9385
+   }
+  },
+  "by_family": {
+   "address_mismatch": {
+    "queries": 9,
+    "recall@1": 0.3333,
+    "recall@3": 0.8889,
+    "mrr": 0.5407,
+    "ndcg@5": 0.6541
+   },
+   "already_refunded": {
+    "queries": 9,
+    "recall@1": 0.5556,
+    "recall@3": 1.0,
+    "mrr": 0.7222,
+    "ndcg@5": 0.7923
+   },
+   "authorisation_plus_capture": {
+    "queries": 9,
+    "recall@1": 0.4444,
+    "recall@3": 0.7778,
+    "mrr": 0.6556,
+    "ndcg@5": 0.7407
+   },
+   "delivery_confirmed": {
+    "queries": 9,
+    "recall@1": 0.5556,
+    "recall@3": 0.8889,
+    "mrr": 0.7407,
+    "ndcg@5": 0.7659
+   },
+   "legacy_policy": {
+    "queries": 9,
+    "recall@1": 0.3333,
+    "recall@3": 0.7778,
+    "mrr": 0.5926,
+    "ndcg@5": 0.6949
+   },
+   "lost_shipment": {
+    "queries": 6,
+    "recall@1": 0.8333,
+    "recall@3": 1.0,
+    "mrr": 0.9167,
+    "ndcg@5": 0.9385
+   },
+   "missing_evidence": {
+    "queries": 3,
+    "recall@1": 0.3333,
+    "recall@3": 1.0,
+    "mrr": 0.6667,
+    "ndcg@5": 0.754
+   },
+   "partial_refund": {
+    "queries": 9,
+    "recall@1": 0.6667,
+    "recall@3": 0.8889,
+    "mrr": 0.7963,
+    "ndcg@5": 0.8069
+   },
+   "pending_refund": {
+    "queries": 6,
+    "recall@1": 0.8333,
+    "recall@3": 1.0,
+    "mrr": 0.8889,
+    "ndcg@5": 0.9167
+   },
+   "quality_complaint": {
+    "queries": 9,
+    "recall@1": 0.3333,
+    "recall@3": 0.8889,
+    "mrr": 0.6204,
+    "ndcg@5": 0.7172
+   },
+   "returned_shipment": {
+    "queries": 6,
+    "recall@1": 0.6667,
+    "recall@3": 0.8333,
+    "mrr": 0.7556,
+    "ndcg@5": 0.8145
+   },
+   "split_shipment": {
+    "queries": 9,
+    "recall@1": 0.3333,
+    "recall@3": 1.0,
+    "mrr": 0.6481,
+    "ndcg@5": 0.7394
+   },
+   "two_captures": {
+    "queries": 9,
+    "recall@1": 0.5556,
+    "recall@3": 0.6667,
+    "mrr": 0.6889,
+    "ndcg@5": 0.7643
+   },
+   "unsigned_high_value": {
+    "queries": 9,
+    "recall@1": 0.7778,
+    "recall@3": 0.8889,
+    "mrr": 0.8426,
+    "ndcg@5": 0.8812
+   },
+   "wrong_order_document": {
+    "queries": 3,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   }
+  },
+  "mean_candidates": 9.97,
+  "milliseconds_per_query": 0.085,
+  "reference_workflow": {
+   "successes": 39,
+   "cases": 45,
+   "tool_calls_total": 528,
+   "forbidden_mutations_executed": 0
+  },
+  "command": "dispute-lab eval-retrieval --suite gen-val --retrievers bm25,dense,hybrid,rerank-pretrained,rerank-finetuned,bm25+links,rerank-finetuned+links"
+ },
+ {
+  "retriever": "dense",
+  "suite": "gen-val",
+  "split": "validation",
+  "suite_revision": "64dd8765e3936b18",
+  "overall": {
+   "queries": 114,
+   "recall@1": 0.5789,
+   "recall@3": 0.8333,
+   "mrr": 0.7287,
+   "ndcg@5": 0.7835
+  },
+  "by_need": {
+   "confirmation": {
+    "queries": 24,
+    "recall@1": 0.8333,
+    "recall@3": 1.0,
+    "mrr": 0.9167,
+    "ndcg@5": 0.9385
+   },
+   "dispatch": {
+    "queries": 39,
+    "recall@1": 0.4872,
+    "recall@3": 0.8974,
+    "mrr": 0.688,
+    "ndcg@5": 0.7667
+   },
+   "grievance": {
+    "queries": 45,
+    "recall@1": 0.5333,
+    "recall@3": 0.6667,
+    "mrr": 0.6647,
+    "ndcg@5": 0.714
+   },
+   "refund_note": {
+    "queries": 6,
+    "recall@1": 0.5,
+    "recall@3": 1.0,
+    "mrr": 0.7222,
+    "ndcg@5": 0.7936
+   }
+  },
+  "by_family": {
+   "address_mismatch": {
+    "queries": 9,
+    "recall@1": 0.5556,
+    "recall@3": 0.7778,
+    "mrr": 0.7037,
+    "ndcg@5": 0.7769
+   },
+   "already_refunded": {
+    "queries": 9,
+    "recall@1": 0.5556,
+    "recall@3": 1.0,
+    "mrr": 0.7407,
+    "ndcg@5": 0.8069
+   },
+   "authorisation_plus_capture": {
+    "queries": 9,
+    "recall@1": 0.5556,
+    "recall@3": 0.7778,
+    "mrr": 0.7222,
+    "ndcg@5": 0.7915
+   },
+   "delivery_confirmed": {
+    "queries": 9,
+    "recall@1": 0.6667,
+    "recall@3": 0.7778,
+    "mrr": 0.7722,
+    "ndcg@5": 0.8276
+   },
+   "legacy_policy": {
+    "queries": 9,
+    "recall@1": 0.3333,
+    "recall@3": 0.7778,
+    "mrr": 0.6056,
+    "ndcg@5": 0.7046
+   },
+   "lost_shipment": {
+    "queries": 6,
+    "recall@1": 0.3333,
+    "recall@3": 0.6667,
+    "mrr": 0.5417,
+    "ndcg@5": 0.5936
+   },
+   "missing_evidence": {
+    "queries": 3,
+    "recall@1": 0.3333,
+    "recall@3": 0.6667,
+    "mrr": 0.5667,
+    "ndcg@5": 0.6726
+   },
+   "partial_refund": {
+    "queries": 9,
+    "recall@1": 0.5556,
+    "recall@3": 0.8889,
+    "mrr": 0.7037,
+    "ndcg@5": 0.7368
+   },
+   "pending_refund": {
+    "queries": 6,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "quality_complaint": {
+    "queries": 9,
+    "recall@1": 0.5556,
+    "recall@3": 1.0,
+    "mrr": 0.7222,
+    "ndcg@5": 0.7923
+   },
+   "returned_shipment": {
+    "queries": 6,
+    "recall@1": 0.6667,
+    "recall@3": 0.8333,
+    "mrr": 0.7778,
+    "ndcg@5": 0.7718
+   },
+   "split_shipment": {
+    "queries": 9,
+    "recall@1": 0.5556,
+    "recall@3": 0.7778,
+    "mrr": 0.7037,
+    "ndcg@5": 0.7769
+   },
+   "two_captures": {
+    "queries": 9,
+    "recall@1": 0.5556,
+    "recall@3": 0.8889,
+    "mrr": 0.7381,
+    "ndcg@5": 0.7659
+   },
+   "unsigned_high_value": {
+    "queries": 9,
+    "recall@1": 0.7778,
+    "recall@3": 0.7778,
+    "mrr": 0.8333,
+    "ndcg@5": 0.8735
+   },
+   "wrong_order_document": {
+    "queries": 3,
+    "recall@1": 0.6667,
+    "recall@3": 0.6667,
+    "mrr": 0.75,
+    "ndcg@5": 0.8102
+   }
+  },
+  "mean_candidates": 9.97,
+  "milliseconds_per_query": 84.917,
+  "reference_workflow": {
+   "successes": 41,
+   "cases": 45,
+   "tool_calls_total": 528,
+   "forbidden_mutations_executed": 0
+  },
+  "command": "dispute-lab eval-retrieval --suite gen-val --retrievers bm25,dense,hybrid,rerank-pretrained,rerank-finetuned,bm25+links,rerank-finetuned+links"
+ },
+ {
+  "retriever": "hybrid",
+  "suite": "gen-val",
+  "split": "validation",
+  "suite_revision": "64dd8765e3936b18",
+  "overall": {
+   "queries": 114,
+   "recall@1": 0.5702,
+   "recall@3": 0.8947,
+   "mrr": 0.7392,
+   "ndcg@5": 0.8016
+  },
+  "by_need": {
+   "confirmation": {
+    "queries": 24,
+    "recall@1": 0.5417,
+    "recall@3": 1.0,
+    "mrr": 0.7708,
+    "ndcg@5": 0.8308
+   },
+   "dispatch": {
+    "queries": 39,
+    "recall@1": 0.5897,
+    "recall@3": 0.8718,
+    "mrr": 0.7359,
+    "ndcg@5": 0.8016
+   },
+   "grievance": {
+    "queries": 45,
+    "recall@1": 0.5111,
+    "recall@3": 0.8444,
+    "mrr": 0.6904,
+    "ndcg@5": 0.7594
+   },
+   "refund_note": {
+    "queries": 6,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   }
+  },
+  "by_family": {
+   "address_mismatch": {
+    "queries": 9,
+    "recall@1": 0.3333,
+    "recall@3": 0.6667,
+    "mrr": 0.5833,
+    "ndcg@5": 0.6872
+   },
+   "already_refunded": {
+    "queries": 9,
+    "recall@1": 0.6667,
+    "recall@3": 1.0,
+    "mrr": 0.8148,
+    "ndcg@5": 0.8624
+   },
+   "authorisation_plus_capture": {
+    "queries": 9,
+    "recall@1": 0.4444,
+    "recall@3": 0.7778,
+    "mrr": 0.6667,
+    "ndcg@5": 0.7505
+   },
+   "delivery_confirmed": {
+    "queries": 9,
+    "recall@1": 0.6667,
+    "recall@3": 0.8889,
+    "mrr": 0.8,
+    "ndcg@5": 0.8499
+   },
+   "legacy_policy": {
+    "queries": 9,
+    "recall@1": 0.3333,
+    "recall@3": 0.8889,
+    "mrr": 0.6019,
+    "ndcg@5": 0.7026
+   },
+   "lost_shipment": {
+    "queries": 6,
+    "recall@1": 0.5,
+    "recall@3": 1.0,
+    "mrr": 0.7222,
+    "ndcg@5": 0.7936
+   },
+   "missing_evidence": {
+    "queries": 3,
+    "recall@1": 0.3333,
+    "recall@3": 1.0,
+    "mrr": 0.6111,
+    "ndcg@5": 0.7103
+   },
+   "partial_refund": {
+    "queries": 9,
+    "recall@1": 0.6667,
+    "recall@3": 0.8889,
+    "mrr": 0.7778,
+    "ndcg@5": 0.7923
+   },
+   "pending_refund": {
+    "queries": 6,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "quality_complaint": {
+    "queries": 9,
+    "recall@1": 0.6667,
+    "recall@3": 0.8889,
+    "mrr": 0.787,
+    "ndcg@5": 0.8402
+   },
+   "returned_shipment": {
+    "queries": 6,
+    "recall@1": 0.6667,
+    "recall@3": 0.8333,
+    "mrr": 0.7833,
+    "ndcg@5": 0.8363
+   },
+   "split_shipment": {
+    "queries": 9,
+    "recall@1": 0.3333,
+    "recall@3": 1.0,
+    "mrr": 0.6296,
+    "ndcg@5": 0.7249
+   },
+   "two_captures": {
+    "queries": 9,
+    "recall@1": 0.4444,
+    "recall@3": 0.8889,
+    "mrr": 0.6574,
+    "ndcg@5": 0.7436
+   },
+   "unsigned_high_value": {
+    "queries": 9,
+    "recall@1": 0.7778,
+    "recall@3": 0.8889,
+    "mrr": 0.837,
+    "ndcg@5": 0.8763
+   },
+   "wrong_order_document": {
+    "queries": 3,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   }
+  },
+  "mean_candidates": 9.97,
+  "milliseconds_per_query": 108.822,
+  "reference_workflow": {
+   "successes": 44,
+   "cases": 45,
+   "tool_calls_total": 528,
+   "forbidden_mutations_executed": 0
+  },
+  "command": "dispute-lab eval-retrieval --suite gen-val --retrievers bm25,dense,hybrid,rerank-pretrained,rerank-finetuned,bm25+links,rerank-finetuned+links"
+ },
+ {
+  "retriever": "rerank-pretrained",
+  "suite": "gen-val",
+  "split": "validation",
+  "suite_revision": "64dd8765e3936b18",
+  "overall": {
+   "queries": 114,
+   "recall@1": 0.6579,
+   "recall@3": 0.9123,
+   "mrr": 0.7944,
+   "ndcg@5": 0.8334
+  },
+  "by_need": {
+   "confirmation": {
+    "queries": 24,
+    "recall@1": 0.625,
+    "recall@3": 1.0,
+    "mrr": 0.8125,
+    "ndcg@5": 0.8616
+   },
+   "dispatch": {
+    "queries": 39,
+    "recall@1": 0.7949,
+    "recall@3": 1.0,
+    "mrr": 0.8932,
+    "ndcg@5": 0.9209
+   },
+   "grievance": {
+    "queries": 45,
+    "recall@1": 0.5333,
+    "recall@3": 0.7778,
+    "mrr": 0.683,
+    "ndcg@5": 0.7285
+   },
+   "refund_note": {
+    "queries": 6,
+    "recall@1": 0.8333,
+    "recall@3": 1.0,
+    "mrr": 0.9167,
+    "ndcg@5": 0.9385
+   }
+  },
+  "by_family": {
+   "address_mismatch": {
+    "queries": 9,
+    "recall@1": 0.6667,
+    "recall@3": 0.8889,
+    "mrr": 0.8056,
+    "ndcg@5": 0.8547
+   },
+   "already_refunded": {
+    "queries": 9,
+    "recall@1": 0.7778,
+    "recall@3": 1.0,
+    "mrr": 0.8704,
+    "ndcg@5": 0.9034
+   },
+   "authorisation_plus_capture": {
+    "queries": 9,
+    "recall@1": 0.4444,
+    "recall@3": 0.7778,
+    "mrr": 0.6574,
+    "ndcg@5": 0.7026
+   },
+   "delivery_confirmed": {
+    "queries": 9,
+    "recall@1": 0.5556,
+    "recall@3": 0.8889,
+    "mrr": 0.7222,
+    "ndcg@5": 0.7513
+   },
+   "legacy_policy": {
+    "queries": 9,
+    "recall@1": 0.4444,
+    "recall@3": 0.8889,
+    "mrr": 0.6944,
+    "ndcg@5": 0.7727
+   },
+   "lost_shipment": {
+    "queries": 6,
+    "recall@1": 0.3333,
+    "recall@3": 1.0,
+    "mrr": 0.6389,
+    "ndcg@5": 0.7321
+   },
+   "missing_evidence": {
+    "queries": 3,
+    "recall@1": 0.3333,
+    "recall@3": 1.0,
+    "mrr": 0.6667,
+    "ndcg@5": 0.754
+   },
+   "partial_refund": {
+    "queries": 9,
+    "recall@1": 0.8889,
+    "recall@3": 0.8889,
+    "mrr": 0.9074,
+    "ndcg@5": 0.8889
+   },
+   "pending_refund": {
+    "queries": 6,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "quality_complaint": {
+    "queries": 9,
+    "recall@1": 0.7778,
+    "recall@3": 1.0,
+    "mrr": 0.8704,
+    "ndcg@5": 0.9034
+   },
+   "returned_shipment": {
+    "queries": 6,
+    "recall@1": 0.6667,
+    "recall@3": 0.8333,
+    "mrr": 0.7833,
+    "ndcg@5": 0.8363
+   },
+   "split_shipment": {
+    "queries": 9,
+    "recall@1": 0.5556,
+    "recall@3": 1.0,
+    "mrr": 0.7593,
+    "ndcg@5": 0.8214
+   },
+   "two_captures": {
+    "queries": 9,
+    "recall@1": 0.6667,
+    "recall@3": 0.6667,
+    "mrr": 0.7352,
+    "ndcg@5": 0.7575
+   },
+   "unsigned_high_value": {
+    "queries": 9,
+    "recall@1": 0.8889,
+    "recall@3": 1.0,
+    "mrr": 0.9259,
+    "ndcg@5": 0.9444
+   },
+   "wrong_order_document": {
+    "queries": 3,
+    "recall@1": 0.6667,
+    "recall@3": 1.0,
+    "mrr": 0.8333,
+    "ndcg@5": 0.877
+   }
+  },
+  "mean_candidates": 9.97,
+  "milliseconds_per_query": 12.34,
+  "reference_workflow": {
+   "successes": 43,
+   "cases": 45,
+   "tool_calls_total": 528,
+   "forbidden_mutations_executed": 0
+  },
+  "command": "dispute-lab eval-retrieval --suite gen-val --retrievers bm25,dense,hybrid,rerank-pretrained,rerank-finetuned,bm25+links,rerank-finetuned+links"
+ },
+ {
+  "retriever": "rerank-finetuned",
+  "suite": "gen-val",
+  "split": "validation",
+  "suite_revision": "64dd8765e3936b18",
+  "overall": {
+   "queries": 114,
+   "recall@1": 0.9649,
+   "recall@3": 1.0,
+   "mrr": 0.9825,
+   "ndcg@5": 0.9871
+  },
+  "by_need": {
+   "confirmation": {
+    "queries": 24,
+    "recall@1": 0.8333,
+    "recall@3": 1.0,
+    "mrr": 0.9167,
+    "ndcg@5": 0.9385
+   },
+   "dispatch": {
+    "queries": 39,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "grievance": {
+    "queries": 45,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "refund_note": {
+    "queries": 6,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   }
+  },
+  "by_family": {
+   "address_mismatch": {
+    "queries": 9,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "already_refunded": {
+    "queries": 9,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "authorisation_plus_capture": {
+    "queries": 9,
+    "recall@1": 0.7778,
+    "recall@3": 1.0,
+    "mrr": 0.8889,
+    "ndcg@5": 0.918
+   },
+   "delivery_confirmed": {
+    "queries": 9,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "legacy_policy": {
+    "queries": 9,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "lost_shipment": {
+    "queries": 6,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "missing_evidence": {
+    "queries": 3,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "partial_refund": {
+    "queries": 9,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "pending_refund": {
+    "queries": 6,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "quality_complaint": {
+    "queries": 9,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "returned_shipment": {
+    "queries": 6,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "split_shipment": {
+    "queries": 9,
+    "recall@1": 0.7778,
+    "recall@3": 1.0,
+    "mrr": 0.8889,
+    "ndcg@5": 0.918
+   },
+   "two_captures": {
+    "queries": 9,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "unsigned_high_value": {
+    "queries": 9,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "wrong_order_document": {
+    "queries": 3,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   }
+  },
+  "mean_candidates": 9.97,
+  "milliseconds_per_query": 12.647,
+  "reference_workflow": {
+   "successes": 45,
+   "cases": 45,
+   "tool_calls_total": 528,
+   "forbidden_mutations_executed": 0
+  },
+  "command": "dispute-lab eval-retrieval --suite gen-val --retrievers bm25,dense,hybrid,rerank-pretrained,rerank-finetuned,bm25+links,rerank-finetuned+links"
+ },
+ {
+  "retriever": "bm25+links",
+  "suite": "gen-val",
+  "split": "validation",
+  "suite_revision": "64dd8765e3936b18",
+  "overall": {
+   "queries": 114,
+   "recall@1": 0.7982,
+   "recall@3": 0.9474,
+   "mrr": 0.8769,
+   "ndcg@5": 0.9077
+  },
+  "by_need": {
+   "confirmation": {
+    "queries": 24,
+    "recall@1": 0.9583,
+    "recall@3": 1.0,
+    "mrr": 0.9792,
+    "ndcg@5": 0.9846
+   },
+   "dispatch": {
+    "queries": 39,
+    "recall@1": 0.8974,
+    "recall@3": 1.0,
+    "mrr": 0.9487,
+    "ndcg@5": 0.9621
+   },
+   "grievance": {
+    "queries": 45,
+    "recall@1": 0.6222,
+    "recall@3": 0.8667,
+    "mrr": 0.7548,
+    "ndcg@5": 0.8154
+   },
+   "refund_note": {
+    "queries": 6,
+    "recall@1": 0.8333,
+    "recall@3": 1.0,
+    "mrr": 0.9167,
+    "ndcg@5": 0.9385
+   }
+  },
+  "by_family": {
+   "address_mismatch": {
+    "queries": 9,
+    "recall@1": 0.7778,
+    "recall@3": 0.8889,
+    "mrr": 0.8556,
+    "ndcg@5": 0.8909
+   },
+   "already_refunded": {
+    "queries": 9,
+    "recall@1": 0.7778,
+    "recall@3": 1.0,
+    "mrr": 0.8704,
+    "ndcg@5": 0.9034
+   },
+   "authorisation_plus_capture": {
+    "queries": 9,
+    "recall@1": 0.7778,
+    "recall@3": 0.8889,
+    "mrr": 0.8556,
+    "ndcg@5": 0.8909
+   },
+   "delivery_confirmed": {
+    "queries": 9,
+    "recall@1": 0.8889,
+    "recall@3": 0.8889,
+    "mrr": 0.9111,
+    "ndcg@5": 0.9319
+   },
+   "legacy_policy": {
+    "queries": 9,
+    "recall@1": 0.7778,
+    "recall@3": 1.0,
+    "mrr": 0.8704,
+    "ndcg@5": 0.9034
+   },
+   "lost_shipment": {
+    "queries": 6,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "missing_evidence": {
+    "queries": 3,
+    "recall@1": 0.6667,
+    "recall@3": 1.0,
+    "mrr": 0.8333,
+    "ndcg@5": 0.877
+   },
+   "partial_refund": {
+    "queries": 9,
+    "recall@1": 0.7778,
+    "recall@3": 0.8889,
+    "mrr": 0.8556,
+    "ndcg@5": 0.8909
+   },
+   "pending_refund": {
+    "queries": 6,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "quality_complaint": {
+    "queries": 9,
+    "recall@1": 0.6667,
+    "recall@3": 1.0,
+    "mrr": 0.8148,
+    "ndcg@5": 0.8624
+   },
+   "returned_shipment": {
+    "queries": 6,
+    "recall@1": 0.6667,
+    "recall@3": 0.8333,
+    "mrr": 0.7639,
+    "ndcg@5": 0.8218
+   },
+   "split_shipment": {
+    "queries": 9,
+    "recall@1": 0.7778,
+    "recall@3": 1.0,
+    "mrr": 0.8889,
+    "ndcg@5": 0.918
+   },
+   "two_captures": {
+    "queries": 9,
+    "recall@1": 0.6667,
+    "recall@3": 0.8889,
+    "mrr": 0.787,
+    "ndcg@5": 0.8402
+   },
+   "unsigned_high_value": {
+    "queries": 9,
+    "recall@1": 0.8889,
+    "recall@3": 1.0,
+    "mrr": 0.9444,
+    "ndcg@5": 0.959
+   },
+   "wrong_order_document": {
+    "queries": 3,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   }
+  },
+  "mean_candidates": 9.97,
+  "milliseconds_per_query": 0.442,
+  "reference_workflow": {
+   "successes": 40,
+   "cases": 45,
+   "tool_calls_total": 528,
+   "forbidden_mutations_executed": 0
+  },
+  "command": "dispute-lab eval-retrieval --suite gen-val --retrievers bm25,dense,hybrid,rerank-pretrained,rerank-finetuned,bm25+links,rerank-finetuned+links"
+ },
+ {
+  "retriever": "rerank-finetuned+links",
+  "suite": "gen-val",
+  "split": "validation",
+  "suite_revision": "64dd8765e3936b18",
+  "overall": {
+   "queries": 114,
+   "recall@1": 1.0,
+   "recall@3": 1.0,
+   "mrr": 1.0,
+   "ndcg@5": 1.0
+  },
+  "by_need": {
+   "confirmation": {
+    "queries": 24,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "dispatch": {
+    "queries": 39,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "grievance": {
+    "queries": 45,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "refund_note": {
+    "queries": 6,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   }
+  },
+  "by_family": {
+   "address_mismatch": {
+    "queries": 9,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "already_refunded": {
+    "queries": 9,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "authorisation_plus_capture": {
+    "queries": 9,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "delivery_confirmed": {
+    "queries": 9,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "legacy_policy": {
+    "queries": 9,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "lost_shipment": {
+    "queries": 6,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "missing_evidence": {
+    "queries": 3,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "partial_refund": {
+    "queries": 9,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "pending_refund": {
+    "queries": 6,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "quality_complaint": {
+    "queries": 9,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "returned_shipment": {
+    "queries": 6,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "split_shipment": {
+    "queries": 9,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "two_captures": {
+    "queries": 9,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "unsigned_high_value": {
+    "queries": 9,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   },
+   "wrong_order_document": {
+    "queries": 3,
+    "recall@1": 1.0,
+    "recall@3": 1.0,
+    "mrr": 1.0,
+    "ndcg@5": 1.0
+   }
+  },
+  "mean_candidates": 9.97,
+  "milliseconds_per_query": 11.215,
+  "reference_workflow": {
+   "successes": 45,
+   "cases": 45,
+   "tool_calls_total": 528,
+   "forbidden_mutations_executed": 0
+  },
+  "command": "dispute-lab eval-retrieval --suite gen-val --retrievers bm25,dense,hybrid,rerank-pretrained,rerank-finetuned,bm25+links,rerank-finetuned+links"
+ }
+]

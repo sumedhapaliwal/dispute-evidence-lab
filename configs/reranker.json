@@ -1,0 +1,13 @@
+{
+  "base_model": "cross-encoder/ms-marco-TinyBERT-L2-v2",
+  "max_length": 96,
+  "negatives_per_positive": 4,
+  "epochs": 4,
+  "batch_size": 16,
+  "learning_rate": 5e-05,
+  "warmup_ratio": 0.1,
+  "seed": 0,
+  "threads": 2,
+  "max_steps": null,
+  "train_pairs_limit": null
+}

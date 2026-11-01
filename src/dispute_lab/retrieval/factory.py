@@ -15,8 +15,8 @@ MODEL_CACHE = ROOT / ".data" / "models"
 TRAINED_RERANKER = ROOT / "artifacts" / "reranker" / "model"
 
 # Both checkpoints are Apache-2.0. Revisions are pinned so results can be reproduced.
-DENSE_MODEL = ("sentence-transformers/all-MiniLM-L6-v2", None)
-RERANKER_MODEL = ("cross-encoder/ms-marco-TinyBERT-L2-v2", None)
+DENSE_MODEL = ("sentence-transformers/all-MiniLM-L6-v2", "1110a243fdf4706b3f48f1d95db1a4f5529b4d41")
+RERANKER_MODEL = ("cross-encoder/ms-marco-TinyBERT-L2-v2", "81d1926f67cb8eee2c2be17ca9f793c7c3bd20cc")
 THREADS = 2
 
 BASE_RETRIEVERS = ("bm25", "dense", "hybrid", "rerank-pretrained", "rerank-finetuned")
