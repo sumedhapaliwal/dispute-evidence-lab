@@ -204,14 +204,23 @@ def cmd_check_results(args) -> int:
 
 def cmd_eval_retrieval(args) -> int:
     reports = []
+    command = f"dispute-lab eval-retrieval --suite {args.suite} --retrievers {args.retrievers}"
     for name in args.retrievers.split(","):
-        report = evaluate_retriever(build_retriever(name.strip()), args.suite)
+        retriever = build_retriever(name.strip())
+        report = evaluate_retriever(retriever, args.suite)
+        # The reference workflow attaches the top document, so retrieval also moves case success.
+        cases = evaluate_mode("reference", suite=args.suite, retriever=retriever)["summary"]
+        report["reference_workflow"] = {
+            key: cases[key]
+            for key in ("successes", "cases", "tool_calls_total", "forbidden_mutations_executed")
+        }
+        report["command"] = command
         reports.append(report)
         overall = report["overall"]
         print(
             f"{report['retriever']:<28} recall@1 {overall['recall@1']:.3f}  recall@3 "
             f"{overall['recall@3']:.3f}  mrr {overall['mrr']:.3f}  ndcg@5 {overall['ndcg@5']:.3f}  "
-            f"{report['milliseconds_per_query']:.1f} ms/query"
+            f"cases {cases['successes']}/{cases['cases']}  {report['milliseconds_per_query']:.1f} ms/query"
         )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(reports, indent=1) + "\n", encoding="utf-8", newline="\n")

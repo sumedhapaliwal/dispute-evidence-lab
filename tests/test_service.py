@@ -8,7 +8,7 @@ from dispute_lab.agents.base import Budgets
 from dispute_lab.agents.providers import ModelTurn, ToolCall
 from dispute_lab.environment import migrations
 from dispute_lab.environment.store import CaseEnvironment
-from dispute_lab.service import Conflict, LabService, NotFound
+from dispute_lab.service import Conflict, Invalid, LabService, NotFound
 
 WAIT = 30
 
@@ -217,3 +217,15 @@ def test_another_process_on_the_same_database_can_cancel(blocked):
     other.close()
     provider.release.set()
     assert finish(owner, run)["status"] == "cancelled"
+
+
+def test_evaluation_can_use_a_generated_suite_and_the_verifier(lab):
+    started = lab.start_evaluation("baseline", suite="gen-val", verify=True, retriever="bm25+links")
+    assert lab.wait(started["evaluation_id"], WAIT)
+    result = lab.get_evaluation(started["evaluation_id"])["result"]
+    assert (result["suite"], result["verifier"], result["retrieval"]) == ("gen-val", True, "bm25+links")
+    assert result["summary"]["cases"] == 45 and result["summary"]["verifier_holds"] > 0
+    with pytest.raises(Invalid):
+        lab.start_evaluation("reference", retriever="dense")
+    with pytest.raises(Invalid):
+        lab.start_evaluation("reference", suite="nope")

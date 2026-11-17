@@ -39,7 +39,7 @@ def main() -> None:
             page.screenshot(path=OUT / "run-activity.png")
 
             page.get_by_role("tab", name="Evaluation lab").click()
-            expect(page.get_by_text("fixed synthetic development cases")).to_be_visible()
+            expect(page.get_by_text("All cases are synthetic")).to_be_visible()
             page.locator(".js-plotly-plot").first.wait_for(timeout=30_000)
             page.wait_for_timeout(2_000)
             page.screenshot(path=OUT / "evaluation-lab.png")

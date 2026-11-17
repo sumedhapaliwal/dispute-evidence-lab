@@ -23,7 +23,7 @@ from ..environment.migrations import LATEST
 from ..evaluation.runner import csv_text
 from ..service import Conflict, Invalid, LabService, NotFound
 
-Mode = Literal["reference", "baseline", "llm"]
+Mode = Literal["reference", "baseline", "escalate", "llm"]
 _DEFAULTS = Budgets()
 
 
@@ -52,6 +52,9 @@ class RunRequest(Body):
 
 class EvaluationRequest(Body):
     mode: Mode = "reference"
+    suite: Literal["dev-16", "gen-train", "gen-val", "gen-heldout"] = "dev-16"
+    verify: bool = False
+    retriever: Literal["bm25", "bm25+links"] = "bm25"
     max_suite_cost_usd: float | None = Field(None, gt=0)
     max_suite_tokens: int | None = Field(None, gt=0)
 
@@ -189,6 +192,9 @@ def create_app(
             max_suite_tokens=body.max_suite_tokens,
             idempotency_key=idempotency_key,
             actor="api",
+            suite=body.suite,
+            verify=body.verify,
+            retriever=body.retriever,
         )
         if evaluation["duplicate"]:
             response.status_code = 200

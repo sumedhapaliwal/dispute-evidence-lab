@@ -27,7 +27,9 @@ from .agents.run import MODES, ModeUnavailable, run_case
 from .domain import policy
 from .environment.fixtures import DEFAULT_SEED
 from .environment.store import CaseEnvironment, audit, canonical, digest, utc_now
-from .evaluation.runner import evaluate_mode
+from .evaluation.runner import SUITE_ID, evaluate_mode
+from .evaluation.suites import SUITE_IDS
+from .retrieval.factory import MODEL_FREE_RETRIEVERS, build_retriever
 
 log = logging.getLogger(__name__)
 
@@ -452,10 +454,23 @@ class LabService:
         max_suite_tokens: int | None = None,
         idempotency_key: str | None = None,
         actor: str = "local",
+        suite: str = SUITE_ID,
+        verify: bool = False,
+        retriever: str = "bm25",
     ) -> dict:
         if mode not in MODES:
             raise Invalid(f"unknown mode {mode!r}")
-        limits = {"max_suite_cost_usd": max_suite_cost_usd, "max_suite_tokens": max_suite_tokens}
+        if suite not in SUITE_IDS:
+            raise Invalid(f"unknown suite {suite!r}")
+        if retriever not in MODEL_FREE_RETRIEVERS:
+            raise Invalid(f"the service offers only {', '.join(MODEL_FREE_RETRIEVERS)}; use the CLI")
+        limits = {
+            "max_suite_cost_usd": max_suite_cost_usd,
+            "max_suite_tokens": max_suite_tokens,
+            "suite": suite,
+            "verify_proposals": verify,
+            "retriever": retriever,
+        }
         request_hash = digest({"mode": mode, **limits})
         evaluation_id = f"eval-{secrets.token_hex(8)}"
         self.recover_stale()
@@ -514,14 +529,17 @@ class LabService:
                     (evaluation_id,),
                 )
             provider = self.provider_factory() if mode == "llm" and self.provider_factory else None
+            options = dict(limits)
+            name = options.pop("retriever")
             result = evaluate_mode(
                 mode,
+                retriever=None if name == "bm25" else build_retriever(name),
                 seed=self.seed,
                 provider=provider,
                 command=f"service evaluation {evaluation_id}",
                 should_cancel=should_cancel,
                 on_progress=on_progress,
-                **limits,
+                **options,
             )
             with env.transaction() as db:
                 finished = db.execute(

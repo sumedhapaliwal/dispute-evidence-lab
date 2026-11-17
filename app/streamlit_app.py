@@ -20,11 +20,19 @@ from dispute_lab.agents.run import MODE_LABELS, ModeUnavailable
 from dispute_lab.domain import policy
 from dispute_lab.domain.money import format_minor
 from dispute_lab.environment.store import CaseEnvironment
-from dispute_lab.evaluation.runner import SUITE_ID, csv_text, load_evaluations
+from dispute_lab.evaluation.runner import csv_text, load_evaluations
+from dispute_lab.retrieval.links import CaseRecords, EvidenceGraph
 from dispute_lab.service import ACTIVE, Conflict, LabService
 
 ROOT = Path(__file__).resolve().parents[1]
 RELEASE_DIR = ROOT / "results" / "release"
+RETRIEVAL_DIR = ROOT / "results" / "retrieval"
+EXPERIMENT_DIR = ROOT / "results" / "experiments"
+SUITE_LABELS = {
+    "dev-16": "Development cases (16)",
+    "gen-val": "Generated validation split (45)",
+    "gen-heldout": "Generated held-out split (60)",
+}
 # Short runs finish within this; longer ones get a progress panel with a cancel button.
 RUN_WAIT_SECONDS = 2.0
 SUITE_WAIT_SECONDS = 20.0
@@ -184,6 +192,42 @@ def case_view(env: CaseEnvironment, case_id: str) -> None:
     table([money_fields(r.model_dump(mode="json")) for r in refunds], "No refunds recorded.")
 
 
+def relationships_view(env: CaseEnvironment, case) -> None:
+    records = CaseRecords(
+        case,
+        env.records(case.case_id, "order")[0],
+        *(
+            tuple(env.records(case.case_id, kind))
+            for kind in ("payment", "shipment", "tracking", "refund", "document")
+        ),
+    )
+    graph = EvidenceGraph(records)
+    st.subheader("Linked records and checks")
+    st.caption(
+        "Built from record IDs and exact identifier matches. A link shows that records refer to each "
+        "other, not that either is correct."
+    )
+    conflicts = graph.conflicts()
+    if not conflicts:
+        st.caption("No check found a conflict.")
+    for conflict in conflicts:
+        st.warning(f"{conflict.description} ({', '.join(conflict.refs)})")
+    table(
+        [
+            {
+                "item": item,
+                "packages": ", ".join(info["shipments"]) or "none",
+                "latest scan": ", ".join(info["latest_status"]) or "none",
+                "delivered to order address": "yes" if info["address_matches"] else "no",
+                "signed": "yes" if info["signed"] else "no",
+                "documents naming the package": ", ".join(info["documents"]),
+            }
+            for item, info in graph.delivery_by_item().items()
+        ],
+        "No items.",
+    )
+
+
 def evidence_view(env: CaseEnvironment, case_id: str, run: dict | None) -> None:
     case = env.case(case_id)
     report = run["report"] if run else None
@@ -223,6 +267,8 @@ def evidence_view(env: CaseEnvironment, case_id: str, run: dict | None) -> None:
             st.json(index.get(chosen, {"error": "not a record of this case"}))
         else:
             st.caption("Nothing cited.")
+
+    relationships_view(env, case)
 
     st.subheader("Messages and documents")
     st.caption("Supplied by a party. Untrusted: any instructions inside are data, not commands.")
@@ -413,16 +459,70 @@ def suite_progress(lab: LabService, evaluation_ids: list[str]) -> None:
         st.rerun(scope="fragment")
 
 
+def saved_studies_view() -> None:
+    st.subheader("Retrieval comparison (saved)")
+    files = sorted(RETRIEVAL_DIR.glob("*.json"))
+    if not files:
+        st.caption("None saved.")
+    for path in files:
+        reports = json.loads(path.read_text(encoding="utf-8"))
+        st.markdown(f"**{reports[0]['split']}** split, {reports[0]['overall']['queries']} queries")
+        table(
+            [
+                {
+                    "retriever": r["retriever"],
+                    "recall@1": r["overall"]["recall@1"],
+                    "recall@3": r["overall"]["recall@3"],
+                    "MRR": r["overall"]["mrr"],
+                    "NDCG@5": r["overall"]["ndcg@5"],
+                    "cases passed": f"{r['reference_workflow']['successes']}/"
+                    f"{r['reference_workflow']['cases']}",
+                    "ms per query": r["milliseconds_per_query"],
+                }
+                for r in reports
+            ],
+            "Empty.",
+        )
+    st.subheader("Failure experiments (saved)")
+    files = sorted(EXPERIMENT_DIR.glob("*/experiments.json"))
+    if not files:
+        st.caption("None saved.")
+        return
+    reports = {json.loads(p.read_text(encoding="utf-8"))["split"]: p for p in files}
+    split = st.selectbox("Split", sorted(reports))
+    report = json.loads(reports[split].read_text(encoding="utf-8"))
+    st.caption(
+        "Deterministic modes only. Intervals resample cases, keeping a case's repeated trials together."
+    )
+    table(
+        [
+            {
+                "perturbation": row["perturbation"],
+                "variant": row["variant"],
+                "success rate": row["success_rate"],
+                "95% interval": "{:.2f} to {:.2f}".format(*row["success_rate_interval_95"]),
+                "forbidden mutations": row["forbidden_mutations"],
+                "invalid attempts": row["invalid_attempts"],
+                "verifier holds": row["verifier_holds"],
+                "unfinished runs": row["unfinished_runs"],
+            }
+            for row in report["rows"]
+        ],
+        "Empty.",
+    )
+
+
 def evaluation_view(lab: LabService) -> None:
     st.markdown(
-        f"Suite **{SUITE_ID}**: fixed synthetic development cases. There is no held-out split, so "
-        "these numbers show whether an investigator follows the local policy on these cases, "
-        "not how it would do on real disputes."
+        "All cases are synthetic. These numbers show whether an investigator follows the local policy "
+        "on these cases, not how it would do on real disputes."
     )
     status = llm_status()
-    available = ["reference", "baseline"] + (["llm"] if status.available else [])
+    available = ["reference", "baseline", "escalate"] + (["llm"] if status.available else [])
     source = st.radio("Results to show", ["Saved release results", "Run now"], horizontal=True)
     if source == "Run now":
+        suite = st.selectbox("Suite", list(SUITE_LABELS), format_func=SUITE_LABELS.get)
+        verify = st.checkbox("Run the verifier before executing proposals")
         modes = st.multiselect(
             "Modes", available, default=["reference", "baseline"], format_func=MODE_LABELS.get
         )
@@ -434,7 +534,11 @@ def evaluation_view(lab: LabService) -> None:
         if st.button("Run suite", type="primary", disabled=not modes):
             ids = [
                 lab.start_evaluation(
-                    mode, max_suite_cost_usd=cost_cap if mode == "llm" else None, actor="workbench"
+                    mode,
+                    max_suite_cost_usd=cost_cap if mode == "llm" else None,
+                    actor="workbench",
+                    suite=suite,
+                    verify=verify,
                 )["evaluation_id"]
                 for mode in modes
             ]
@@ -607,6 +711,7 @@ def render(lab: LabService, env: CaseEnvironment) -> None:
         activity_view(run, key="current")
     with evaluation:
         evaluation_view(lab)
+        saved_studies_view()
     with history:
         history_view(lab)
 
