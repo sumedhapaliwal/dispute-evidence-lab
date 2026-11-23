@@ -31,7 +31,7 @@ curl -s http://127.0.0.1:8002/api/runs/<run_id> -H 'X-Session-ID: <session_id>'
 | `POST /api/runs/{id}/cancel` | Ask a run to stop |
 | `GET /api/runs/{id}/export` | Download one run |
 | `GET /api/audit-events` | Audit log for the tenant |
-| `POST /api/evaluations` | Run the suite in one mode, with optional suite caps |
+| `POST /api/evaluations` | Run a `suite` in one mode; optional `verify`, `retriever` (`bm25`, `bm25+links`) and caps |
 | `GET /api/evaluations`, `GET /api/evaluations/{id}` | Stored evaluations |
 | `POST /api/evaluations/{id}/cancel` | Stop before the next case, tool call or model call |
 | `GET /api/evaluations/{id}/export?format=json\|csv` | Download results |

@@ -15,7 +15,8 @@ not decide real disputes. No payment service is contacted.
 
 | Capability | Status |
 | --- | --- |
-| Resettable SQLite case environment, 16 cases in 14 scenario families | Working |
+| Resettable SQLite case environment, 16 development cases | Working |
+| Generator: 255 more cases in 15 families (150 training, 45 validation, 60 held-out) | Working |
 | Twelve typed, case-scoped tools, including action status lookup after a timeout | Working |
 | Action validator: amounts, scope, state transitions, evidence ownership, idempotency | Working |
 | Reference workflow (deterministic, **not an LLM**) | Working, no credentials needed |
@@ -26,9 +27,12 @@ not decide real disputes. No payment service is contacted.
 | Persistent run history, append-only audit log, schema migrations | Working |
 | Cancellation, duplicate-request handling, recovery of interrupted runs | Working |
 | Local HTTP API (optional `api` extra, no authentication) | Working |
-| Dense or hybrid retrieval, trained reranker, verifier, payment sandbox | Not implemented |
+| Dense and hybrid retrieval, fine-tuned cross-encoder reranker (optional `ml` extra) | Working, trained and measured |
+| Evidence relationships, relationship-guided retrieval, rule-based verifier | Working |
+| Paired failure experiments and repeated runs under random faults | Working, deterministic modes only |
+| Payment sandbox adapter, container setup | Not implemented |
 
-Retrieval is lexical (BM25) only. No model has been trained.
+The workbench and the reference workflow use BM25 by default and need no model files.
 
 ## Setup
 
@@ -48,6 +52,9 @@ uv run dispute-lab run-case CASE-1004             # one case, with its tool trac
 uv run dispute-lab evaluate --modes reference,baseline --out results/local/latest
 uv run dispute-lab export --source results/release --out results/local/export.csv
 uv run dispute-lab check-results                  # re-run and compare with saved results
+uv run dispute-lab evaluate --suite gen-val --modes reference,baseline --verify
+uv run dispute-lab experiments --suite gen-val     # failure experiments
+uv sync --extra ml && uv run dispute-lab train-reranker
 uv run dispute-lab seed                           # reset every case in .data/workspace.db
 uv sync --extra api && uv run dispute-lab serve   # HTTP API on http://127.0.0.1:8002
 ```
@@ -114,6 +121,38 @@ them says nothing about reliability.
 
 ![Evaluation lab comparing the two deterministic modes](docs/images/evaluation-lab.png)
 
+### Generated splits
+
+Held-out cases use wording, names and goods that training never sees. The manifest of held-out
+cases ([`configs/heldout_manifest.json`](configs/heldout_manifest.json)) was frozen before the split
+was scored and before any model was trained; a test checks that the generator still matches it.
+
+| Held-out, 60 cases, BM25 | Cases passed | 95% interval of the rate |
+| --- | --- | --- |
+| Reference workflow | 51 / 60 | 0.75 to 0.93 |
+| Status-only baseline | 8 / 60 | 0.05 to 0.23 |
+| Status-only baseline + verifier | 20 / 60 | 0.22 to 0.45 |
+| Escalate everything | 4 / 60 | 0.02 to 0.13 |
+
+The reference workflow's structured decisions are all correct; its nine failures are wrong
+supporting documents picked by BM25. The verifier held 40 wrong proposals and no correct one.
+"Escalate everything" breaks no rule and is nearly useless, which is why violation counts are never
+reported alone.
+
+| Held-out retrieval | Recall@1 | MRR | Cases passed |
+| --- | --- | --- | --- |
+| BM25 | 0.539 | 0.726 | 51 / 60 |
+| Dense | 0.671 | 0.793 | 56 / 60 |
+| Pretrained reranker | 0.572 | 0.750 | 55 / 60 |
+| Fine-tuned reranker | 0.862 | 0.928 | 54 / 60 |
+
+Fine-tuning improved retrieval clearly and did **not** produce the best case success. See
+[retrieval](docs/retrieval.md) for training, all seven retrievers and the reasons.
+
+Under random read timeouts (five trials per case, held-out), the reference workflow passed every
+trial for 13 of 60 cases and at least one trial for 51. These are simulated faults, not a measure of
+any service's reliability.
+
 ## Layout
 
 ```text
@@ -121,7 +160,8 @@ src/dispute_lab/domain/       records, money, local policy, state transitions
 src/dispute_lab/environment/  case generator and resettable SQLite store
 src/dispute_lab/tools/        tool registry, scope checks, action validator
 src/dispute_lab/agents/       reference workflow, baseline, LLM loop, provider adapter
-src/dispute_lab/retrieval/    BM25 ranking
+src/dispute_lab/retrieval/    BM25, dense, fusion, reranking, evidence links
+src/dispute_lab/training/     relevance pairs and reranker training
 src/dispute_lab/evaluation/   hidden expectations, evaluator, suite runner
 src/dispute_lab/service.py    runs, evaluations, sessions and audit, shared by UI and API
 src/dispute_lab/api/          FastAPI application
@@ -130,12 +170,14 @@ app/                          Streamlit workbench
 
 Investigator code does not import the evaluation package (a test checks this) and receives only tool
 responses. See [policy](docs/policy.md), [dataset](docs/dataset.md),
-[evaluation](docs/evaluation.md), [architecture](docs/architecture.md) and
-[references](docs/references.md).
+[evaluation](docs/evaluation.md), [retrieval](docs/retrieval.md),
+[architecture](docs/architecture.md) and [references](docs/references.md).
 
 ## Limitations
 
-- Sixteen small, clean, English cases in one currency (USD). No OCR or attachments.
+- Small, clean, templated English cases in one currency (USD). No OCR or attachments. Cases, labels,
+  policy and investigators share one source and have had no human review.
+- The verifier is a second rule implementation of the same policy, not an independent reviewer.
 - Citation checks confirm that cited records exist, belong to the case and were read. They do not
   confirm that a written claim follows from them.
 - The validator enforces money, scope and state rules. It does not judge whether delivery evidence

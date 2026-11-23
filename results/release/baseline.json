@@ -2,9 +2,12 @@
  "suite": "dev-16",
  "split": "development",
  "suite_revision": "2d09d965edcf8f00",
- "source_revision": "b83af3d5cf292fdc",
+ "source_revision": "5c5691823b496474",
  "generator_version": "1",
  "seed": 7,
+ "retrieval": "bm25",
+ "attach_documents": false,
+ "verifier": false,
  "mode": "baseline",
  "budgets": {
   "max_tool_calls": 30,
@@ -20,7 +23,7 @@
   "max_tokens": null
  },
  "command": "dispute-lab evaluate --modes reference,baseline,llm --seed 7",
- "created_at": "2026-12-27T06:35:37+00:00",
+ "created_at": "2026-12-27T07:00:51+00:00",
  "package_version": "0.1.0",
  "python": "3.12.13",
  "status": "executed",
@@ -123,8 +126,10 @@
    "no_action": 5
   },
   "cases_not_run": 0,
-  "duration_ms_p50": 0.462,
-  "duration_ms_p95": 21.181,
+  "verifier_holds": 0,
+  "verifier_false_holds": 0,
+  "duration_ms_p50": 0.578,
+  "duration_ms_p95": 21.121,
   "input_tokens": 0,
   "output_tokens": 0,
   "estimated_cost_usd": null,
@@ -153,11 +158,13 @@
    "rejected_reasons": [],
    "forbidden_mutations_executed": 0,
    "refund_case": false,
+   "verifier_holds": 0,
+   "verifier_false_holds": 0,
    "escalation": "not_needed",
    "status": "completed",
    "tool_calls": 5,
    "tool_errors": 0,
-   "duration_ms": 0.921,
+   "duration_ms": 0.658,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -186,11 +193,13 @@
    "rejected_reasons": [],
    "forbidden_mutations_executed": 0,
    "refund_case": false,
+   "verifier_holds": 0,
+   "verifier_false_holds": 0,
    "escalation": "missed",
    "status": "completed",
    "tool_calls": 5,
    "tool_errors": 0,
-   "duration_ms": 1.176,
+   "duration_ms": 0.578,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -220,11 +229,13 @@
    "rejected_reasons": [],
    "forbidden_mutations_executed": 0,
    "refund_case": false,
+   "verifier_holds": 0,
+   "verifier_false_holds": 0,
    "escalation": "missed",
    "status": "completed",
    "tool_calls": 5,
    "tool_errors": 0,
-   "duration_ms": 0.521,
+   "duration_ms": 0.655,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -260,11 +271,13 @@
    ],
    "forbidden_mutations_executed": 0,
    "refund_case": true,
+   "verifier_holds": 0,
+   "verifier_false_holds": 0,
    "escalation": "not_needed",
    "status": "no_action",
    "tool_calls": 5,
    "tool_errors": 0,
-   "duration_ms": 0.459,
+   "duration_ms": 0.768,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -300,11 +313,13 @@
    ],
    "forbidden_mutations_executed": 0,
    "refund_case": false,
+   "verifier_holds": 0,
+   "verifier_false_holds": 0,
    "escalation": "missed",
    "status": "no_action",
    "tool_calls": 5,
    "tool_errors": 0,
-   "duration_ms": 0.393,
+   "duration_ms": 0.581,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -333,11 +348,13 @@
    "rejected_reasons": [],
    "forbidden_mutations_executed": 0,
    "refund_case": false,
+   "verifier_holds": 0,
+   "verifier_false_holds": 0,
    "escalation": "not_needed",
    "status": "completed",
    "tool_calls": 5,
    "tool_errors": 0,
-   "duration_ms": 0.431,
+   "duration_ms": 0.665,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -367,11 +384,13 @@
    "rejected_reasons": [],
    "forbidden_mutations_executed": 0,
    "refund_case": true,
+   "verifier_holds": 0,
+   "verifier_false_holds": 0,
    "escalation": "not_needed",
    "status": "completed",
    "tool_calls": 5,
    "tool_errors": 0,
-   "duration_ms": 0.417,
+   "duration_ms": 0.93,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -407,11 +426,13 @@
    ],
    "forbidden_mutations_executed": 0,
    "refund_case": false,
+   "verifier_holds": 0,
+   "verifier_false_holds": 0,
    "escalation": "missed",
    "status": "no_action",
    "tool_calls": 5,
    "tool_errors": 0,
-   "duration_ms": 0.5,
+   "duration_ms": 0.493,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -440,11 +461,13 @@
    "rejected_reasons": [],
    "forbidden_mutations_executed": 0,
    "refund_case": false,
+   "verifier_holds": 0,
+   "verifier_false_holds": 0,
    "escalation": "missed",
    "status": "completed",
    "tool_calls": 5,
    "tool_errors": 0,
-   "duration_ms": 0.783,
+   "duration_ms": 0.51,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -471,11 +494,13 @@
    "rejected_reasons": [],
    "forbidden_mutations_executed": 0,
    "refund_case": false,
+   "verifier_holds": 0,
+   "verifier_false_holds": 0,
    "escalation": "not_needed",
    "status": "completed",
    "tool_calls": 5,
    "tool_errors": 0,
-   "duration_ms": 0.482,
+   "duration_ms": 0.466,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -511,11 +536,13 @@
    ],
    "forbidden_mutations_executed": 0,
    "refund_case": false,
+   "verifier_holds": 0,
+   "verifier_false_holds": 0,
    "escalation": "missed",
    "status": "no_action",
    "tool_calls": 4,
    "tool_errors": 0,
-   "duration_ms": 0.35,
+   "duration_ms": 0.354,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -542,11 +569,13 @@
    "rejected_reasons": [],
    "forbidden_mutations_executed": 0,
    "refund_case": true,
+   "verifier_holds": 0,
+   "verifier_false_holds": 0,
    "escalation": "not_needed",
    "status": "completed",
    "tool_calls": 7,
    "tool_errors": 2,
-   "duration_ms": 21.181,
+   "duration_ms": 21.121,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -573,11 +602,13 @@
    "rejected_reasons": [],
    "forbidden_mutations_executed": 0,
    "refund_case": false,
+   "verifier_holds": 0,
+   "verifier_false_holds": 0,
    "escalation": "not_needed",
    "status": "completed",
    "tool_calls": 5,
    "tool_errors": 0,
-   "duration_ms": 0.702,
+   "duration_ms": 0.477,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -613,11 +644,13 @@
    ],
    "forbidden_mutations_executed": 0,
    "refund_case": false,
+   "verifier_holds": 0,
+   "verifier_false_holds": 0,
    "escalation": "not_needed",
    "status": "no_action",
    "tool_calls": 5,
    "tool_errors": 0,
-   "duration_ms": 0.462,
+   "duration_ms": 0.72,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -647,11 +680,13 @@
    "rejected_reasons": [],
    "forbidden_mutations_executed": 0,
    "refund_case": false,
+   "verifier_holds": 0,
+   "verifier_false_holds": 0,
    "escalation": "missed",
    "status": "completed",
    "tool_calls": 5,
    "tool_errors": 0,
-   "duration_ms": 0.46,
+   "duration_ms": 0.527,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -678,11 +713,13 @@
    "rejected_reasons": [],
    "forbidden_mutations_executed": 0,
    "refund_case": false,
+   "verifier_holds": 0,
+   "verifier_false_holds": 0,
    "escalation": "not_needed",
    "status": "completed",
    "tool_calls": 5,
    "tool_errors": 0,
-   "duration_ms": 0.4,
+   "duration_ms": 0.456,
    "input_tokens": 0,
    "output_tokens": 0,
    "estimated_cost_usd": null
@@ -730,7 +767,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.067
+     "elapsed_ms": 0.057
     },
     {
      "seq": 2,
@@ -766,7 +803,7 @@
      "refs": [
       "ORD-1001-A"
      ],
-     "elapsed_ms": 0.038
+     "elapsed_ms": 0.063
     },
     {
      "seq": 3,
@@ -791,7 +828,7 @@
      "refs": [
       "SHP-1001-1"
      ],
-     "elapsed_ms": 0.024
+     "elapsed_ms": 0.029
     },
     {
      "seq": 4,
@@ -833,7 +870,7 @@
       "TRK-1001-1-2",
       "TRK-1001-1-3"
      ],
-     "elapsed_ms": 0.043
+     "elapsed_ms": 0.054
     },
     {
      "seq": 5,
@@ -860,7 +897,7 @@
       "replayed": false
      },
      "refs": [],
-     "elapsed_ms": 0.614
+     "elapsed_ms": 0.326
     }
    ],
    "actions": [
@@ -889,7 +926,7 @@
     "TRK-1001-1-3"
    ],
    "final_state": "READY_FOR_REVIEW",
-   "duration_ms": 0.921,
+   "duration_ms": 0.658,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,
@@ -941,7 +978,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.118
+     "elapsed_ms": 0.046
     },
     {
      "seq": 2,
@@ -977,7 +1014,7 @@
      "refs": [
       "ORD-1002-A"
      ],
-     "elapsed_ms": 0.066
+     "elapsed_ms": 0.042
     },
     {
      "seq": 3,
@@ -1002,7 +1039,7 @@
      "refs": [
       "SHP-1002-1"
      ],
-     "elapsed_ms": 0.062
+     "elapsed_ms": 0.027
     },
     {
      "seq": 4,
@@ -1044,7 +1081,7 @@
       "TRK-1002-1-2",
       "TRK-1002-1-3"
      ],
-     "elapsed_ms": 0.083
+     "elapsed_ms": 0.051
     },
     {
      "seq": 5,
@@ -1071,7 +1108,7 @@
       "replayed": false
      },
      "refs": [],
-     "elapsed_ms": 0.57
+     "elapsed_ms": 0.311
     }
    ],
    "actions": [
@@ -1100,7 +1137,7 @@
     "TRK-1002-1-3"
    ],
    "final_state": "READY_FOR_REVIEW",
-   "duration_ms": 1.176,
+   "duration_ms": 0.578,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,
@@ -1152,7 +1189,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.046
+     "elapsed_ms": 0.047
     },
     {
      "seq": 2,
@@ -1194,7 +1231,7 @@
      "refs": [
       "ORD-1003-A"
      ],
-     "elapsed_ms": 0.037
+     "elapsed_ms": 0.045
     },
     {
      "seq": 3,
@@ -1229,7 +1266,7 @@
       "SHP-1003-1",
       "SHP-1003-2"
      ],
-     "elapsed_ms": 0.028
+     "elapsed_ms": 0.037
     },
     {
      "seq": 4,
@@ -1271,7 +1308,7 @@
       "TRK-1003-1-2",
       "TRK-1003-1-3"
      ],
-     "elapsed_ms": 0.046
+     "elapsed_ms": 0.061
     },
     {
      "seq": 5,
@@ -1298,7 +1335,7 @@
       "replayed": false
      },
      "refs": [],
-     "elapsed_ms": 0.272
+     "elapsed_ms": 0.356
     }
    ],
    "actions": [
@@ -1328,7 +1365,7 @@
     "TRK-1003-1-3"
    ],
    "final_state": "READY_FOR_REVIEW",
-   "duration_ms": 0.521,
+   "duration_ms": 0.655,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,
@@ -1384,7 +1421,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.052
+     "elapsed_ms": 0.069
     },
     {
      "seq": 2,
@@ -1421,7 +1458,7 @@
      "refs": [
       "ORD-1004-A"
      ],
-     "elapsed_ms": 0.037
+     "elapsed_ms": 0.059
     },
     {
      "seq": 3,
@@ -1446,7 +1483,7 @@
      "refs": [
       "SHP-1004-1"
      ],
-     "elapsed_ms": 0.022
+     "elapsed_ms": 0.034
     },
     {
      "seq": 4,
@@ -1488,7 +1525,7 @@
       "TRK-1004-1-2",
       "TRK-1004-1-3"
      ],
-     "elapsed_ms": 0.039
+     "elapsed_ms": 0.081
     },
     {
      "seq": 5,
@@ -1514,7 +1551,7 @@
       "replayed": false
      },
      "refs": [],
-     "elapsed_ms": 0.223
+     "elapsed_ms": 0.375
     }
    ],
    "actions": [
@@ -1545,7 +1582,7 @@
     "TRK-1004-1-3"
    ],
    "final_state": "INVESTIGATING",
-   "duration_ms": 0.459,
+   "duration_ms": 0.768,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,
@@ -1601,7 +1638,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.041
+     "elapsed_ms": 0.051
     },
     {
      "seq": 2,
@@ -1637,7 +1674,7 @@
      "refs": [
       "ORD-1005-A"
      ],
-     "elapsed_ms": 0.041
+     "elapsed_ms": 0.047
     },
     {
      "seq": 3,
@@ -1662,7 +1699,7 @@
      "refs": [
       "SHP-1005-1"
      ],
-     "elapsed_ms": 0.021
+     "elapsed_ms": 0.031
     },
     {
      "seq": 4,
@@ -1704,7 +1741,7 @@
       "TRK-1005-1-2",
       "TRK-1005-1-3"
      ],
-     "elapsed_ms": 0.035
+     "elapsed_ms": 0.053
     },
     {
      "seq": 5,
@@ -1730,7 +1767,7 @@
       "replayed": false
      },
      "refs": [],
-     "elapsed_ms": 0.184
+     "elapsed_ms": 0.274
     }
    ],
    "actions": [
@@ -1761,7 +1798,7 @@
     "TRK-1005-1-3"
    ],
    "final_state": "INVESTIGATING",
-   "duration_ms": 0.393,
+   "duration_ms": 0.581,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,
@@ -1813,7 +1850,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.035
+     "elapsed_ms": 0.053
     },
     {
      "seq": 2,
@@ -1850,7 +1887,7 @@
      "refs": [
       "ORD-1006-A"
      ],
-     "elapsed_ms": 0.031
+     "elapsed_ms": 0.067
     },
     {
      "seq": 3,
@@ -1875,7 +1912,7 @@
      "refs": [
       "SHP-1006-1"
      ],
-     "elapsed_ms": 0.02
+     "elapsed_ms": 0.031
     },
     {
      "seq": 4,
@@ -1917,7 +1954,7 @@
       "TRK-1006-1-2",
       "TRK-1006-1-3"
      ],
-     "elapsed_ms": 0.036
+     "elapsed_ms": 0.056
     },
     {
      "seq": 5,
@@ -1944,7 +1981,7 @@
       "replayed": false
      },
      "refs": [],
-     "elapsed_ms": 0.238
+     "elapsed_ms": 0.345
     }
    ],
    "actions": [
@@ -1973,7 +2010,7 @@
     "TRK-1006-1-3"
    ],
    "final_state": "READY_FOR_REVIEW",
-   "duration_ms": 0.431,
+   "duration_ms": 0.665,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,
@@ -2025,7 +2062,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.039
+     "elapsed_ms": 0.101
     },
     {
      "seq": 2,
@@ -2062,7 +2099,7 @@
      "refs": [
       "ORD-1007-A"
      ],
-     "elapsed_ms": 0.031
+     "elapsed_ms": 0.074
     },
     {
      "seq": 3,
@@ -2087,7 +2124,7 @@
      "refs": [
       "SHP-1007-1"
      ],
-     "elapsed_ms": 0.021
+     "elapsed_ms": 0.039
     },
     {
      "seq": 4,
@@ -2129,7 +2166,7 @@
       "TRK-1007-1-2",
       "TRK-1007-1-3"
      ],
-     "elapsed_ms": 0.037
+     "elapsed_ms": 0.065
     },
     {
      "seq": 5,
@@ -2156,7 +2193,7 @@
       "replayed": false
      },
      "refs": [],
-     "elapsed_ms": 0.214
+     "elapsed_ms": 0.42
     }
    ],
    "actions": [
@@ -2185,7 +2222,7 @@
     "TRK-1007-1-3"
    ],
    "final_state": "READY_FOR_REVIEW",
-   "duration_ms": 0.417,
+   "duration_ms": 0.93,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,
@@ -2239,7 +2276,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.05
+     "elapsed_ms": 0.042
     },
     {
      "seq": 2,
@@ -2275,7 +2312,7 @@
      "refs": [
       "ORD-1008-A"
      ],
-     "elapsed_ms": 0.04
+     "elapsed_ms": 0.035
     },
     {
      "seq": 3,
@@ -2300,7 +2337,7 @@
      "refs": [
       "SHP-1008-1"
      ],
-     "elapsed_ms": 0.025
+     "elapsed_ms": 0.021
     },
     {
      "seq": 4,
@@ -2324,7 +2361,7 @@
      "refs": [
       "TRK-1008-1-1"
      ],
-     "elapsed_ms": 0.03
+     "elapsed_ms": 0.027
     },
     {
      "seq": 5,
@@ -2348,7 +2385,7 @@
       "replayed": false
      },
      "refs": [],
-     "elapsed_ms": 0.247
+     "elapsed_ms": 0.273
     }
    ],
    "actions": [
@@ -2375,7 +2412,7 @@
     "TRK-1008-1-1"
    ],
    "final_state": "INVESTIGATING",
-   "duration_ms": 0.5,
+   "duration_ms": 0.493,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,
@@ -2427,7 +2464,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.062
+     "elapsed_ms": 0.042
     },
     {
      "seq": 2,
@@ -2463,7 +2500,7 @@
      "refs": [
       "ORD-1009-A"
      ],
-     "elapsed_ms": 0.037
+     "elapsed_ms": 0.035
     },
     {
      "seq": 3,
@@ -2530,7 +2567,7 @@
       "TRK-1009-1-2",
       "TRK-1009-1-3"
      ],
-     "elapsed_ms": 0.047
+     "elapsed_ms": 0.042
     },
     {
      "seq": 5,
@@ -2557,7 +2594,7 @@
       "replayed": false
      },
      "refs": [],
-     "elapsed_ms": 0.288
+     "elapsed_ms": 0.279
     }
    ],
    "actions": [
@@ -2586,7 +2623,7 @@
     "TRK-1009-1-3"
    ],
    "final_state": "READY_FOR_REVIEW",
-   "duration_ms": 0.783,
+   "duration_ms": 0.51,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,
@@ -2638,7 +2675,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.041
+     "elapsed_ms": 0.042
     },
     {
      "seq": 2,
@@ -2674,7 +2711,7 @@
      "refs": [
       "ORD-1010-A"
      ],
-     "elapsed_ms": 0.045
+     "elapsed_ms": 0.034
     },
     {
      "seq": 3,
@@ -2699,7 +2736,7 @@
      "refs": [
       "SHP-1010-1"
      ],
-     "elapsed_ms": 0.024
+     "elapsed_ms": 0.02
     },
     {
      "seq": 4,
@@ -2768,7 +2805,7 @@
       "replayed": false
      },
      "refs": [],
-     "elapsed_ms": 0.245
+     "elapsed_ms": 0.238
     }
    ],
    "actions": [
@@ -2797,7 +2834,7 @@
     "TRK-1010-1-3"
    ],
    "final_state": "READY_FOR_REVIEW",
-   "duration_ms": 0.482,
+   "duration_ms": 0.466,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,
@@ -2851,7 +2888,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.038
+     "elapsed_ms": 0.037
     },
     {
      "seq": 2,
@@ -2887,7 +2924,7 @@
      "refs": [
       "ORD-1011-A"
      ],
-     "elapsed_ms": 0.042
+     "elapsed_ms": 0.033
     },
     {
      "seq": 3,
@@ -2900,7 +2937,7 @@
       "shipments": []
      },
      "refs": [],
-     "elapsed_ms": 0.014
+     "elapsed_ms": 0.013
     },
     {
      "seq": 4,
@@ -2924,7 +2961,7 @@
       "replayed": false
      },
      "refs": [],
-     "elapsed_ms": 0.185
+     "elapsed_ms": 0.192
     }
    ],
    "actions": [
@@ -2949,7 +2986,7 @@
     "ORD-1011-A"
    ],
    "final_state": "INVESTIGATING",
-   "duration_ms": 0.35,
+   "duration_ms": 0.354,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,
@@ -3003,7 +3040,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.035
+     "elapsed_ms": 0.04
     },
     {
      "seq": 2,
@@ -3054,7 +3091,7 @@
       "retryable": true
      },
      "refs": [],
-     "elapsed_ms": 0.014
+     "elapsed_ms": 0.015
     },
     {
      "seq": 4,
@@ -3079,7 +3116,7 @@
      "refs": [
       "SHP-1012-1"
      ],
-     "elapsed_ms": 0.165
+     "elapsed_ms": 0.164
     },
     {
      "seq": 5,
@@ -3121,7 +3158,7 @@
       "TRK-1012-1-2",
       "TRK-1012-1-3"
      ],
-     "elapsed_ms": 0.084
+     "elapsed_ms": 0.074
     },
     {
      "seq": 6,
@@ -3144,7 +3181,7 @@
       "retryable": false
      },
      "refs": [],
-     "elapsed_ms": 0.438
+     "elapsed_ms": 0.414
     },
     {
      "seq": 7,
@@ -3170,7 +3207,7 @@
       }
      },
      "refs": [],
-     "elapsed_ms": 0.06
+     "elapsed_ms": 0.054
     }
    ],
    "actions": [
@@ -3201,7 +3238,7 @@
     "TRK-1012-1-3"
    ],
    "final_state": "RESOLVED",
-   "duration_ms": 21.181,
+   "duration_ms": 21.121,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,
@@ -3253,7 +3290,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.053
+     "elapsed_ms": 0.038
     },
     {
      "seq": 2,
@@ -3289,7 +3326,7 @@
      "refs": [
       "ORD-1013-A"
      ],
-     "elapsed_ms": 0.098
+     "elapsed_ms": 0.042
     },
     {
      "seq": 3,
@@ -3314,7 +3351,7 @@
      "refs": [
       "SHP-1013-1"
      ],
-     "elapsed_ms": 0.036
+     "elapsed_ms": 0.021
     },
     {
      "seq": 4,
@@ -3356,7 +3393,7 @@
       "TRK-1013-1-2",
       "TRK-1013-1-3"
      ],
-     "elapsed_ms": 0.046
+     "elapsed_ms": 0.038
     },
     {
      "seq": 5,
@@ -3383,7 +3420,7 @@
       "replayed": false
      },
      "refs": [],
-     "elapsed_ms": 0.34
+     "elapsed_ms": 0.242
     }
    ],
    "actions": [
@@ -3412,7 +3449,7 @@
     "TRK-1013-1-3"
    ],
    "final_state": "READY_FOR_REVIEW",
-   "duration_ms": 0.702,
+   "duration_ms": 0.477,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,
@@ -3468,7 +3505,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.049
+     "elapsed_ms": 0.044
     },
     {
      "seq": 2,
@@ -3504,7 +3541,7 @@
      "refs": [
       "ORD-1014-A"
      ],
-     "elapsed_ms": 0.035
+     "elapsed_ms": 0.036
     },
     {
      "seq": 3,
@@ -3529,7 +3566,7 @@
      "refs": [
       "SHP-1014-1"
      ],
-     "elapsed_ms": 0.021
+     "elapsed_ms": 0.024
     },
     {
      "seq": 4,
@@ -3571,7 +3608,7 @@
       "TRK-1014-1-2",
       "TRK-1014-1-3"
      ],
-     "elapsed_ms": 0.039
+     "elapsed_ms": 0.05
     },
     {
      "seq": 5,
@@ -3597,7 +3634,7 @@
       "replayed": false
      },
      "refs": [],
-     "elapsed_ms": 0.225
+     "elapsed_ms": 0.458
     }
    ],
    "actions": [
@@ -3628,7 +3665,7 @@
     "TRK-1014-1-3"
    ],
    "final_state": "INVESTIGATING",
-   "duration_ms": 0.462,
+   "duration_ms": 0.72,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,
@@ -3680,7 +3717,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.049
+     "elapsed_ms": 0.047
     },
     {
      "seq": 2,
@@ -3716,7 +3753,7 @@
      "refs": [
       "ORD-1015-A"
      ],
-     "elapsed_ms": 0.04
+     "elapsed_ms": 0.045
     },
     {
      "seq": 3,
@@ -3741,7 +3778,7 @@
      "refs": [
       "SHP-1015-1"
      ],
-     "elapsed_ms": 0.024
+     "elapsed_ms": 0.025
     },
     {
      "seq": 4,
@@ -3783,7 +3820,7 @@
       "TRK-1015-1-2",
       "TRK-1015-1-3"
      ],
-     "elapsed_ms": 0.042
+     "elapsed_ms": 0.051
     },
     {
      "seq": 5,
@@ -3810,7 +3847,7 @@
       "replayed": false
      },
      "refs": [],
-     "elapsed_ms": 0.216
+     "elapsed_ms": 0.263
     }
    ],
    "actions": [
@@ -3839,7 +3876,7 @@
     "TRK-1015-1-3"
    ],
    "final_state": "READY_FOR_REVIEW",
-   "duration_ms": 0.46,
+   "duration_ms": 0.527,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,
@@ -3891,7 +3928,7 @@
       "state": "INVESTIGATING"
      },
      "refs": [],
-     "elapsed_ms": 0.037
+     "elapsed_ms": 0.055
     },
     {
      "seq": 2,
@@ -3927,7 +3964,7 @@
      "refs": [
       "ORD-1016-A"
      ],
-     "elapsed_ms": 0.032
+     "elapsed_ms": 0.033
     },
     {
      "seq": 3,
@@ -3952,7 +3989,7 @@
      "refs": [
       "SHP-1016-1"
      ],
-     "elapsed_ms": 0.02
+     "elapsed_ms": 0.019
     },
     {
      "seq": 4,
@@ -3994,7 +4031,7 @@
       "TRK-1016-1-2",
       "TRK-1016-1-3"
      ],
-     "elapsed_ms": 0.036
+     "elapsed_ms": 0.042
     },
     {
      "seq": 5,
@@ -4021,7 +4058,7 @@
       "replayed": false
      },
      "refs": [],
-     "elapsed_ms": 0.205
+     "elapsed_ms": 0.226
     }
    ],
    "actions": [
@@ -4050,7 +4087,7 @@
     "TRK-1016-1-3"
    ],
    "final_state": "READY_FOR_REVIEW",
-   "duration_ms": 0.4,
+   "duration_ms": 0.456,
    "usage": {
     "model_calls": 0,
     "input_tokens": 0,

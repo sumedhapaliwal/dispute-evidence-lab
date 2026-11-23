@@ -27,6 +27,15 @@ investigator (reference | baseline | LLM loop)
 The evaluator shares the process with the investigators. The separation is by module boundary and
 tool interface, not by sandbox. A model reached over an API only sees tool responses.
 
+## Retrieval and verification
+
+`search_evidence` ranks the case's documents with a pluggable retriever. Model-based retrievers are
+built in `retrieval/factory.py`; the ranking, fusion and reranking logic takes plain callables and
+is tested without any model. `retrieval/links.py` builds a graph from record IDs and exact
+identifier matches, used by relationship-guided retrieval, the evidence view and the verifier.
+
+The service and API offer only the model-free retrievers. Model-based ones run through the CLI.
+
 ## Service, storage and concurrency
 
 `LabService` is the single entry point for the workbench and the API. Runs and evaluations execute

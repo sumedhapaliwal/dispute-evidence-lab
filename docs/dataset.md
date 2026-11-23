@@ -34,5 +34,30 @@ record IDs do not encode the scenario.
 Simulated faults: case 1012 has one read timeout on `list_shipments` and one lost response after a
 committed `propose_resolution`.
 
-All 16 cases are a **development** set. There is no validation or held-out split yet, and results
-must not be read as generalisation.
+These 16 cases are a **development** set and results on them must not be read as generalisation.
+
+## Generated splits
+
+`environment/generator.py` (version `gen-1`, seed 2026) builds 255 further cases: 15 families with
+10 training, 3 validation and 4 held-out cases each. Structured facts come first; documents are then
+worded from them. Case IDs are assigned after shuffling.
+
+| Held apart in held-out cases | How |
+| --- | --- |
+| Wording | Each document role has separate held-out templates |
+| Entities | Separate names, streets, cities and goods |
+| Scenario combinations | Seven (family, fault or injection) pairs occur only there |
+
+Validation cases use training wording with new cases, so validation scores run higher than held-out
+scores. Which family a case belongs to, its split and its permitted outcomes are kept in
+`evaluation/suites.py`; the environment receives only the facts.
+
+The families add to the development set: a returned parcel, a high-value delivery without signature
+and a case under the older policy. Every case also carries irrelevant and near-miss documents.
+
+An evidence response on a generated case must attach the supporting document where the family has
+one (delivery confirmation, refund note or complaint). The development cases do not require this.
+
+`configs/heldout_manifest.json` records a hash of the facts and of the expectation for each held-out
+case. `dispute-lab freeze-manifest` will not overwrite it, and a test fails if the generator drifts.
+

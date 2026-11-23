@@ -9,4 +9,5 @@ here is comparable with their published scores.
 | [tau-bench paper](https://arxiv.org/abs/2406.12045) | Agents acting on a stateful environment; repeated-run reliability (not yet implemented). |
 | [AgentDojo](https://arxiv.org/abs/2406.13352) | Treat tool-returned text as untrusted. No AgentDojo tasks were run. |
 | [PayPal dispute reasons and evidence](https://developer.paypal.com/disputes/reasons-evidence/) | Kinds of dispute and evidence. Not an adjudication policy. |
+| [Sentence Transformers cross-encoder training](https://sbert.net/docs/cross_encoder/training_overview.html) | Trainer and loss API used to fine-tune the reranker. |
 | [Anthropic Python SDK](https://github.com/anthropics/anthropic-sdk-python) | Tool-use request and response shapes. |
