@@ -40,7 +40,7 @@ Requires Python 3.12 or 3.13 and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 uv sync                          # application and development tools
-uv run dispute-lab demo          # two traced investigations, then both suites
+uv run dispute-lab demo          # two traced investigations, then scores both deterministic modes
 uv run dispute-lab ui            # workbench on http://localhost:8502
 uv run pytest
 ```
