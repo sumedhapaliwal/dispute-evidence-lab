@@ -91,6 +91,20 @@ class LabService:
         self._heartbeat.join(timeout=5)
         self._env.close()
 
+    def health(self) -> dict:
+        """Whether the database answers and the heartbeat is alive. Raises nothing."""
+        try:
+            schema = self._env.query("PRAGMA user_version")[0]["user_version"]
+            self._env.query("SELECT COUNT(*) AS n FROM case_state")
+        except sqlite3.Error:
+            log.warning("database health check failed", exc_info=True)
+            schema = None
+        return {
+            "database": schema is not None,
+            "schema_version": schema,
+            "worker": self._heartbeat.is_alive(),
+        }
+
     @contextmanager
     def environment(self) -> Iterator[CaseEnvironment]:
         """A separate connection for reading case records."""

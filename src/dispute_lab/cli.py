@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import logging
 import os
 import subprocess
 import sys
@@ -292,9 +293,23 @@ def cmd_llm_preflight(args) -> int:
     return 0
 
 
+LOOPBACK = ("127.0.0.1", "localhost", "::1")
+
+
+def _warn_if_exposed(host: str) -> None:
+    if host not in LOOPBACK:
+        print(
+            f"Warning: listening on {host}. There is no authentication; "
+            "publish the port to the host's loopback address only.",
+            file=sys.stderr,
+        )
+
+
 def cmd_ui(args) -> int:
     app = ROOT / "app" / "streamlit_app.py"
+    _warn_if_exposed(args.host)
     command = [sys.executable, "-m", "streamlit", "run", str(app), "--server.port", str(args.port)]
+    command += ["--server.address", args.host]
     return subprocess.call(command, cwd=ROOT)
 
 
@@ -308,9 +323,10 @@ def cmd_serve(args) -> int:
         return 3
     from .service import LabService
 
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
     app = create_app(LabService(args.db, seed=args.seed))
-    # Localhost only: there is no authentication.
-    uvicorn.run(app, host="127.0.0.1", port=args.port)
+    _warn_if_exposed(args.host)
+    uvicorn.run(app, host=args.host, port=args.port)
     return 0
 
 
@@ -368,10 +384,13 @@ def build_parser() -> argparse.ArgumentParser:
         "--out", type=Path, default=HELDOUT_MANIFEST
     )
     add("llm-preflight", cmd_llm_preflight, "one small live request, if configured")
-    add("ui", cmd_ui, "start the workbench").add_argument("--port", type=int, default=8502)
+    ui = add("ui", cmd_ui, "start the workbench")
+    ui.add_argument("--port", type=int, default=8502)
+    ui.add_argument("--host", default="localhost", help="change only inside a container")
     serve = add("serve", cmd_serve, "start the local HTTP API")
     serve.add_argument("--port", type=int, default=8002)
     serve.add_argument("--db", type=Path, default=WORKSPACE_DB)
+    serve.add_argument("--host", default="127.0.0.1", help="change only inside a container")
     return parser
 
 

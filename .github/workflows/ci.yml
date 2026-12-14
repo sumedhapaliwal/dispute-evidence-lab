@@ -15,3 +15,11 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run pytest
       - run: uv run dispute-lab check-results
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --build --wait --wait-timeout 180
+      - run: curl --fail http://127.0.0.1:8002/api/health
+      - run: docker compose exec -T api dispute-lab check-results
+      - run: docker compose down -v

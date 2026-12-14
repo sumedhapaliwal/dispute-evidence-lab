@@ -6,6 +6,8 @@ suite and are not tenant-filtered.
 """
 
 import json
+import logging
+import sqlite3
 from collections.abc import Sequence
 from contextlib import asynccontextmanager
 from typing import Annotated, Literal
@@ -19,9 +21,10 @@ from .. import __version__
 from ..agents.base import Budgets
 from ..agents.providers import llm_status
 from ..agents.run import ModeUnavailable
-from ..environment.migrations import LATEST
 from ..evaluation.runner import csv_text
 from ..service import Conflict, Invalid, LabService, NotFound
+
+log = logging.getLogger(__name__)
 
 Mode = Literal["reference", "baseline", "escalate", "llm"]
 _DEFAULTS = Budgets()
@@ -90,6 +93,21 @@ def create_app(
 
         app.add_exception_handler(error, handler)
 
+    @app.exception_handler(sqlite3.OperationalError)
+    def database_busy(request: Request, exc: sqlite3.OperationalError) -> JSONResponse:
+        # Usually a lock held longer than the busy timeout. Internal text stays in the log.
+        log.warning("database error on %s", request.url.path, exc_info=exc)
+        return JSONResponse(
+            {"detail": "the database is busy or unavailable; retry"},
+            status_code=503,
+            headers={"Retry-After": "2"},
+        )
+
+    @app.exception_handler(Exception)
+    def unexpected(request: Request, exc: Exception) -> JSONResponse:
+        log.error("unhandled error on %s", request.url.path, exc_info=exc)
+        return JSONResponse({"detail": "internal error"}, status_code=500)
+
     def tenant(session_id: Annotated[str | None, Header(alias="X-Session-ID")] = None) -> str:
         found = service.session_tenant(session_id) if session_id else None
         if not found:
@@ -99,12 +117,17 @@ def create_app(
     Tenant = Annotated[str, Depends(tenant)]
 
     @app.get("/api/health")
-    def health() -> dict:
+    def health(response: Response) -> dict:
         status = llm_status()
+        checks = service.health()
+        healthy = checks["database"] and checks["worker"]
+        if not healthy:
+            response.status_code = 503
         return {
-            "status": "ok",
+            "status": "ok" if healthy else "unavailable",
             "version": __version__,
-            "schema_version": LATEST,
+            "checks": {"database": checks["database"], "worker": checks["worker"]},
+            "schema_version": checks["schema_version"],
             "data": "synthetic",
             "llm": {"available": status.available, "model": status.model, "missing": status.missing},
         }

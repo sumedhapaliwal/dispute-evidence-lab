@@ -1,0 +1,15 @@
+# Allow only what the image needs.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!src
+!app
+!configs
+!results
+!.streamlit
+results/local
+**/__pycache__
+**/*.py[cod]
+**/.env*
+.streamlit/secrets.toml

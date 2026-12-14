@@ -1,3 +1,5 @@
+import sqlite3
+
 import pytest
 
 fastapi = pytest.importorskip("fastapi")
@@ -85,3 +87,33 @@ def test_evaluation_and_export_over_http(lab):
     exported = client.get(f"/api/evaluations/{evaluation_id}/export?format=csv", headers=headers)
     assert exported.text.startswith("mode,case_id") and exported.text.count("\nbaseline,") == 16
     assert client.get("/api/evaluations", headers=headers).json()[0]["evaluation_id"] == evaluation_id
+
+
+def test_health_reports_a_broken_database(lab, monkeypatch):
+    service, client = lab
+    good = client.get("/api/health")
+    assert good.status_code == 200
+    assert good.json()["checks"] == {"database": True, "worker": True}
+
+    def broken(*args, **kwargs):
+        raise sqlite3.OperationalError("disk I/O error at /secret/path")
+
+    monkeypatch.setattr(service._env, "query", broken)
+    bad = client.get("/api/health")
+    assert bad.status_code == 503 and bad.json()["status"] == "unavailable"
+
+
+def test_errors_do_not_leak_internal_text(tmp_path, monkeypatch):
+    service = LabService(tmp_path / "lab.db")
+    app = create_app(service, allowed_hosts=["testserver"], close_service=False)
+    with TestClient(app, raise_server_exceptions=False) as client:
+        headers = session(client)
+        for error, status in ((sqlite3.OperationalError("locked /secret"), 503), (KeyError("/secret"), 500)):
+
+            def fail(*args, error=error, **kwargs):
+                raise error
+
+            monkeypatch.setattr(service, "list_cases", fail)
+            response = client.get("/api/cases", headers=headers)
+            assert response.status_code == status and "secret" not in response.text
+    service.close()
