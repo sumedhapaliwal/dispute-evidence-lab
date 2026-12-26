@@ -30,7 +30,8 @@ not decide real disputes. No payment service is contacted.
 | Dense and hybrid retrieval, fine-tuned cross-encoder reranker (optional `ml` extra) | Working, trained and measured |
 | Evidence relationships, relationship-guided retrieval, rule-based verifier | Working |
 | Paired failure experiments and repeated runs under random faults | Working, deterministic modes only |
-| Payment sandbox adapter, container setup | Not implemented |
+| Container image and Compose file with health checks | Built and smoke-tested locally |
+| Payment sandbox adapter | Not implemented (needs sandbox credentials) |
 
 The workbench and the reference workflow use BM25 by default and need no model files.
 
@@ -61,6 +62,9 @@ uv sync --extra api && uv run dispute-lab serve   # HTTP API on http://127.0.0.1
 
 The workbench and the API share one database (`.data/workspace.db`, or `DISPUTE_LAB_DB`), so runs
 from either appear in the same history. See [the API guide](docs/api.md).
+
+With Docker, `docker compose up -d --wait` starts the workbench and the API, published on this
+machine only. See [deployment and configuration](docs/deployment.md).
 
 ## Demo walkthrough
 
@@ -99,6 +103,8 @@ come from the provider's usage fields. Cost is estimated only if you set
 as unavailable.
 
 ## Results
+
+The [research report](docs/report.md) sets out the question, method, all results and their limits.
 
 Suite `dev-16`, development split, seed 7, saved in [`results/release/`](results/release/).
 Reproduce with `dispute-lab evaluate --modes reference,baseline,llm --out results/release`.
@@ -171,7 +177,8 @@ app/                          Streamlit workbench
 Investigator code does not import the evaluation package (a test checks this) and receives only tool
 responses. See [policy](docs/policy.md), [dataset](docs/dataset.md),
 [evaluation](docs/evaluation.md), [retrieval](docs/retrieval.md),
-[architecture](docs/architecture.md) and [references](docs/references.md).
+[architecture](docs/architecture.md), [deployment](docs/deployment.md), the [report](docs/report.md)
+and [references](docs/references.md).
 
 ## Limitations
 

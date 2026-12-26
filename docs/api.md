@@ -20,7 +20,7 @@ curl -s http://127.0.0.1:8002/api/runs/<run_id> -H 'X-Session-ID: <session_id>'
 
 | Method and path | Purpose |
 | --- | --- |
-| `GET /api/health` | Version, schema version, LLM availability (no session needed) |
+| `GET /api/health` | Database and worker checks (`503` if either fails), versions, LLM availability; no session needed |
 | `POST /api/sessions` | Open a tenant session, valid for eight hours |
 | `GET /api/cases`, `GET /api/cases/{id}` | Cases of the session's tenant |
 | `GET /api/cases/{id}/records` | Order, payments, shipments, tracking, refunds, documents |
@@ -38,7 +38,7 @@ curl -s http://127.0.0.1:8002/api/runs/<run_id> -H 'X-Session-ID: <session_id>'
 
 Errors: `401` no valid session, `404` unknown or other tenant's record, `409` conflicting request
 (active run, reused idempotency key with a different body), `422` invalid input, `503` mode
-unavailable.
+unavailable or database busy (with `Retry-After`), `500` with no internal detail.
 
 Evaluation endpoints are operator views over the whole suite, including scenario families and
 per-check outcomes. They need a session but are not filtered by tenant.
