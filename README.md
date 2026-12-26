@@ -198,7 +198,7 @@ and [references](docs/references.md).
   wall-clock time can exceed the budget by that amount.
 - Token and cost accounting covers responses received. A failed or timed-out request may still be
   billed by the provider and is not counted.
-- The CI workflow in this repository has not been run yet.
+- CI passes on GitHub. It does not call a live model.
 
 ## Licence
 
